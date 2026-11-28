@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jeffersongomes.gestaoponto.controller.FuncionarioController"
+      styleClass="page-content"
+      spacing="20.0">
+    <children>
+        <HBox alignment="CENTER">
+            <Label styleClass="label-title" text="Cadastro de Funcionário"/>
+        </HBox>
+        <HBox fx:id="hbToolbar" alignment="CENTER" spacing="10.0">
+            <children>
+                <Button fx:id="btnAdicionar" mnemonicParsing="false" onAction="#onBtnAdicionar" styleClass="btn-size"
+                        text="Adicionar"/>
+                <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onBtnEditar" styleClass="btn-size"
+                        text="Editar"/>
+                <Button fx:id="btnApagar" mnemonicParsing="false" onAction="#onBtnApagar" styleClass="btn-size"
+                        text="Apagar"/>
+            </children>
+        </HBox>
+        <HBox fillHeight="false" spacing="10.0">
+            <TitledPane fx:id="tpFormulario" collapsible="false" text="Formulário de cadastro">
+                <VBox>
+                    <children>
+                        <GridPane alignment="CENTER" hgap="10.0" vgap="10.0">
+
+                            <CheckBox fx:id="cbAtivo" mnemonicParsing="false" selected="true" text="Ativo"/>
+
+                            <Label text="CPF" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="tfCpf" GridPane.rowIndex="2"/>
+
+                            <Label text="ID de ponto" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <TextField fx:id="tfIdPonto" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                            <Label text="Nome" GridPane.columnSpan="2" GridPane.rowIndex="3"/>
+                            <TextField fx:id="tfNomeFuncionario" GridPane.columnSpan="2" GridPane.rowIndex="4"/>
+
+                            <Label text="Data de nascimento" GridPane.rowIndex="5"/>
+                            <DatePicker fx:id="dpDataNascimento" GridPane.rowIndex="6"/>
+
+                            <Label text="Matrícula" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                            <TextField fx:id="tfMatricula" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+                            <Label text="Data de admissão" GridPane.rowIndex="7"/>
+                            <DatePicker fx:id="dpDataAdmissao" GridPane.rowIndex="8"/>
+
+                            <Label text="Regime" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                            <ComboBox fx:id="cbRegimes" maxWidth="Infinity" promptText="Selecione um regime"
+                                      GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+
+                            <Label text="Cargo" GridPane.columnSpan="2" GridPane.rowIndex="9"/>
+                            <HBox fx:id="hbCargos" spacing="10.0" GridPane.columnSpan="2" GridPane.rowIndex="10">
+                                <children>
+                                    <ComboBox fx:id="cbCargos" maxWidth="Infinity" promptText="Selecione um cargo"/>
+                                    <Button fx:id="btnAdicionarCargo" mnemonicParsing="false">
+                                        <tooltip>
+                                            <Tooltip text="Adicionar cargo"/>
+                                        </tooltip>
+                                    </Button>
+                                    <Button fx:id="btnEditarCargo" mnemonicParsing="false">
+                                        <tooltip>
+                                            <Tooltip text="Editar cargo"/>
+                                        </tooltip>
+                                    </Button>
+                                    <Button fx:id="btnApagarCargo" mnemonicParsing="false">
+                                        <tooltip>
+                                            <Tooltip text="Apagar cargo"/>
+                                        </tooltip>
+                                    </Button>
+                                </children>
+                            </HBox>
+
+                            <Label text="Função" GridPane.columnSpan="2" GridPane.rowIndex="11"/>
+                            <HBox spacing="10.0" GridPane.columnSpan="2" GridPane.rowIndex="12">
+                                <children>
+                                    <ComboBox fx:id="cbFuncoes" promptText="Selecione uma função (opcional)"/>
+                                    <Button fx:id="btnAdicionarFuncao" mnemonicParsing="false">
+                                        <tooltip>
+                                            <Tooltip text="Adicionar função"/>
+                                        </tooltip>
+                                    </Button>
+                                    <Button fx:id="btnEditarFuncao" mnemonicParsing="false">
+                                        <tooltip>
+                                            <Tooltip text="Editar função"/>
+                                        </tooltip>
+                                    </Button>
+                                    <Button fx:id="btnApagarFuncao" mnemonicParsing="false">
+                                        <tooltip>
+                                            <Tooltip text="Apagar função"/>
+                                        </tooltip>
+                                    </Button>
+                                </children>
+                            </HBox>
+
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="NEVER"/>
+                                <ColumnConstraints hgrow="NEVER"/>
+                                <ColumnConstraints hgrow="NEVER"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints vgrow="NEVER"/>
+                                <RowConstraints/>
+                            </rowConstraints>
+                            <VBox.margin>
+                                <Insets bottom="10.0"/>
+                            </VBox.margin>
+                        </GridPane>
+                        <HBox alignment="CENTER" spacing="10.0">
+                            <Button fx:id="btnSalvar" mnemonicParsing="false" onAction="#onBtnSalvar"
+                                    styleClass="btn-size" text="Salvar"/>
+                            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onBtnCancelar"
+                                    styleClass="btn-size" text="Cancelar"/>
+                        </HBox>
+                    </children>
+                </VBox>
+            </TitledPane>
+            <TitledPane collapsible="false" text="Funcionários" HBox.hgrow="ALWAYS">
+                <content>
+                    <ListView fx:id="lvFuncionarios"/>
+                </content>
+            </TitledPane>
+        </HBox>
+    </children>
+</VBox>

@@ -16,6 +16,11 @@ public class MainController {
     @FXML
     private StackPane contentPane;
 
+    @FXML
+    private void abrirTelaFuncionario() {
+        carregarTela("/com/jeffersongomes/gestaoponto/view/funcionario.fxml");
+    }
+
     private static final Logger logger = Logger.getLogger(MainController.class.getName());
     private final AppContainer container;
 

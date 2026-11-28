@@ -31,4 +31,3 @@ public final class FuncionarioService extends BaseService<Funcionario> {
     }
 
 }
-

@@ -1,0 +1,9 @@
+package com.jeffersongomes.gestaoponto.ui.feedback;
+
+public interface UIFeedback {
+    void showInfo(String message);
+    void showWarning(String message);
+    void showError(String message);
+    void showSuccess(String message);
+    boolean showConfirmation(String action, String message);
+}
