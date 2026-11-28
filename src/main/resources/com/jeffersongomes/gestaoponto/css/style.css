@@ -1,0 +1,85 @@
+.page-content {
+    -fx-max-width: 900px;
+    -fx-alignment: top-center;
+    -fx-background-color: white;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 6,0,0,2);
+    -fx-padding: 20;
+}
+
+.label-title {
+    -fx-font-family: 'System';
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-text-fill:#6c757d;
+}
+
+.btn-size {
+    -fx-pref-width: 100px;
+}
+
+.centralizar-colunas .table-cell {
+    -fx-alignment: CENTER;
+}
+
+/* Botão azul */
+.btn-blue {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-border-color: #007ad9;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+}
+
+/* Hover azul */
+.btn-blue:hover {
+    -fx-background-color: #007ad9;
+    -fx-text-fill: white;
+}
+
+/* Botão verde */
+.btn-green {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-border-color: #28a745;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+}
+
+/* Hover verde */
+.btn-green:hover {
+    -fx-background-color: #28a745;
+    -fx-text-fill: white;
+}
+
+/* Botão amarelo (amarelo mais escuro) */
+.btn-yellow {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-border-color: #e6b800;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+}
+
+/* Hover amarelo */
+.btn-yellow:hover {
+    -fx-background-color: #e6b800;
+    -fx-text-fill: white;
+}
+
+/* Botão vermelho */
+.btn-red {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-border-color: #dc3545;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+}
+
+/* Hover vermelho */
+.btn-red:hover {
+    -fx-background-color: #dc3545;
+    -fx-text-fill: white;
+}
