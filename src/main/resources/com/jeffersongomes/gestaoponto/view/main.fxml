@@ -23,7 +23,7 @@
                 <Menu mnemonicParsing="false" text="Jornada de trabalho">
                     <MenuItem mnemonicParsing="false" onAction="#abrirTelaHorarioTrabalho" text="Horários de trabalho"/>
                     <MenuItem mnemonicParsing="false" text="Regras de horário"/>
-                    <MenuItem mnemonicParsing="false" text="Datas especiais"/>
+                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaDataEspecial" text="Datas especiais"/>
                 </Menu>
                 <Menu mnemonicParsing="false" text="Ponto">
                     <MenuItem mnemonicParsing="false" text="Importar registros"/>

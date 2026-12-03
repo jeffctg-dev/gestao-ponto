@@ -178,7 +178,7 @@ public class HorarioTrabalhoController {
     private void adicionarCamposEntradaSaida(String userData, String entrada, String saida) {
         VBox container = obterContainerDia(userData);
         HBox horario = new HBox(10);
-        horario.setAlignment(Pos.CENTER_LEFT);
+        horario.setAlignment(Pos.TOP_CENTER);
         Label lbEntrada = new Label("Entrada");
         TextField tfEntrada = adicionarTextField();
         Label lbSaida = new Label("Saída");
@@ -324,7 +324,7 @@ public class HorarioTrabalhoController {
                         (campo[1].getText() != null && !campo[1].getText().isBlank() && saida == null)) {
                     return null;
                 }
-                Integer ordem = periodos.size() + 1;
+                int ordem = periodos.size() + 1;
                 periodos.add(new PeriodoHorario(null, null, ordem, entrada, saida));
             }
             periodosPorDia.put(dia, periodos);

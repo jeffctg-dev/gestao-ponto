@@ -1,15 +1,13 @@
 package com.jeffersongomes.gestaoponto.config;
 
+import com.jeffersongomes.gestaoponto.controller.DataEspecialController;
 import com.jeffersongomes.gestaoponto.controller.FuncionarioController;
 import com.jeffersongomes.gestaoponto.controller.HorarioTrabalhoController;
 import com.jeffersongomes.gestaoponto.controller.MainController;
 import com.jeffersongomes.gestaoponto.dao.*;
 import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 import com.jeffersongomes.gestaoponto.model.*;
-import com.jeffersongomes.gestaoponto.service.CargoService;
-import com.jeffersongomes.gestaoponto.service.FuncaoService;
-import com.jeffersongomes.gestaoponto.service.FuncionarioService;
-import com.jeffersongomes.gestaoponto.service.HorarioTrabalhoService;
+import com.jeffersongomes.gestaoponto.service.*;
 import com.jeffersongomes.gestaoponto.ui.feedback.JavaFXFeedback;
 import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
 import com.jeffersongomes.gestaoponto.validator.*;
@@ -20,23 +18,26 @@ public class AppContainer {
     private final DatabaseConnection databaseConnection;
 
     // -------------------- DAOs --------------------
+    private final FuncionarioDAO funcionarioDAO;
     private final CargoDAO  cargoDAO;
     private final FuncaoDAO funcaoDAO;
-    private final FuncionarioDAO funcionarioDAO;
     private final HorarioTrabalhoDAO horarioTrabalhoDAO;
     private final PeriodoHorarioDAO periodoHorarioDAO;
+    private final DataEspecialDAO dataEspecialDAO;
 
     // -------------------- Validators --------------------
+    private final Validator<Funcionario> funcionarioValidator;
     private final Validator<Cargo> cargoValidator;
     private final Validator<Funcao> funcaoValidator;
-    private final Validator<Funcionario> funcionarioValidator;
     private final Validator<HorarioTrabalho> horarioTrabalhoValidator;
+    private final Validator<DataEspecial> dataEspecialValidator;
 
     // -------------------- Services --------------------
+    private final FuncionarioService funcionarioService;
     private final CargoService cargoService;
     private final FuncaoService funcaoService;
-    private final FuncionarioService funcionarioService;
     private final HorarioTrabalhoService horarioTrabalhoService;
+    private final DataEspecialService dataEspecialService;
 
     // -------------------- UI --------------------
     private final UIFeedback feedback;
@@ -47,29 +48,36 @@ public class AppContainer {
         this.databaseConnection = databaseConnection;
 
         // DAOs
+        this.funcionarioDAO = new FuncionarioDAO(databaseConnection);
         this.cargoDAO = new CargoDAO(databaseConnection);
         this.funcaoDAO = new FuncaoDAO(databaseConnection);
-        this.funcionarioDAO = new FuncionarioDAO(databaseConnection);
         this.periodoHorarioDAO = new PeriodoHorarioDAO(databaseConnection);
         this.horarioTrabalhoDAO = new HorarioTrabalhoDAO(databaseConnection, periodoHorarioDAO);
+        this.dataEspecialDAO = new DataEspecialDAO(databaseConnection);
 
         // Validators
+        this.funcionarioValidator = new FuncionarioValidator();
         this.cargoValidator = new CargoValidator();
         this.funcaoValidator = new FuncaoValidator();
-        this.funcionarioValidator = new FuncionarioValidator();
         this.horarioTrabalhoValidator = new HorarioTrabalhoValidator();
+        this.dataEspecialValidator = new DataEspecialValidator();
 
         // Services
+        this.funcionarioService = new FuncionarioService(funcionarioDAO, funcionarioValidator);
         this.cargoService = new CargoService(cargoDAO, cargoValidator);
         this.funcaoService = new FuncaoService(funcaoDAO, funcaoValidator);
-        this.funcionarioService = new FuncionarioService(funcionarioDAO, funcionarioValidator);
         this.horarioTrabalhoService = new HorarioTrabalhoService(horarioTrabalhoDAO);
+        this.dataEspecialService = new DataEspecialService(dataEspecialDAO, dataEspecialValidator);
 
         // UI
         this.feedback = new JavaFXFeedback();
     }
 
     // -------------------- Factory de Controllers --------------------
+    public MainController createMainController() {
+        return new MainController(this);
+    }
+
     public FuncionarioController createFuncionarioController() {
         return new FuncionarioController(feedback, funcionarioService, cargoService, funcaoService);
     }
@@ -78,18 +86,20 @@ public class AppContainer {
         return new HorarioTrabalhoController(feedback, horarioTrabalhoService, funcionarioService);
     }
 
-    public MainController createMainController() {
-        return new MainController(this);
+    public DataEspecialController createDataEspecialController() {
+        return new DataEspecialController(feedback, dataEspecialService);
     }
 
     public Object createController(Class<?> controllerClass) {
+        if (controllerClass == MainController.class) return createMainController();
         if (controllerClass == FuncionarioController.class) return createFuncionarioController();
         if (controllerClass == HorarioTrabalhoController.class) return createHorarioTrabalhoController();
-        if (controllerClass == MainController.class) return createMainController();
+        if (controllerClass == DataEspecialController.class) return createDataEspecialController();
         try {
             return controllerClass.getDeclaredConstructor().newInstance();
         } catch (Exception e) {
             throw new RuntimeException("Não foi possível criar controller: " + controllerClass.getName(), e);
         }
     }
+
 }

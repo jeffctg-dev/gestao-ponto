@@ -51,7 +51,6 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
         });
     }
 
-
     @Override
     public void update(Funcionario entity) {
 
@@ -91,7 +90,6 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
         });
     }
 
-
     private void mapToStatement(
             PreparedStatement stmt, Funcionario entity) throws SQLException {
 
@@ -116,7 +114,6 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
         stmt.setString(9, entity.getIdPonto());
         stmt.setBoolean(10, entity.isAtivo());
     }
-
 
     @Override
     protected Funcionario mapToEntity(ResultSet rs) throws SQLException {
@@ -160,5 +157,6 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
                 ativo
         );
     }
+
 }
 

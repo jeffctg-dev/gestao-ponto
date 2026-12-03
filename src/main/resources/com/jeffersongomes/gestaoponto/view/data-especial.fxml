@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jeffersongomes.gestaoponto.controller.DataEspecialController">
+
+    <children>
+        <HBox alignment="CENTER">
+            <children>
+                <Label styleClass="label-title" text="Datas especiais"/>
+            </children>
+            <VBox.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </VBox.margin>
+        </HBox>
+        <HBox fx:id="hbToolbar" alignment="CENTER" spacing="10.0">
+            <children>
+                <Button fx:id="btnAdicionar" mnemonicParsing="false" onAction="#onBtnAdicionar" styleClass="btn-size" text="Adicionar" />
+                <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onBtnEditar" styleClass="btn-size" text="Editar" />
+                <Button fx:id="btnApagar" mnemonicParsing="false" onAction="#onBtnApagar" styleClass="btn-size" text="Apagar" />
+            </children>
+        </HBox>
+        <HBox alignment="TOP_CENTER" fillHeight="false" spacing="10.0" VBox.vgrow="ALWAYS">
+            <children>
+                <TitledPane fx:id="tpFormulario" collapsible="false" text="Cadastro">
+                    <content>
+                        <VBox alignment="TOP_CENTER" spacing="10.0">
+                            <GridPane hgap="10.0" vgap="10.0">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                    <RowConstraints vgrow="ALWAYS" />
+                                    <RowConstraints vgrow="ALWAYS" />
+                                    <RowConstraints vgrow="ALWAYS" />
+                                </rowConstraints>
+                                <children>
+                                    <Label text="Data" />
+                                    <DatePicker fx:id="dpData" GridPane.columnIndex="1" />
+                                    <Label text="Tipo" GridPane.rowIndex="1" />
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                        <children>
+                                            <ComboBox fx:id="cbTipo" />
+                                            <CheckBox fx:id="cbRepetirAnualmente" alignment="CENTER" mnemonicParsing="false" text="Repete anualmente" />
+                                        </children>
+                                    </HBox>
+                                    <Label text="Descrição" GridPane.rowIndex="2" />
+                                    <TextField fx:id="tfDescricao" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                </children>
+                            </GridPane>
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <Button fx:id="btnSalvar" mnemonicParsing="false" onAction="#onBtnSalvar" styleClass="btn-size" text="Salvar" />
+                                <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onBtnCancelar" styleClass="btn-size" text="Cancelar" />
+                            </HBox>
+                        </VBox>
+                    </content>
+                </TitledPane>
+                <TableView fx:id="tvDatasEspeciais" styleClass="centralizar-colunas" HBox.hgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="tcData" style="-fx-alignment: CENTER" text="Data" />
+                        <TableColumn fx:id="tcTipo" style="-fx-alignment: CENTER" text="Tipo" />
+                        <TableColumn fx:id="tcDescricao" style="-fx-alignment: CENTER" text="Descrição" />
+                        <TableColumn fx:id="tcRepetirAnualmente" style="-fx-alignment: CENTER" text="Repete anualmente" />
+                    </columns>
+                </TableView>
+            </children>
+         <VBox.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </VBox.margin>
+        </HBox>
+    </children>
+
+</VBox>
