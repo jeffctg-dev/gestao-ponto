@@ -8,32 +8,34 @@
             prefHeight="720.0" prefWidth="1280.0">
     <center>
         <StackPane fx:id="contentPane" BorderPane.alignment="CENTER">
-            <Label text="Bem-vindo ao Sistema de Gestao de Ponto" />
+            <Label text="Bem-vindo ao Sistema de Gestao de Ponto"/>
         </StackPane>
     </center>
     <top>
         <VBox BorderPane.alignment="CENTER">
             <MenuBar>
                 <Menu mnemonicParsing="false" text="Empresa">
-                    <MenuItem mnemonicParsing="false" text="Dados" />
+                    <MenuItem mnemonicParsing="false" text="Dados"/>
                 </Menu>
                 <Menu mnemonicParsing="false" text="Funcionários">
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaFuncionario" text="Cadastro" />
+                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaFuncionario" text="Cadastro"/>
                 </Menu>
                 <Menu mnemonicParsing="false" text="Jornada de trabalho">
-                    <MenuItem mnemonicParsing="false" text="Horários de trabalho" />
-                    <MenuItem mnemonicParsing="false" text="Regras de horário" />
-                    <MenuItem mnemonicParsing="false" text="Datas especiais" />
+                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaHorarioTrabalho" text="Horários de trabalho"/>
+                    <MenuItem mnemonicParsing="false" text="Regras de horário"/>
+                    <MenuItem mnemonicParsing="false" text="Datas especiais"/>
                 </Menu>
-                <Menu mnemonicParsing="false" text="Controle de ponto">
-                    <MenuItem mnemonicParsing="false" text="Folha de Ponto" />
-                    <MenuItem mnemonicParsing="false" text="Ajuste de Ponto" />
-                    <MenuItem mnemonicParsing="false" text="Afastamentos" />
-                    <MenuItem mnemonicParsing="false" text="Ocorrências" />
+                <Menu mnemonicParsing="false" text="Ponto">
+                    <MenuItem mnemonicParsing="false" text="Importar registros"/>
+                    <MenuItem mnemonicParsing="false" text="Ajustes de ponto"/>
+                    <MenuItem mnemonicParsing="false" text="Afastamentos"/>
+                    <MenuItem mnemonicParsing="false" text="Ocorrências"/>
+                    <MenuItem mnemonicParsing="false" text="Fechamento de folha"/>
+                    <MenuItem mnemonicParsing="false" text="Espelho de ponto"/>
                 </Menu>
                 <Menu mnemonicParsing="false" text="Backup">
-                    <MenuItem mnemonicParsing="false" text="Fazer backup" />
-                    <MenuItem mnemonicParsing="false" text="Restaurar backup" />
+                    <MenuItem mnemonicParsing="false" text="Fazer backup"/>
+                    <MenuItem mnemonicParsing="false" text="Restaurar backup"/>
                 </Menu>
             </MenuBar>
         </VBox>

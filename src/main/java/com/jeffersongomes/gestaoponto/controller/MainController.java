@@ -21,6 +21,11 @@ public class MainController {
         carregarTela("/com/jeffersongomes/gestaoponto/view/funcionario.fxml");
     }
 
+    @FXML
+    private void abrirTelaHorarioTrabalho() {
+        carregarTela("/com/jeffersongomes/gestaoponto/view/horario-trabalho.fxml");
+    }
+
     private static final Logger logger = Logger.getLogger(MainController.class.getName());
     private final AppContainer container;
 

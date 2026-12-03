@@ -1,4 +1,4 @@
-package com.jeffersongomes.gestaoponto.config;
+package com.jeffersongomes.gestaoponto.logging;
 
 import java.util.logging.FileHandler;
 import java.util.logging.Level;

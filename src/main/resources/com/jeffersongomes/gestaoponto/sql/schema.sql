@@ -23,3 +23,27 @@ CREATE TABLE IF NOT EXISTS funcionario (
     FOREIGN KEY (cargo_id) REFERENCES cargo(id),
     FOREIGN KEY (funcao_id) REFERENCES funcao(id)
 );
+
+CREATE TABLE IF NOT EXISTS horario_trabalho (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    dia_semana TEXT NOT NULL,
+    funcionario_id INTEGER NOT NULL,
+
+    FOREIGN KEY (funcionario_id)
+        REFERENCES funcionario(id),
+
+    UNIQUE (funcionario_id, dia_semana)
+);
+
+CREATE TABLE IF NOT EXISTS periodo_horario (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    horario_trabalho_id INTEGER NOT NULL,
+    ordem INTEGER NOT NULL,
+    entrada TEXT NOT NULL,
+    saida TEXT NOT NULL,
+
+    FOREIGN KEY (horario_trabalho_id)
+        REFERENCES horario_trabalho(id) ON DELETE CASCADE,
+
+    UNIQUE (horario_trabalho_id, ordem)
+);

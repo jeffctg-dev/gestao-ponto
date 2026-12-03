@@ -18,6 +18,7 @@ public final class FeedbackExecutor {
             feedback.showWarning(e.getMessage());
         } catch (RuntimeException e) {
             feedback.showError(e.getMessage());
+            e.printStackTrace(); // TODO revisar
         }
         return null;
     }
@@ -29,6 +30,8 @@ public final class FeedbackExecutor {
             feedback.showWarning(e.getMessage());
         } catch (RuntimeException e) {
             feedback.showError(e.getMessage());
+            e.printStackTrace(); // TODO revisar
+
         }
     }
 

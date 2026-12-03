@@ -1,7 +1,7 @@
 package com.jeffersongomes.gestaoponto.ui.navigation;
 
 import com.jeffersongomes.gestaoponto.config.AppContainer;
-import com.jeffersongomes.gestaoponto.util.CssUtils;
+import com.jeffersongomes.gestaoponto.ui.CssManager;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -28,7 +28,7 @@ public final class ScreenManager {
             Parent root = loader.load();
 
             Scene scene = new Scene(root);
-            CssUtils.aplicarCss(scene);
+            CssManager.aplicarCss(scene);
 
             stage.setScene(scene);
             stage.centerOnScreen();

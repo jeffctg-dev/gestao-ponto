@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" styleClass="page-content" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jeffersongomes.gestaoponto.controller.HorarioTrabalhoController">
+
+    <HBox alignment="CENTER">
+        <Label styleClass="label-title" text="Cadastro de Horário de Trabalho" />
+    </HBox>
+    <HBox fx:id="hbToolbar" alignment="CENTER" spacing="10.0">
+        <children>
+            <Button fx:id="btnAdicionar" mnemonicParsing="false" onAction="#onBtnAdicionar" styleClass="btn-size" text="Adicionar" />
+            <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onBtnEditar" styleClass="btn-size" text="Editar" />
+        </children>
+    </HBox>
+    <HBox spacing="10.0">
+        <TitledPane collapsible="false" text="Funcionários" HBox.hgrow="ALWAYS">
+            <content>
+                <ListView fx:id="lvFuncionarios" />
+            </content>
+        </TitledPane>
+
+        <TitledPane fx:id="tpFormulario" collapsible="false" text="Horários de Trabalho" HBox.hgrow="ALWAYS">
+            <VBox spacing="10.0">
+                <children>
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                        <content>
+                            <VBox spacing="15.0">
+                                <VBox spacing="8.0">
+                                    <Label style="-fx-font-weight: bold;" text="Segunda-feira" />
+
+                                    <VBox fx:id="vbSegundaHorarios" spacing="5.0">
+                                    </VBox>
+
+                                    <HBox>
+                                        <Button onAction="#onAdicionarHorario" text="+ Adicionar horário" userData="MONDAY" />
+                                    </HBox>
+
+
+                                </VBox>
+                                <VBox spacing="8.0">
+                                    <Label style="-fx-font-weight: bold;" text="Terça-feira" />
+
+                                    <VBox fx:id="vbTercaHorarios" spacing="5.0">
+                                    </VBox>
+
+                                    <HBox>
+                                        <Button onAction="#onAdicionarHorario" text="+ Adicionar horário" userData="TUESDAY" />
+                                    </HBox>
+
+
+                                </VBox>
+                                <VBox spacing="8.0">
+                                    <Label style="-fx-font-weight: bold;" text="Quarta-feira" />
+
+                                    <VBox fx:id="vbQuartaHorarios" spacing="5.0">
+                                    </VBox>
+
+                                    <HBox>
+                                        <Button onAction="#onAdicionarHorario" text="+ Adicionar horário" userData="WEDNESDAY" />
+                                    </HBox>
+
+                                </VBox>
+                                <VBox spacing="8.0">
+                                    <Label style="-fx-font-weight: bold;" text="Quinta-feira" />
+
+                                    <VBox fx:id="vbQuintaHorarios" spacing="5.0">
+                                    </VBox>
+
+                                    <HBox>
+                                        <Button onAction="#onAdicionarHorario" text="+ Adicionar horário" userData="THURSDAY" />
+                                    </HBox>
+
+                                </VBox>
+                                <VBox spacing="8.0">
+                                    <Label style="-fx-font-weight: bold;" text="Sexta-feira" />
+
+                                    <VBox fx:id="vbSextaHorarios" spacing="5.0">
+                                    </VBox>
+
+                                    <HBox>
+                                        <Button onAction="#onAdicionarHorario" text="+ Adicionar horário" userData="FRIDAY" />
+                                    </HBox>
+
+                                </VBox>
+                                <VBox spacing="8.0">
+                                    <Label style="-fx-font-weight: bold;" text="Sábado" />
+
+                                    <VBox fx:id="vbSabadoHorarios" spacing="5.0">
+                                    </VBox>
+
+                                    <HBox>
+                                        <Button onAction="#onAdicionarHorario" text="+ Adicionar horário" userData="SATURDAY" />
+                                    </HBox>
+
+                                </VBox>
+                                <VBox spacing="8.0">
+                                    <Label style="-fx-font-weight: bold;" text="Domingo" />
+
+                                    <VBox fx:id="vbDomingoHorarios" spacing="5.0">
+                                    </VBox>
+
+                                    <HBox>
+                                        <Button onAction="#onAdicionarHorario" text="+ Adicionar horário" userData="SUNDAY" />
+                                    </HBox>
+
+                                </VBox>
+                        <padding>
+                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                    <HBox alignment="CENTER" spacing="10.0">
+                        <Label style="-fx-font-weight: bold;" text="Carga horária semanal:" />
+                        <Label fx:id="lblCargaHoraria" text="00:00" />
+                    </HBox>
+                    <HBox alignment="CENTER" spacing="10.0">
+                        <Button fx:id="btnSalvar" mnemonicParsing="false" onAction="#onBtnSalvar" styleClass="btn-size" text="Salvar" />
+                        <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onBtnCancelar" styleClass="btn-size" text="Cancelar" />
+                    </HBox>
+                </children>
+            </VBox>
+
+
+        </TitledPane>
+    </HBox>
+
+</VBox>

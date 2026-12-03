@@ -1,6 +1,6 @@
 package com.jeffersongomes.gestaoponto.dao;
 
-import com.jeffersongomes.gestaoponto.config.DatabaseConnection;
+import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 

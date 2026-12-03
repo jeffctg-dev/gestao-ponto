@@ -1,7 +1,7 @@
 package com.jeffersongomes.gestaoponto.dao;
 
 
-import com.jeffersongomes.gestaoponto.config.DatabaseConnection;
+import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -42,4 +42,27 @@ public abstract class BaseDAO {
             );
         }
     }
+
+    protected final <T> T execute(
+            Connection connection,
+            String operation,
+            SqlOperation<T> action) {
+
+        try {
+            return action.execute(connection);
+
+        } catch (SQLException e) {
+            logger.log(
+                    Level.SEVERE,
+                    "Erro ao executar operação DAO: " + operation,
+                    e
+            );
+
+            throw new RuntimeException(
+                    "Falha na operação de persistência: " + operation,
+                    e
+            );
+        }
+    }
+
 }

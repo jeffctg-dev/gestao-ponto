@@ -1,17 +1,16 @@
 package com.jeffersongomes.gestaoponto.dao;
 
 import com.jeffersongomes.gestaoponto.model.Funcao;
+import com.jeffersongomes.gestaoponto.model.Funcao;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.NoSuchElementException;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FuncaoDAOTest extends BaseDAOTest {
 
@@ -126,6 +125,35 @@ public class FuncaoDAOTest extends BaseDAOTest {
 
         assertNotNull(encontrado);
         assertEquals("Nome Atualizado", encontrado.getNome());
+    }
+
+    // DELETE BY ID
+
+    @Test
+    @DisplayName("Deve excluir função pelo ID")
+    void deveExcluirFuncaoPorId() {
+        Funcao funcao = criarFuncaoValida();
+        dao.insert(funcao);
+
+        dao.deleteById(funcao.getId());
+
+        Funcao encontrada = dao.findById(funcao.getId());
+
+        assertNull(encontrada);
+    }
+
+    @Test
+    @DisplayName("Deve lançar exceção ao excluir função inexistente")
+    void deveLancarExcecaoAoExcluirFuncaoInexistente() {
+        NoSuchElementException exception = assertThrows(
+                NoSuchElementException.class,
+                () -> dao.deleteById(999L)
+        );
+
+        assertEquals(
+                "Nenhum registro encontrado para excluir. ID: 999",
+                exception.getMessage()
+        );
     }
 
     private Funcao criarFuncaoValida() {

@@ -97,21 +97,5 @@ public class Funcionario {
         return Objects.hashCode(id);
     }
 
-    @Override
-    public String toString() {
-        return "Funcionario{" +
-                "id=" + id +
-                ", cpf='" + cpf + '\'' +
-                ", nome='" + nome + '\'' +
-                ", dataNascimento=" + dataNascimento +
-                ", matricula='" + matricula + '\'' +
-                ", dataAdmissao=" + dataAdmissao +
-                ", regimeTrabalho=" + regimeTrabalho +
-                ", cargoId=" + cargoId +
-                ", funcaoId=" + funcaoId +
-                ", idPonto='" + idPonto + '\'' +
-                '}';
-    }
-
 }
 

@@ -1,4 +1,4 @@
-package com.jeffersongomes.gestaoponto.config;
+package com.jeffersongomes.gestaoponto.database;
 
 import java.io.*;
 import java.nio.file.Files;

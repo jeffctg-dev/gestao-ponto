@@ -1,6 +1,7 @@
 package com.jeffersongomes.gestaoponto.service;
 
 import com.jeffersongomes.gestaoponto.dao.AbstractDAO;
+import com.jeffersongomes.gestaoponto.dao.HorarioTrabalhoDAO;
 import com.jeffersongomes.gestaoponto.validator.Validator;
 
 import java.util.List;
@@ -18,7 +19,6 @@ public abstract class BaseService<T> {
         this.dao = Objects.requireNonNull(dao);
         this.validator = Objects.requireNonNull(validator);
     }
-
 
     public T salvar(T entity) {
 

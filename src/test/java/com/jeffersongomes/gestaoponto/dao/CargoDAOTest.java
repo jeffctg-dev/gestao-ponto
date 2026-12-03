@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -123,6 +124,35 @@ public class CargoDAOTest extends BaseDAOTest {
 
         assertNotNull(encontrado);
         assertEquals("Nome Atualizado", encontrado.getNome());
+    }
+
+    // DELETE BY ID
+
+    @Test
+    @DisplayName("Deve excluir cargo pelo ID")
+    void deveExcluirCargoPorId() {
+        Cargo cargo = criarCargoValido();
+        dao.insert(cargo);
+
+        dao.deleteById(cargo.getId());
+
+        Cargo encontrado = dao.findById(cargo.getId());
+
+        assertNull(encontrado);
+    }
+
+    @Test
+    @DisplayName("Deve lançar exceção ao excluir cargo inexistente")
+    void deveLancarExcecaoAoExcluirCargoInexistente() {
+        NoSuchElementException exception = assertThrows(
+                NoSuchElementException.class,
+                () -> dao.deleteById(999L)
+        );
+
+        assertEquals(
+                "Nenhum registro encontrado para excluir. ID: 999",
+                exception.getMessage()
+        );
     }
 
     private Cargo criarCargoValido() {

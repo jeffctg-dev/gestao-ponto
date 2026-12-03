@@ -1,7 +1,7 @@
 package com.jeffersongomes.gestaoponto.dao;
 
 
-import com.jeffersongomes.gestaoponto.config.DatabaseConnection;
+import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -32,7 +32,6 @@ public abstract class AbstractDAO<T> extends BaseDAO {
     public abstract void update(T entity);
 
     protected abstract T mapToEntity(ResultSet rs) throws SQLException;
-
 
     public T findById(Long id) {
 
@@ -120,4 +119,5 @@ public abstract class AbstractDAO<T> extends BaseDAO {
 
         return identifier;
     }
+
 }

@@ -1,7 +1,7 @@
 package com.jeffersongomes.gestaoponto.dao;
 
 
-import com.jeffersongomes.gestaoponto.config.DatabaseConnection;
+import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 import com.jeffersongomes.gestaoponto.model.Cargo;
 
 import java.sql.PreparedStatement;
@@ -19,7 +19,7 @@ public final class CargoDAO extends AbstractDAO<Cargo> {
     }
 
     @Override
-    public Cargo insert(Cargo c) {
+    public Cargo insert(Cargo entity) {
 
         String sql = """
                 INSERT INTO cargo
@@ -32,13 +32,13 @@ public final class CargoDAO extends AbstractDAO<Cargo> {
             try (PreparedStatement stmt = conn.prepareStatement(
                     sql, Statement.RETURN_GENERATED_KEYS)) {
 
-                mapToStatement(stmt, c);
+                mapToStatement(stmt, entity);
                 stmt.executeUpdate();
 
                 try (ResultSet rs = stmt.getGeneratedKeys()) {
 
                     if (rs.next()) {
-                        c.setId(rs.getLong(1));
+                        entity.setId(rs.getLong(1));
                     } else {
                         throw new SQLException(
                                 "Não foi possível recuperar o ID do cargo inserido."
@@ -46,14 +46,14 @@ public final class CargoDAO extends AbstractDAO<Cargo> {
                     }
                 }
 
-                return c;
+                return entity;
             }
         });
     }
 
 
     @Override
-    public void update(Cargo c) {
+    public void update(Cargo entity) {
 
         String sql = """
                 UPDATE cargo SET
@@ -65,15 +65,15 @@ public final class CargoDAO extends AbstractDAO<Cargo> {
 
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-                mapToStatement(stmt, c);
-                stmt.setLong(2, c.getId());
+                mapToStatement(stmt, entity);
+                stmt.setLong(2, entity.getId());
 
                 int affectedRows = stmt.executeUpdate();
 
                 if (affectedRows == 0) {
                     throw new NoSuchElementException(
                             "Nenhum cargo encontrado para atualizar. ID: "
-                                    + c.getId()
+                                    + entity.getId()
                     );
                 }
 
@@ -84,8 +84,8 @@ public final class CargoDAO extends AbstractDAO<Cargo> {
 
 
     private void mapToStatement(
-            PreparedStatement stmt, Cargo c) throws SQLException {
-        stmt.setString(1, c.getNome());
+            PreparedStatement stmt, Cargo entity) throws SQLException {
+        stmt.setString(1, entity.getNome());
     }
 
 

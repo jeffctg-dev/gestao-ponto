@@ -1,6 +1,6 @@
 package com.jeffersongomes.gestaoponto.dao;
 
-import com.jeffersongomes.gestaoponto.config.DatabaseConnection;
+import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 import com.jeffersongomes.gestaoponto.model.Funcao;
 
 import java.sql.PreparedStatement;
@@ -18,7 +18,7 @@ public final class FuncaoDAO extends AbstractDAO<Funcao> {
     }
 
     @Override
-    public Funcao insert(Funcao c) {
+    public Funcao insert(Funcao entity) {
 
         String sql = """
                 INSERT INTO funcao
@@ -31,13 +31,13 @@ public final class FuncaoDAO extends AbstractDAO<Funcao> {
             try (PreparedStatement stmt = conn.prepareStatement(
                     sql, Statement.RETURN_GENERATED_KEYS)) {
 
-                mapToStatement(stmt, c);
+                mapToStatement(stmt, entity);
                 stmt.executeUpdate();
 
                 try (ResultSet rs = stmt.getGeneratedKeys()) {
 
                     if (rs.next()) {
-                        c.setId(rs.getLong(1));
+                        entity.setId(rs.getLong(1));
                     } else {
                         throw new SQLException(
                                 "Não foi possível recuperar o ID da função inserida."
@@ -45,14 +45,14 @@ public final class FuncaoDAO extends AbstractDAO<Funcao> {
                     }
                 }
 
-                return c;
+                return entity;
             }
         });
     }
 
 
     @Override
-    public void update(Funcao c) {
+    public void update(Funcao entity) {
 
         String sql = """
                 UPDATE funcao SET
@@ -64,15 +64,15 @@ public final class FuncaoDAO extends AbstractDAO<Funcao> {
 
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-                mapToStatement(stmt, c);
-                stmt.setLong(2, c.getId());
+                mapToStatement(stmt, entity);
+                stmt.setLong(2, entity.getId());
 
                 int affectedRows = stmt.executeUpdate();
 
                 if (affectedRows == 0) {
                     throw new NoSuchElementException(
                             "Nenhuma função encontrada para atualizar. ID: "
-                                    + c.getId()
+                                    + entity.getId()
                     );
                 }
 
@@ -83,8 +83,8 @@ public final class FuncaoDAO extends AbstractDAO<Funcao> {
 
 
     private void mapToStatement(
-            PreparedStatement stmt, Funcao c) throws SQLException {
-        stmt.setString(1, c.getNome());
+            PreparedStatement stmt, Funcao entity) throws SQLException {
+        stmt.setString(1, entity.getNome());
     }
 
 

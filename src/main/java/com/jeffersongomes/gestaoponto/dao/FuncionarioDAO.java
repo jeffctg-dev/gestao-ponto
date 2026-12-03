@@ -1,7 +1,7 @@
 package com.jeffersongomes.gestaoponto.dao;
 
 
-import com.jeffersongomes.gestaoponto.config.DatabaseConnection;
+import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 import com.jeffersongomes.gestaoponto.enums.RegimeTrabalho;
 import com.jeffersongomes.gestaoponto.model.Funcionario;
 
@@ -18,7 +18,7 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
     }
 
     @Override
-    public Funcionario insert(Funcionario f) {
+    public Funcionario insert(Funcionario entity) {
 
         String sql = """
                 INSERT INTO funcionario
@@ -32,13 +32,13 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
             try (PreparedStatement stmt = conn.prepareStatement(
                     sql, Statement.RETURN_GENERATED_KEYS)) {
 
-                mapToStatement(stmt, f);
+                mapToStatement(stmt, entity);
                 stmt.executeUpdate();
 
                 try (ResultSet rs = stmt.getGeneratedKeys()) {
 
                     if (rs.next()) {
-                        f.setId(rs.getLong(1));
+                        entity.setId(rs.getLong(1));
                     } else {
                         throw new SQLException(
                                 "Não foi possível recuperar o ID do funcionário inserido."
@@ -46,14 +46,14 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
                     }
                 }
 
-                return f;
+                return entity;
             }
         });
     }
 
 
     @Override
-    public void update(Funcionario f) {
+    public void update(Funcionario entity) {
 
         String sql = """
                 UPDATE funcionario SET
@@ -74,15 +74,15 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
 
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-                mapToStatement(stmt, f);
-                stmt.setLong(11, f.getId());
+                mapToStatement(stmt, entity);
+                stmt.setLong(11, entity.getId());
 
                 int affectedRows = stmt.executeUpdate();
 
                 if (affectedRows == 0) {
                     throw new NoSuchElementException(
                             "Nenhum funcionário encontrado para atualizar. ID: "
-                                    + f.getId()
+                                    + entity.getId()
                     );
                 }
 
@@ -93,28 +93,28 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
 
 
     private void mapToStatement(
-            PreparedStatement stmt, Funcionario f) throws SQLException {
+            PreparedStatement stmt, Funcionario entity) throws SQLException {
 
-        stmt.setString(1, f.getCpf());
-        stmt.setString(2, f.getNome());
+        stmt.setString(1, entity.getCpf());
+        stmt.setString(2, entity.getNome());
 
-        stmt.setString(3, f.getDataNascimento().toString());
+        stmt.setString(3, entity.getDataNascimento().toString());
 
-        stmt.setString(4, f.getMatricula());
+        stmt.setString(4, entity.getMatricula());
 
-        stmt.setString(5, f.getDataAdmissao().toString());
-        stmt.setString(6, f.getRegimeTrabalho().name());
+        stmt.setString(5, entity.getDataAdmissao().toString());
+        stmt.setString(6, entity.getRegimeTrabalho().name());
 
-        stmt.setLong(7, f.getCargoId());
+        stmt.setLong(7, entity.getCargoId());
 
-        if (f.getFuncaoId() != null) {
-            stmt.setLong(8, f.getFuncaoId());
+        if (entity.getFuncaoId() != null) {
+            stmt.setLong(8, entity.getFuncaoId());
         } else {
             stmt.setNull(8, Types.BIGINT);
         }
 
-        stmt.setString(9, f.getIdPonto());
-        stmt.setBoolean(10, f.isAtivo());
+        stmt.setString(9, entity.getIdPonto());
+        stmt.setBoolean(10, entity.isAtivo());
     }
 
 
