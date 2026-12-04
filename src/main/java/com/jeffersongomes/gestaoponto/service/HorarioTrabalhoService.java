@@ -5,20 +5,16 @@ import com.jeffersongomes.gestaoponto.exception.ValidationException;
 import com.jeffersongomes.gestaoponto.model.HorarioTrabalho;
 import com.jeffersongomes.gestaoponto.model.PeriodoHorario;
 
-import java.time.DayOfWeek;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
 public class HorarioTrabalhoService {
 
-    private final HorarioTrabalhoDAO horarioTrabalhoDAO;
+    private final HorarioTrabalhoDAO dao;
 
-    public HorarioTrabalhoService(
-            HorarioTrabalhoDAO horarioTrabalhoDAO) {
-        this.horarioTrabalhoDAO = Objects.requireNonNull(horarioTrabalhoDAO);
+    public HorarioTrabalhoService(HorarioTrabalhoDAO dao) {
+        this.dao = Objects.requireNonNull(dao);
     }
 
     public void salvarHorarios(
@@ -42,14 +38,14 @@ public class HorarioTrabalhoService {
             validarPeriodos(horario.getPeriodos());
         }
 
-        horarioTrabalhoDAO.saveAll(funcionarioId, horarios);
+        dao.saveAll(funcionarioId, horarios);
     }
 
     public List<HorarioTrabalho> buscarPorFuncionario(Long funcionarioId) {
 
         Objects.requireNonNull(funcionarioId);
 
-        return horarioTrabalhoDAO.findAllByFuncionario(funcionarioId);
+        return dao.findAllByFuncionario(funcionarioId);
     }
 
     private void validarPeriodos(List<PeriodoHorario> periodos) {

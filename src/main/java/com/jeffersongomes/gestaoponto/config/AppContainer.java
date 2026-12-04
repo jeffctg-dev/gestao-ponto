@@ -24,6 +24,7 @@ public class AppContainer {
     private final HorarioTrabalhoDAO horarioTrabalhoDAO;
     private final PeriodoHorarioDAO periodoHorarioDAO;
     private final DataEspecialDAO dataEspecialDAO;
+    private final MarcacaoPontoDAO marcacaoPontoDAO;
 
     // -------------------- Validators --------------------
     private final Validator<Funcionario> funcionarioValidator;
@@ -38,6 +39,7 @@ public class AppContainer {
     private final FuncaoService funcaoService;
     private final HorarioTrabalhoService horarioTrabalhoService;
     private final DataEspecialService dataEspecialService;
+    private final MarcacaoPontoService marcacaoPontoService;
 
     // -------------------- UI --------------------
     private final UIFeedback feedback;
@@ -54,6 +56,7 @@ public class AppContainer {
         this.periodoHorarioDAO = new PeriodoHorarioDAO(databaseConnection);
         this.horarioTrabalhoDAO = new HorarioTrabalhoDAO(databaseConnection, periodoHorarioDAO);
         this.dataEspecialDAO = new DataEspecialDAO(databaseConnection);
+        this.marcacaoPontoDAO = new MarcacaoPontoDAO(databaseConnection);
 
         // Validators
         this.funcionarioValidator = new FuncionarioValidator();
@@ -68,6 +71,7 @@ public class AppContainer {
         this.funcaoService = new FuncaoService(funcaoDAO, funcaoValidator);
         this.horarioTrabalhoService = new HorarioTrabalhoService(horarioTrabalhoDAO);
         this.dataEspecialService = new DataEspecialService(dataEspecialDAO, dataEspecialValidator);
+        this.marcacaoPontoService = new MarcacaoPontoService(marcacaoPontoDAO);
 
         // UI
         this.feedback = new JavaFXFeedback();
@@ -75,7 +79,7 @@ public class AppContainer {
 
     // -------------------- Factory de Controllers --------------------
     public MainController createMainController() {
-        return new MainController(this);
+        return new MainController(this, feedback, marcacaoPontoService);
     }
 
     public FuncionarioController createFuncionarioController() {

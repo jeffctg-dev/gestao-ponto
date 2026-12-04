@@ -43,6 +43,13 @@ CREATE TABLE IF NOT EXISTS horario_trabalho (
     UNIQUE (funcionario_id, dia_semana)
 );
 
+CREATE TABLE IF NOT EXISTS marcacao_ponto (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_ponto TEXT NOT NULL,
+    data_hora TEXT NOT NULL,
+    UNIQUE (id_ponto, data_hora)
+);
+
 CREATE TABLE IF NOT EXISTS periodo_horario (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     horario_trabalho_id INTEGER NOT NULL,
