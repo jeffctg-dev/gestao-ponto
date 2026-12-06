@@ -23,6 +23,7 @@ public class AppContainer {
     private final DataEspecialDAO dataEspecialDAO;
     private final MarcacaoPontoDAO marcacaoPontoDAO;
     private final AjustePontoDAO ajustePontoDAO;
+    private final AusenciaDAO ausenciaDAO;
 
     // -------------------- Validators --------------------
     private final Validator<Funcionario> funcionarioValidator;
@@ -31,6 +32,7 @@ public class AppContainer {
     private final Validator<HorarioTrabalho> horarioTrabalhoValidator;
     private final Validator<DataEspecial> dataEspecialValidator;
     private final Validator<AjustePonto> ajustePontoValidator;
+    private final Validator<Ausencia> ausenciaValidator;
 
     // -------------------- Services --------------------
     private final FuncionarioService funcionarioService;
@@ -40,6 +42,7 @@ public class AppContainer {
     private final DataEspecialService dataEspecialService;
     private final MarcacaoPontoService marcacaoPontoService;
     private final AjustePontoService ajustePontoService;
+    private final AusenciaService ausenciaService;
 
     // -------------------- UI --------------------
     private final UIFeedback feedback;
@@ -58,6 +61,7 @@ public class AppContainer {
         this.dataEspecialDAO = new DataEspecialDAO(databaseConnection);
         this.marcacaoPontoDAO = new MarcacaoPontoDAO(databaseConnection);
         this.ajustePontoDAO = new AjustePontoDAO(databaseConnection);
+        this.ausenciaDAO = new AusenciaDAO(databaseConnection);
 
         // Validators
         this.funcionarioValidator = new FuncionarioValidator();
@@ -66,6 +70,7 @@ public class AppContainer {
         this.horarioTrabalhoValidator = new HorarioTrabalhoValidator();
         this.dataEspecialValidator = new DataEspecialValidator();
         this.ajustePontoValidator = new AjustePontoValidator();
+        this.ausenciaValidator = new AusenciaValidator();
 
         // Services
         this.funcionarioService = new FuncionarioService(funcionarioDAO, funcionarioValidator);
@@ -75,6 +80,7 @@ public class AppContainer {
         this.dataEspecialService = new DataEspecialService(dataEspecialDAO, dataEspecialValidator);
         this.marcacaoPontoService = new MarcacaoPontoService(marcacaoPontoDAO);
         this.ajustePontoService = new AjustePontoService(ajustePontoDAO, ajustePontoValidator);
+        this.ausenciaService = new AusenciaService(ausenciaDAO, ausenciaValidator);
 
         // UI
         this.feedback = new JavaFXFeedback();
@@ -101,12 +107,18 @@ public class AppContainer {
         return new AjustePontoController(feedback, ajustePontoService, funcionarioService, marcacaoPontoService);
     }
 
+    public AusenciaController createAusenciaController() {
+        return new AusenciaController(feedback, ausenciaService, funcionarioService);
+    }
+
     public Object createController(Class<?> controllerClass) {
         if (controllerClass == MainController.class) return createMainController();
         if (controllerClass == FuncionarioController.class) return createFuncionarioController();
         if (controllerClass == HorarioTrabalhoController.class) return createHorarioTrabalhoController();
         if (controllerClass == DataEspecialController.class) return createDataEspecialController();
         if (controllerClass == AjustePontoController.class) return createAjustePontpoController();
+        if (controllerClass == AusenciaController.class) return createAusenciaController();
+
 
         try {
             return controllerClass.getDeclaredConstructor().newInstance();

@@ -28,7 +28,7 @@
                 <Menu mnemonicParsing="false" text="Ponto">
                     <MenuItem mnemonicParsing="false" onAction="#importarMarcacoes" text="Importar marcações"/>
                     <MenuItem mnemonicParsing="false" onAction="#abrirTelaAjustePonto" text="Ajustes de ponto"/>
-                    <MenuItem mnemonicParsing="false" text="Afastamentos"/>
+                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaAusencia" text="Ausências"/>
                     <MenuItem mnemonicParsing="false" text="Ocorrências"/>
                     <MenuItem mnemonicParsing="false" text="Fechamento de folha"/>
                     <MenuItem mnemonicParsing="false" text="Espelho de ponto"/>

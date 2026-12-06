@@ -1,7 +1,6 @@
 package com.jeffersongomes.gestaoponto.controller;
 
 import com.jeffersongomes.gestaoponto.config.AppContainer;
-import com.jeffersongomes.gestaoponto.model.MarcacaoPonto;
 import com.jeffersongomes.gestaoponto.service.MarcacaoPontoService;
 import com.jeffersongomes.gestaoponto.ui.feedback.FeedbackExecutor;
 import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
@@ -15,7 +14,6 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -45,6 +43,11 @@ public class MainController {
     @FXML
     private void abrirTelaAjustePonto() {
         carregarTela("/com/jeffersongomes/gestaoponto/view/ajuste-ponto.fxml");
+    }
+
+    @FXML
+    private void abrirTelaAusencia() {
+        carregarTela("/com/jeffersongomes/gestaoponto/view/ausencia.fxml");
     }
 
     private static final Logger logger = Logger.getLogger(MainController.class.getName());

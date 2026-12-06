@@ -1,3 +1,13 @@
+CREATE TABLE IF NOT EXISTS ausencia (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    tipo TEXT NOT NULL,
+    data_inicio TEXT NOT NULL,
+    data_fim TEXT NOT NULL,
+    funcionario_id INTEGER NOT NULL,
+    FOREIGN KEY (funcionario_id) REFERENCES funcionario(id),
+    UNIQUE (funcionario_id, data_inicio)
+);
+
 CREATE TABLE IF NOT EXISTS ajuste_ponto (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     data TEXT NOT NULL,

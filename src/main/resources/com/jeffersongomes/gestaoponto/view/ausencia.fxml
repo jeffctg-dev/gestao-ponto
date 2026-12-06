@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jeffersongomes.gestaoponto.controller.AusenciaController"
+            styleClass="page-content"
+            spacing="20.0">
+
+    <children>
+        <HBox alignment="CENTER">
+            <Label styleClass="label-title" text="Ausências" />
+        </HBox>
+        <HBox fx:id="hbToolbar" alignment="CENTER" spacing="10.0">
+            <children>
+                <Button fx:id="btnAdicionar" mnemonicParsing="false" onAction="#onBtnAdicionar" styleClass="btn-size" text="Adicionar" />
+                <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onBtnEditar" styleClass="btn-size" text="Editar" />
+                <Button fx:id="btnApagar" mnemonicParsing="false" onAction="#onBtnApagar" styleClass="btn-size" text="Apagar" />
+            </children>
+        </HBox>
+        <HBox alignment="TOP_CENTER" fillHeight="false" spacing="10.0" >
+            <TitledPane collapsible="false" text="Selecione o funcionário" HBox.hgrow="ALWAYS">
+                <content>
+                    <ListView fx:id="lvFuncionarios" />
+                </content>
+            </TitledPane>
+            <TableView fx:id="tvAusencias" styleClass="centralizar-colunas" HBox.hgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="tcTipo" text="Tipo" />
+                    <TableColumn fx:id="tcDataInicio" text="Data de início" />
+                    <TableColumn fx:id="tcDataFim" text="Data do fim" />
+                </columns>
+            </TableView>
+        </HBox>
+    </children>
+
+</VBox>
