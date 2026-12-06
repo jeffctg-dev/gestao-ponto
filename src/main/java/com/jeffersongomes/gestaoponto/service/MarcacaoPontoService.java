@@ -8,6 +8,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -62,6 +63,10 @@ public class MarcacaoPontoService  {
         }
 
         return marcacoes;
+    }
+
+    public List<MarcacaoPonto> buscarMarcacoesPorData(String idPonto, LocalDate data) {
+        return dao.findAllByFuncionarioAndDate(idPonto, data);
     }
 
 

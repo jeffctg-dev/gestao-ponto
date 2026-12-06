@@ -4,7 +4,7 @@ import com.jeffersongomes.gestaoponto.model.Funcao;
 import com.jeffersongomes.gestaoponto.service.FuncaoService;
 import com.jeffersongomes.gestaoponto.ui.feedback.FeedbackExecutor;
 import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
-import com.jeffersongomes.gestaoponto.ui.helper.FormHelper;
+import com.jeffersongomes.gestaoponto.ui.FXUtils;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.ComboBox;
@@ -29,7 +29,7 @@ public class FuncaoController {
         funcoesObservable.clear();
         cbFuncoes.setItems(funcoesObservable);
         funcoesObservable.setAll(service.buscarTodos());
-        FormHelper.configurarExibicaoNomeComboBox(cbFuncoes, Funcao::getNome);
+        FXUtils.configurarExibicaoNomeComboBox(cbFuncoes, Funcao::getNome);
     }
 
     public void adicionarFuncao() {
@@ -38,7 +38,7 @@ public class FuncaoController {
         dialog.setHeaderText(null);
         dialog.setContentText("Digite o nome da nova função:");
 
-        FormHelper.apenasLetrasMaiusculas(dialog.getEditor());
+        FXUtils.apenasLetrasMaiusculas(dialog.getEditor());
 
         Optional<String> resultado = dialog.showAndWait();
         if (resultado.isPresent()) {
@@ -64,7 +64,7 @@ public class FuncaoController {
         dialog.setContentText("Novo" +
                 " nome:");
 
-        FormHelper.apenasLetrasMaiusculas(dialog.getEditor());
+        FXUtils.apenasLetrasMaiusculas(dialog.getEditor());
 
         Optional<String> resultado = dialog.showAndWait();
 

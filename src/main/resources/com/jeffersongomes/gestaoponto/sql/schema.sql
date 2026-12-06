@@ -1,3 +1,26 @@
+CREATE TABLE IF NOT EXISTS ajuste_ponto (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    data TEXT NOT NULL,
+    hora TEXT NOT NULL,
+    operacao TEXT NOT NULL
+        CHECK (operacao IN ('INCLUSAO', 'DESCONSIDERACAO')),
+    justificativa TEXT NOT NULL,
+    funcionario_id INTEGER NOT NULL,
+    marcacao_ponto_id INTEGER,
+
+    FOREIGN KEY (funcionario_id)
+        REFERENCES funcionario(id),
+
+    FOREIGN KEY (marcacao_ponto_id)
+        REFERENCES marcacao_ponto(id),
+
+    CHECK (
+        (operacao = 'INCLUSAO' AND marcacao_ponto_id IS NULL)
+        OR
+        (operacao = 'DESCONSIDERACAO' AND marcacao_ponto_id IS NOT NULL)
+    )
+);
+
 CREATE TABLE IF NOT EXISTS cargo (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL UNIQUE

@@ -1,6 +1,7 @@
 package com.jeffersongomes.gestaoponto.model;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 public class MarcacaoPonto {
 
@@ -28,6 +29,10 @@ public class MarcacaoPonto {
 
     public LocalDateTime getDataHora() {
         return dataHora;
+    }
+
+    public LocalTime getHora() {
+        return dataHora.toLocalTime();
     }
 
     @Override

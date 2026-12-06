@@ -42,6 +42,11 @@ public class MainController {
         carregarTela("/com/jeffersongomes/gestaoponto/view/data-especial.fxml");
     }
 
+    @FXML
+    private void abrirTelaAjustePonto() {
+        carregarTela("/com/jeffersongomes/gestaoponto/view/ajuste-ponto.fxml");
+    }
+
     private static final Logger logger = Logger.getLogger(MainController.class.getName());
     private final AppContainer container;
 

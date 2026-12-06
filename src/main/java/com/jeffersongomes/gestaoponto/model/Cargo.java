@@ -21,4 +21,12 @@ public class Cargo {
         return nome;
     }
 
+
+    @Override
+    public String toString() {
+        return "Cargo{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                '}';
+    }
 }

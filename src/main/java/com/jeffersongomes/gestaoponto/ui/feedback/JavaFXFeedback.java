@@ -37,6 +37,16 @@ public class JavaFXFeedback implements UIFeedback {
         return result.isPresent() && result.get() == ButtonType.OK;
     }
 
+    @Override
+    public boolean showConfirmation(String acao, String entidade, String mensagem) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmação");
+        alert.setHeaderText(String.format("Deseja realmente %s %s ?", acao, entidade));
+        alert.setContentText(mensagem);
+        Optional<ButtonType> result = alert.showAndWait();
+        return result.isPresent() && result.get() == ButtonType.OK;
+    }
+
     private void show(Alert.AlertType type, String titulo, String mensagem) {
         Alert alert = new Alert(type);
         alert.setTitle(titulo);

@@ -1,7 +1,7 @@
 package com.jeffersongomes.gestaoponto.ui.component;
 
 import com.jeffersongomes.gestaoponto.model.Funcionario;
-import com.jeffersongomes.gestaoponto.ui.helper.FormHelper;
+import com.jeffersongomes.gestaoponto.ui.FXUtils;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.ListView;
@@ -20,7 +20,7 @@ public class FuncionarioListView {
     public FuncionarioListView(ListView<Funcionario> listView) {
         this.listView = listView;
         this.listView.setItems(funcionariosObservableList.sorted(Comparator.comparing(Funcionario::getNome)));
-        FormHelper.configurarExibicaoNomeListView(this.listView, Funcionario::getNome);
+        FXUtils.configurarExibicaoNomeListView(this.listView, Funcionario::getNome);
     }
 
     /**

@@ -44,7 +44,7 @@ public class CargoDAOTest extends BaseDAOTest {
     }
 
     @Test
-    @DisplayName("Deve persistir corretamente os dados do cargos")
+    @DisplayName("Deve persistir corretamente os dados do cargo")
     void devePersistirDadosDoCargo() {
         Cargo cargo = criarCargoValido();
 
@@ -59,7 +59,7 @@ public class CargoDAOTest extends BaseDAOTest {
     // FIND BY ID
 
     @Test
-    @DisplayName("Deve buscar cargos pelo ID")
+    @DisplayName("Deve buscar cargo pelo ID")
     void deveBuscarCargoPorId() {
         Cargo cargo = criarCargoValido();
         dao.insert(cargo);

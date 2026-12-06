@@ -1,9 +1,6 @@
 package com.jeffersongomes.gestaoponto.config;
 
-import com.jeffersongomes.gestaoponto.controller.DataEspecialController;
-import com.jeffersongomes.gestaoponto.controller.FuncionarioController;
-import com.jeffersongomes.gestaoponto.controller.HorarioTrabalhoController;
-import com.jeffersongomes.gestaoponto.controller.MainController;
+import com.jeffersongomes.gestaoponto.controller.*;
 import com.jeffersongomes.gestaoponto.dao.*;
 import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 import com.jeffersongomes.gestaoponto.model.*;
@@ -25,6 +22,7 @@ public class AppContainer {
     private final PeriodoHorarioDAO periodoHorarioDAO;
     private final DataEspecialDAO dataEspecialDAO;
     private final MarcacaoPontoDAO marcacaoPontoDAO;
+    private final AjustePontoDAO ajustePontoDAO;
 
     // -------------------- Validators --------------------
     private final Validator<Funcionario> funcionarioValidator;
@@ -32,6 +30,7 @@ public class AppContainer {
     private final Validator<Funcao> funcaoValidator;
     private final Validator<HorarioTrabalho> horarioTrabalhoValidator;
     private final Validator<DataEspecial> dataEspecialValidator;
+    private final Validator<AjustePonto> ajustePontoValidator;
 
     // -------------------- Services --------------------
     private final FuncionarioService funcionarioService;
@@ -40,6 +39,7 @@ public class AppContainer {
     private final HorarioTrabalhoService horarioTrabalhoService;
     private final DataEspecialService dataEspecialService;
     private final MarcacaoPontoService marcacaoPontoService;
+    private final AjustePontoService ajustePontoService;
 
     // -------------------- UI --------------------
     private final UIFeedback feedback;
@@ -57,6 +57,7 @@ public class AppContainer {
         this.horarioTrabalhoDAO = new HorarioTrabalhoDAO(databaseConnection, periodoHorarioDAO);
         this.dataEspecialDAO = new DataEspecialDAO(databaseConnection);
         this.marcacaoPontoDAO = new MarcacaoPontoDAO(databaseConnection);
+        this.ajustePontoDAO = new AjustePontoDAO(databaseConnection);
 
         // Validators
         this.funcionarioValidator = new FuncionarioValidator();
@@ -64,6 +65,7 @@ public class AppContainer {
         this.funcaoValidator = new FuncaoValidator();
         this.horarioTrabalhoValidator = new HorarioTrabalhoValidator();
         this.dataEspecialValidator = new DataEspecialValidator();
+        this.ajustePontoValidator = new AjustePontoValidator();
 
         // Services
         this.funcionarioService = new FuncionarioService(funcionarioDAO, funcionarioValidator);
@@ -72,6 +74,7 @@ public class AppContainer {
         this.horarioTrabalhoService = new HorarioTrabalhoService(horarioTrabalhoDAO);
         this.dataEspecialService = new DataEspecialService(dataEspecialDAO, dataEspecialValidator);
         this.marcacaoPontoService = new MarcacaoPontoService(marcacaoPontoDAO);
+        this.ajustePontoService = new AjustePontoService(ajustePontoDAO, ajustePontoValidator);
 
         // UI
         this.feedback = new JavaFXFeedback();
@@ -94,11 +97,17 @@ public class AppContainer {
         return new DataEspecialController(feedback, dataEspecialService);
     }
 
+    public AjustePontoController createAjustePontpoController() {
+        return new AjustePontoController(feedback, ajustePontoService, funcionarioService, marcacaoPontoService);
+    }
+
     public Object createController(Class<?> controllerClass) {
         if (controllerClass == MainController.class) return createMainController();
         if (controllerClass == FuncionarioController.class) return createFuncionarioController();
         if (controllerClass == HorarioTrabalhoController.class) return createHorarioTrabalhoController();
         if (controllerClass == DataEspecialController.class) return createDataEspecialController();
+        if (controllerClass == AjustePontoController.class) return createAjustePontpoController();
+
         try {
             return controllerClass.getDeclaredConstructor().newInstance();
         } catch (Exception e) {

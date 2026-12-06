@@ -10,7 +10,7 @@ import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
 import com.jeffersongomes.gestaoponto.ui.validation.DataEspecialFormValidator;
 import com.jeffersongomes.gestaoponto.ui.validation.FormValidator;
 import com.jeffersongomes.gestaoponto.util.DateTimeUtils;
-import com.jeffersongomes.gestaoponto.ui.helper.FormHelper;
+import com.jeffersongomes.gestaoponto.ui.FXUtils;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -81,7 +81,7 @@ public class DataEspecialController {
         carregarDiasEspeciais();
 
         tcData.setCellValueFactory(new PropertyValueFactory<>("data"));
-        FormHelper.formatarColuna(tcData, DateTimeUtils::formatarData);
+        FXUtils.formatarColuna(tcData, DateTimeUtils::formatarData);
 
         tcDescricao.setCellValueFactory(new PropertyValueFactory<>("descricao"));
 
@@ -108,7 +108,7 @@ public class DataEspecialController {
     private void configurarComboBoxTipo() {
         tipoDiasEspeciaisObservableList.setAll(DataEspecialTipo.values());
         cbTipo.setItems(tipoDiasEspeciaisObservableList);
-        FormHelper.configurarExibicaoNomeComboBox(cbTipo, DataEspecialTipo::getDescricao);
+        FXUtils.configurarExibicaoNomeComboBox(cbTipo, DataEspecialTipo::getDescricao);
     }
 
     private void configurarListenerDiasEspeciais() {
@@ -130,7 +130,7 @@ public class DataEspecialController {
     }
 
     private void limparFormulario() {
-        FormHelper.limparCampos(dpData, tfDescricao, cbTipo, cbRepetirAnualmente);
+        FXUtils.limparCampos(dpData, tfDescricao, cbTipo, cbRepetirAnualmente);
     }
 
     @FXML

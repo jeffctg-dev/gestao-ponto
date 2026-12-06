@@ -10,7 +10,7 @@ import com.jeffersongomes.gestaoponto.ui.feedback.FeedbackExecutor;
 import com.jeffersongomes.gestaoponto.ui.validation.FormValidator;
 import com.jeffersongomes.gestaoponto.ui.validation.FuncionarioFormValidator;
 import com.jeffersongomes.gestaoponto.util.IdPontoGenerator;
-import com.jeffersongomes.gestaoponto.ui.helper.FormHelper;
+import com.jeffersongomes.gestaoponto.ui.FXUtils;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
 import javafx.collections.FXCollections;
@@ -92,14 +92,14 @@ public class FuncionarioController {
     }
 
     private void configurarCampos() {
-        FormHelper.numerosComLimite(tfCpf, 11);
-        FormHelper.apenasLetrasMaiusculas(tfNomeFuncionario);
-        FormHelper.apenasNumeros(tfMatricula);
+        FXUtils.numerosComLimite(tfCpf, 11);
+        FXUtils.apenasLetrasMaiusculas(tfNomeFuncionario);
+        FXUtils.apenasNumeros(tfMatricula);
     }
 
     private void configurarComboBoxes() {
         cbRegimes.getItems().setAll(RegimeTrabalho.values());
-        FormHelper.configurarExibicaoNomeComboBox(cbRegimes, RegimeTrabalho::getDescricao);
+        FXUtils.configurarExibicaoNomeComboBox(cbRegimes, RegimeTrabalho::getDescricao);
 
         cargoController = new CargoController(cbCargos, cargoService, feedback);
         cargoController.setUp();
@@ -115,7 +115,7 @@ public class FuncionarioController {
 
         cbFuncoes.setItems(funcoesObservable);
         funcoesObservable.setAll(funcaoService.buscarTodos());
-        FormHelper.configurarExibicaoNomeComboBox(cbFuncoes, Funcao::getNome);
+        FXUtils.configurarExibicaoNomeComboBox(cbFuncoes, Funcao::getNome);
     }
 
     private void configurarListView() {
@@ -279,7 +279,7 @@ public class FuncionarioController {
     }
 
     private void limparFormulario() {
-        FormHelper.limparCampos(
+        FXUtils.limparCampos(
                 tfCpf,
                 tfIdPonto,
                 tfNomeFuncionario,

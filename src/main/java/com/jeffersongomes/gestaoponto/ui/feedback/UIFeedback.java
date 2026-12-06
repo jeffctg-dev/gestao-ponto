@@ -6,4 +6,5 @@ public interface UIFeedback {
     void showError(String message);
     void showSuccess(String message);
     boolean showConfirmation(String action, String message);
+    boolean showConfirmation(String acao, String entidade, String mensagem);
 }

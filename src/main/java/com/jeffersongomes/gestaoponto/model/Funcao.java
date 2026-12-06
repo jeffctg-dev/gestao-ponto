@@ -22,4 +22,12 @@ public class Funcao {
         return nome;
     }
 
+    @Override
+    public String toString() {
+        return "Funcao{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                '}';
+    }
+
 }

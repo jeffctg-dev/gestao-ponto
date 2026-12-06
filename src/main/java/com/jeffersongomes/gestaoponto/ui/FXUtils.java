@@ -1,4 +1,4 @@
-package com.jeffersongomes.gestaoponto.ui.helper;
+package com.jeffersongomes.gestaoponto.ui;
 
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.SortedList;
@@ -10,9 +10,9 @@ import javafx.util.StringConverter;
 import java.util.Comparator;
 import java.util.function.Function;
 
-public final class FormHelper {
+public final class FXUtils {
 
-    private FormHelper() {
+    private FXUtils() {
     }
 
     public static <T> SortedList<T> ordenarListView(ListView<T> listView,

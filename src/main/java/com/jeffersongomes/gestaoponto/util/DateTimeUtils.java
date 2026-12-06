@@ -13,6 +13,8 @@ public final class DateTimeUtils {
     public static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     public static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     public static final DateTimeFormatter TIME_WITH_SECONDS_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
+    public static final DateTimeFormatter TIME_WITHOUT_SECONDS_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
+
 
     private static final Locale LOCALE_PT_BR = new Locale("pt", "BR");
 
@@ -83,8 +85,16 @@ public final class DateTimeUtils {
     }
 
 
-    public static String toSqlTimeString(LocalTime localTime) {
-        return localTime != null ? localTime.format(TIME_WITH_SECONDS_FORMATTER) : null;
+    public static String formatarHora(LocalTime hora) {
+        return hora != null ? hora.format(TIME_WITH_SECONDS_FORMATTER) : null;
+    }
+
+//    public static LocalTime formatarHoraSemSegundos(LocalTime hora) {
+//        return hora != null ? hora.format(TIME_WITH_SECONDS_FORMATTER) : null;
+//    }
+
+    public static String formatarHoraSemSegundos(LocalTime hora) {
+        return hora != null ? hora.format(TIME_WITHOUT_SECONDS_FORMATTER) : null;
     }
 
     // Tenta converter uma string para LocalTime, retornando null em caso de erro

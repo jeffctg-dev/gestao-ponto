@@ -9,7 +9,7 @@ import com.jeffersongomes.gestaoponto.ui.Icons;
 import com.jeffersongomes.gestaoponto.ui.component.FuncionarioListView;
 import com.jeffersongomes.gestaoponto.ui.feedback.FeedbackExecutor;
 import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
-import com.jeffersongomes.gestaoponto.ui.helper.FormHelper;
+import com.jeffersongomes.gestaoponto.ui.FXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -232,7 +232,7 @@ public class HorarioTrabalhoController {
         campo.setPromptText("HH:mm");
         campo.setPrefWidth(70);
         adicionarListener(campo);
-        FormHelper.configurarCampoHora(campo);
+        FXUtils.configurarCampoHora(campo);
         return campo;
     }
 
@@ -343,7 +343,7 @@ public class HorarioTrabalhoController {
         try {
             return LocalTime.parse(texto);
         } catch (DateTimeParseException e) {
-            feedback.showWarning("Formato horário inválido: " + texto);
+            feedback.showWarning("Formato de hora inválido: " + texto);
             return null;
         }
     }

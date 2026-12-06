@@ -90,8 +90,8 @@ public class PeriodoHorarioDAO extends BaseDAO {
     private void mapToStatement(PreparedStatement stmt, PeriodoHorario entity) throws SQLException {
         stmt.setLong(1, entity.getHorarioTrabalhoId());
         stmt.setInt(2, entity.getOrdem());
-        stmt.setString(3, DateTimeUtils.toSqlTimeString(entity.getEntrada()));
-        stmt.setString(4, DateTimeUtils.toSqlTimeString(entity.getSaida()));
+        stmt.setString(3, DateTimeUtils.formatarHora(entity.getEntrada()));
+        stmt.setString(4, DateTimeUtils.formatarHora(entity.getSaida()));
     }
 
     private PeriodoHorario mapToEntity(ResultSet rs) throws SQLException {
