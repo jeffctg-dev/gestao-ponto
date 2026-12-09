@@ -46,6 +46,10 @@ public class FuncionarioListView {
         return listView.getSelectionModel().getSelectedItem();
     }
 
+    public void setSelecionado(Funcionario funcionario) {
+        listView.getSelectionModel().select(funcionario);
+    }
+
     /**
      * Define uma ação a ser executada quando um funcionário for selecionado.
      */
@@ -74,4 +78,13 @@ public class FuncionarioListView {
     public void limparSelecao() {
         listView.getSelectionModel().clearSelection();
     }
+
+    public void habilitar() {
+        listView.setDisable(false);
+    }
+
+    public void desabilitar() {
+        listView.setDisable(true);
+    }
+
 }

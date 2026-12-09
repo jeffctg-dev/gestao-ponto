@@ -22,9 +22,8 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
 
         String sql = """
                 INSERT INTO funcionario
-                (cpf, nome, data_nascimento, matricula, data_admissao,
-                 regime_trabalho, cargo_id, funcao_id, id_ponto, ativo)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                (cpf, nome, nome_social, data_nascimento, id_ponto)
+                VALUES (?, ?, ?, ?, ?)
                 """;
 
         return execute("inserir funcionário", conn -> {
@@ -58,14 +57,9 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
                 UPDATE funcionario SET
                     cpf = ?,
                     nome = ?,
+                    nome_social = ?,
                     data_nascimento = ?,
-                    matricula = ?,
-                    data_admissao = ?,
-                    regime_trabalho = ?,
-                    cargo_id = ?,
-                    funcao_id = ?,
-                    id_ponto = ?,
-                    ativo = ?
+                    id_ponto = ?
                 WHERE id = ?
                 """;
 
@@ -74,7 +68,7 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
                 mapToStatement(stmt, entity);
-                stmt.setLong(11, entity.getId());
+                stmt.setLong(6, entity.getId());
 
                 int affectedRows = stmt.executeUpdate();
 
@@ -95,66 +89,28 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
 
         stmt.setString(1, entity.getCpf());
         stmt.setString(2, entity.getNome());
-
-        stmt.setString(3, entity.getDataNascimento().toString());
-
-        stmt.setString(4, entity.getMatricula());
-
-        stmt.setString(5, entity.getDataAdmissao().toString());
-        stmt.setString(6, entity.getRegimeTrabalho().name());
-
-        stmt.setLong(7, entity.getCargoId());
-
-        if (entity.getFuncaoId() != null) {
-            stmt.setLong(8, entity.getFuncaoId());
-        } else {
-            stmt.setNull(8, Types.BIGINT);
-        }
-
-        stmt.setString(9, entity.getIdPonto());
-        stmt.setBoolean(10, entity.isAtivo());
+        stmt.setString(3, entity.getNomeSocial());
+        stmt.setString(4, entity.getDataNascimento().toString());
+        stmt.setString(5, entity.getIdPonto());
     }
 
     @Override
     protected Funcionario mapToEntity(ResultSet rs) throws SQLException {
-
         Long id = rs.getLong("id");
-
         String cpf = rs.getString("cpf");
         String nome = rs.getString("nome");
-
+        String nomeSocial = rs.getString("nome_social");
         LocalDate dataNascimento =
                 LocalDate.parse(rs.getString("data_nascimento"));
-
-        String matricula = rs.getString("matricula");
-
-        LocalDate dataAdmissao =
-                LocalDate.parse(rs.getString("data_admissao"));
-
-        RegimeTrabalho regimeTrabalho =
-                RegimeTrabalho.valueOf(rs.getString("regime_trabalho"));
-
-        Long cargoId = rs.getLong("cargo_id");
-
-        long funcaoIdValue = rs.getLong("funcao_id");
-        Long funcaoId = rs.wasNull() ? null : funcaoIdValue;
-
         String idPonto = rs.getString("id_ponto");
-
-        boolean ativo = rs.getBoolean("ativo");
 
         return new Funcionario(
                 id,
                 cpf,
                 nome,
+                nomeSocial,
                 dataNascimento,
-                matricula,
-                dataAdmissao,
-                regimeTrabalho,
-                cargoId,
-                funcaoId,
-                idPonto,
-                ativo
+                idPonto
         );
     }
 

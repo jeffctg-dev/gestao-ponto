@@ -12,10 +12,5 @@ public class FuncionarioValidator extends Validator<Funcionario> {
         check(objeto.getCpf() == null || objeto.getCpf().isBlank(), "O CPF é obrigatório!");
         check(objeto.getNome() == null || objeto.getNome().isBlank(), "Nome obrigatório!");
         check(objeto.getDataNascimento() == null || !DateTimeUtils.isNotFutureDate(objeto.getDataNascimento()), "Data de nascimento inválida!");
-        check(objeto.getMatricula() == null || objeto.getMatricula().isBlank(), "Matrícula obrigatória!");
-        check(objeto.getDataAdmissao() == null || !DateTimeUtils.isNotFutureDate(objeto.getDataAdmissao()), "Data de admissão inválida!");
-        check(!DateTimeUtils.isAfterOrEqual(objeto.getDataAdmissao(), objeto.getDataNascimento()), "Data de admissão deve ser posterior à data de nascimento!");
-        check(objeto.getRegimeTrabalho() == null, "Regime de trabalho obrigatório!");
-        check(objeto.getCargoId() == null, "Cargo obrigatório!");
     }
 }

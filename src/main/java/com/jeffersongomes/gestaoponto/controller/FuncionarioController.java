@@ -1,66 +1,67 @@
 package com.jeffersongomes.gestaoponto.controller;
 
-import com.jeffersongomes.gestaoponto.enums.RegimeTrabalho;
-import com.jeffersongomes.gestaoponto.model.*;
+import com.jeffersongomes.gestaoponto.model.Funcionario;
+import com.jeffersongomes.gestaoponto.model.VinculoCargo;
+import com.jeffersongomes.gestaoponto.model.VinculoFuncao;
 import com.jeffersongomes.gestaoponto.service.*;
+import com.jeffersongomes.gestaoponto.ui.FXUtils;
 import com.jeffersongomes.gestaoponto.ui.Icons;
-import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
 import com.jeffersongomes.gestaoponto.ui.component.FuncionarioListView;
 import com.jeffersongomes.gestaoponto.ui.feedback.FeedbackExecutor;
+import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
 import com.jeffersongomes.gestaoponto.ui.validation.FormValidator;
 import com.jeffersongomes.gestaoponto.ui.validation.FuncionarioFormValidator;
 import com.jeffersongomes.gestaoponto.util.IdPontoGenerator;
-import com.jeffersongomes.gestaoponto.ui.FXUtils;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class FuncionarioController {
 
     @FXML
     private Button btnAdicionar, btnApagar, btnCancelar, btnEditar, btnSalvar,
-            btnAdicionarCargo, btnEditarCargo, btnApagarCargo,
-            btnAdicionarFuncao, btnEditarFuncao, btnApagarFuncao;
+            btnAdicionarVinculo, btnSalvarVinculos;
     @FXML
-    private CheckBox cbAtivo;
-    @FXML
-    private ComboBox<Cargo> cbCargos;
-    @FXML
-    private ComboBox<Funcao> cbFuncoes;
-    @FXML
-    private ComboBox<RegimeTrabalho> cbRegimes;
-    @FXML
-    private DatePicker dpDataAdmissao, dpDataNascimento;
+    private DatePicker dpDataNascimento;
     @FXML
     private HBox hbToolbar;
     @FXML
     private ListView<Funcionario> lvFuncionarios;
     @FXML
-    private TextField tfCpf, tfIdPonto, tfMatricula, tfNomeFuncionario;
+    private TextField tfCpf, tfIdPonto, tfNome, tfNomeSocial;
     @FXML
-    private TitledPane tpFormulario;
+    private TitledPane tpDadosPessoais, tpVinculos;
+    @FXML
+    private VBox vbVinculosCargos;
 
-    private final ObservableList<Funcao> funcoesObservable = FXCollections.observableArrayList();
+    private final List<VinculoCargoController> vinculoCargoControllers = new ArrayList<>();
     private final CargoService cargoService;
     private final FuncaoService funcaoService;
+    private final VinculoCargoService vinculoCargoService;
+    private final VinculoFuncaoService vinculoFuncaoService;
     private final FuncionarioService service;
     private final UIFeedback feedback;
     private FuncionarioListView funcionarioListView;
-    private CargoController cargoController;
-    private FuncaoController funcaoController;
 
     public FuncionarioController(UIFeedback feedback,
                                  FuncionarioService service,
                                  CargoService cargoService,
-                                 FuncaoService funcaoService) {
+                                 FuncaoService funcaoService,
+                                 VinculoCargoService vinculoCargoService,
+                                 VinculoFuncaoService vinculoFuncaoService) {
         this.feedback = feedback;
         this.service = service;
         this.cargoService = cargoService;
         this.funcaoService = funcaoService;
+        this.vinculoCargoService = vinculoCargoService;
+        this.vinculoFuncaoService = vinculoFuncaoService;
     }
 
     @FXML
@@ -69,10 +70,24 @@ public class FuncionarioController {
         desabilitarFormulario();
     }
 
+    private void habilitarFormulario() {
+        tpDadosPessoais.setDisable(false);
+        tpVinculos.setDisable(false);
+        hbToolbar.setDisable(true);
+        funcionarioListView.desabilitar();
+    }
+
+    private void desabilitarFormulario() {
+        tpDadosPessoais.setDisable(true);
+        tpVinculos.setDisable(true);
+        hbToolbar.setDisable(false);
+        funcionarioListView.habilitar();
+    }
+
+
     private void configurarComponentes() {
         configurarIcones();
         configurarCampos();
-        configurarComboBoxes();
         configurarListView();
         configurarCpfListener();
     }
@@ -83,49 +98,58 @@ public class FuncionarioController {
         btnApagar.setGraphic(Icons.iconDelete());
         btnSalvar.setGraphic(Icons.iconSave());
         btnCancelar.setGraphic(Icons.iconCancel());
-        btnAdicionarCargo.setGraphic(new FontAwesomeIconView(FontAwesomeIcon.PLUS));
-        btnEditarCargo.setGraphic(new FontAwesomeIconView(FontAwesomeIcon.PENCIL));
-        btnApagarCargo.setGraphic(new FontAwesomeIconView(FontAwesomeIcon.TRASH));
-        btnAdicionarFuncao.setGraphic(new FontAwesomeIconView(FontAwesomeIcon.PLUS));
-        btnEditarFuncao.setGraphic(new FontAwesomeIconView(FontAwesomeIcon.PENCIL));
-        btnApagarFuncao.setGraphic(new FontAwesomeIconView(FontAwesomeIcon.TRASH));
+        btnAdicionarVinculo.setGraphic(Icons.iconAdd());
+        btnSalvarVinculos.setGraphic(Icons.iconSave());
     }
 
     private void configurarCampos() {
         FXUtils.numerosComLimite(tfCpf, 11);
-        FXUtils.apenasLetrasMaiusculas(tfNomeFuncionario);
-        FXUtils.apenasNumeros(tfMatricula);
-    }
-
-    private void configurarComboBoxes() {
-        cbRegimes.getItems().setAll(RegimeTrabalho.values());
-        FXUtils.configurarExibicaoNomeComboBox(cbRegimes, RegimeTrabalho::getDescricao);
-
-        cargoController = new CargoController(cbCargos, cargoService, feedback);
-        cargoController.setUp();
-        btnAdicionarCargo.setOnAction(e -> cargoController.adicionarCargo());
-        btnEditarCargo.setOnAction(e -> cargoController.editarCargo());
-        btnApagarCargo.setOnAction(e -> cargoController.apagarCargo());
-
-        funcaoController = new FuncaoController(cbFuncoes, funcaoService, feedback);
-        funcaoController.setUp();
-        btnAdicionarFuncao.setOnAction(e -> funcaoController.adicionarFuncao());
-        btnEditarFuncao.setOnAction(e -> funcaoController.editarFuncao());
-        btnApagarFuncao.setOnAction(e -> funcaoController.apagarFuncao());
-
-        cbFuncoes.setItems(funcoesObservable);
-        funcoesObservable.setAll(funcaoService.buscarTodos());
-        FXUtils.configurarExibicaoNomeComboBox(cbFuncoes, Funcao::getNome);
+        FXUtils.apenasLetrasMaiusculas(tfNome);
+        FXUtils.apenasLetrasMaiusculas(tfNomeSocial);
     }
 
     private void configurarListView() {
         funcionarioListView = new FuncionarioListView(lvFuncionarios);
         funcionarioListView.carregarFuncionarios(service.buscarTodos());
+
         funcionarioListView.setOnFuncionarioSelecionado(f -> {
             if (f != null) {
                 preencherFormulario(f);
+                carregarVinculosCargos(f);
+            } else {
+                limparFormulario();
+                limparVinculosCargos();
             }
         });
+    }
+
+    private void preencherFormulario(Funcionario f) {
+        tfCpf.setText(f.getCpf());
+        tfIdPonto.setText(f.getIdPonto());
+        tfNome.setText(f.getNome());
+        tfNomeSocial.setText(f.getNomeSocial());
+        dpDataNascimento.setValue(f.getDataNascimento());
+    }
+
+    private void carregarVinculosCargos(Funcionario funcionario) {
+
+        limparVinculosCargos();
+
+        List<VinculoCargo> vinculoCargos = vinculoCargoService.buscarPorFuncionario(funcionario.getId());
+        for (VinculoCargo vinculoCargo : vinculoCargos) {
+            VinculoCargoController controller = adicionarVinculoCargoController(funcionario.getId(), vinculoCargo.getId());
+            if (controller != null) {
+                controller.preencher(vinculoCargo);
+            }
+        }
+    }
+
+    private void limparVinculosCargos() {
+        for (VinculoCargoController controller : vinculoCargoControllers) {
+            vbVinculosCargos.getChildren().remove(controller.getView());
+        }
+
+        vinculoCargoControllers.clear();
     }
 
     private void configurarCpfListener() {
@@ -139,9 +163,9 @@ public class FuncionarioController {
 
     @FXML
     private void onBtnAdicionar() {
+        habilitarFormulario();
         funcionarioListView.limparSelecao();
         limparFormulario();
-        habilitarFormulario();
     }
 
     @FXML
@@ -179,42 +203,102 @@ public class FuncionarioController {
     }
 
     @FXML
+    private void onBtnAdicionarVinculo() {
+        Funcionario selecionado = funcionarioListView.getSelecionado();
+        if (selecionado == null) {
+            feedback.showWarning("Selecione um funcionário!");
+            return;
+        }
+        adicionarVinculoCargoController(selecionado.getId(), null);
+    }
+
+    private VinculoCargoController adicionarVinculoCargoController(Long funcionarioId, Long vinculoCargoId) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/jeffersongomes/gestaoponto/view/vinculo-cargo.fxml")
+            );
+
+            loader.setControllerFactory(clazz -> {
+                if (clazz == VinculoCargoController.class) {
+                    return new VinculoCargoController(
+                            vinculoCargoService,
+                            cargoService,
+                            funcaoService,
+                            feedback,
+                            vinculoFuncaoService,
+                            funcionarioId,
+                            vinculoCargoId
+                    );
+                }
+
+                throw new IllegalArgumentException(
+                        "Controller não suportado: " + clazz
+                );
+            });
+
+            Parent view = loader.load();
+
+            VinculoCargoController controller = loader.getController();
+
+            controller.setOnRemover(() -> removerCargo(controller));
+
+            vinculoCargoControllers.add(controller);
+            vbVinculosCargos.getChildren().add(view);
+
+            atualizarNumeracao();
+
+            return controller;
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            feedback.showError("Não foi possível adicionar o vínculo de cargo.");
+            return null;
+        }
+    }
+
+    private void atualizarNumeracao() {
+        for (int i = 0; i < vinculoCargoControllers.size(); i++) {
+            vinculoCargoControllers.get(i).setNumero(i + 1);
+        }
+    }
+
+    private void removerCargo(VinculoCargoController controller) {
+        int index = vinculoCargoControllers.indexOf(controller);
+
+        if (index >= 0) {
+            vinculoCargoControllers.remove(index);
+            vbVinculosCargos.getChildren().remove(index);
+            atualizarNumeracao();
+        }
+    }
+
+    @FXML
     private void onBtnSalvar() {
         Funcionario selecionado = funcionarioListView.getSelecionado();
-        Long id = selecionado == null ? null : selecionado.getId();
-        boolean isNovo = id == null;
-
+        Long id = selecionado != null ? selecionado.getId() : null;
         if (!validarFormulario()) return;
-
         Funcionario funcionario = montarFuncionario(id);
-
         Funcionario salvo = FeedbackExecutor.executar(feedback, () ->
-                isNovo ? service.salvar(funcionario) : service.atualizar(funcionario)
+                id == null ? service.salvar(funcionario) : service.atualizar(funcionario)
         );
-
         if (salvo == null) return;
-
-        if (isNovo) {
+        if (id == null) {
             funcionarioListView.adicionarFuncionario(salvo);
         } else {
             funcionarioListView.atualizarFuncionario(selecionado, salvo);
-        }
-
-        feedback.showSuccess("Funcionário " + (isNovo ? "cadastrado" : "atualizado") + " com sucesso!");
-        limparFormulario();
-        funcionarioListView.limparSelecao();
-        desabilitarFormulario();
+        };
+        funcionarioListView.setSelecionado(salvo);
+        feedback.showSuccess("Funcionário " + (id == null ? "cadastrado" : "atualizado") + " com sucesso!");
     }
+
 
     private boolean validarFormulario() {
         FormValidator validator = new FuncionarioFormValidator(
                 tfCpf.getText(),
-                tfNomeFuncionario.getText(),
+                tfNome.getText(),
                 dpDataNascimento.getValue() != null ? dpDataNascimento.getValue().toString() : null,
-                tfMatricula.getText(),
-                dpDataAdmissao.getValue() != null ? dpDataAdmissao.getValue().toString() : null,
-                cbRegimes.getValue() != null ? cbRegimes.getValue() : null,
-                cbCargos.getValue() != null ? cbCargos.getValue().getId() : null
+                tfIdPonto.getText()
         );
 
         if (!validator.isValid()) {
@@ -229,15 +313,10 @@ public class FuncionarioController {
         return new Funcionario(
                 id,
                 tfCpf.getText(),
-                tfNomeFuncionario.getText(),
+                tfNome.getText(),
+                tfNomeSocial.getText(),
                 dpDataNascimento.getValue(),
-                tfMatricula.getText(),
-                dpDataAdmissao.getValue(),
-                cbRegimes.getValue() != null ? cbRegimes.getValue() : null,
-                cbCargos.getValue() != null ? cbCargos.getValue().getId() : null,
-                cbFuncoes.getValue() != null ? cbFuncoes.getValue().getId() : null,
-                tfIdPonto.getText(),
-                cbAtivo.isSelected()
+                tfIdPonto.getText()
         );
     }
 
@@ -248,48 +327,52 @@ public class FuncionarioController {
         if (!confirmado) {
             return;
         }
-
+        funcionarioListView.limparSelecao();
         limparFormulario();
         desabilitarFormulario();
-    }
-
-    private void habilitarFormulario() {
-        tpFormulario.setDisable(false);
-        hbToolbar.setDisable(true);
-        lvFuncionarios.setDisable(true);
-    }
-
-    private void desabilitarFormulario() {
-        tpFormulario.setDisable(true);
-        hbToolbar.setDisable(false);
-        lvFuncionarios.setDisable(false);
-    }
-
-    private void preencherFormulario(Funcionario f) {
-        cbAtivo.setSelected(f.isAtivo());
-        tfCpf.setText(f.getCpf());
-        tfIdPonto.setText(f.getIdPonto());
-        tfNomeFuncionario.setText(f.getNome());
-        dpDataNascimento.setValue(f.getDataNascimento());
-        tfMatricula.setText(f.getMatricula());
-        dpDataAdmissao.setValue(f.getDataAdmissao());
-        cbRegimes.setValue(f.getRegimeTrabalho());
-        cbCargos.setValue(cargoService.buscarPorId(f.getCargoId()));
-        cbFuncoes.setValue(f.getFuncaoId() != null ? funcaoService.buscarPorId(f.getFuncaoId()) : null);
     }
 
     private void limparFormulario() {
         FXUtils.limparCampos(
                 tfCpf,
                 tfIdPonto,
-                tfNomeFuncionario,
-                dpDataNascimento,
-                tfMatricula,
-                dpDataAdmissao,
-                cbRegimes,
-                cbCargos,
-                cbFuncoes
+                tfNome,
+                tfNomeSocial,
+                dpDataNascimento
         );
+    }
+
+    @FXML
+    private void onBtnSalvarVinculos() {
+        Funcionario selecionado = funcionarioListView.getSelecionado();
+        if (selecionado == null) return;
+        salvarVinculosCargos(selecionado.getId());
+    }
+
+    private void salvarVinculosCargos(Long funcionarioId) {
+        List<VinculoCargo> vinculosCargos = new ArrayList<>();
+        List<List<VinculoFuncaoController>> vinculoFuncaoControllers = new ArrayList<>();
+        for (VinculoCargoController controller : vinculoCargoControllers) {
+            VinculoCargo vinculoCargo = controller.obterVinculoCargo(controller.getVinculoCargoId(), funcionarioId);
+            vinculosCargos.add(vinculoCargo);
+            vinculoFuncaoControllers.add(controller.getVinculoFuncaoControllers());
+        }
+        FeedbackExecutor.executar(feedback, () -> vinculoCargoService.salvarTodos(vinculosCargos));
+        System.out.println(vinculosCargos);
+        salvarVinculosFuncoes(vinculoFuncaoControllers);
+
+    }
+
+    private void salvarVinculosFuncoes(List<List<VinculoFuncaoController>> vinculoFuncaoControllers) {
+        List<VinculoFuncao> vinculosFuncoes = new ArrayList<>();
+        for (List<VinculoFuncaoController> controllers : vinculoFuncaoControllers) {
+            for (VinculoFuncaoController controller : controllers) {
+                VinculoFuncao vinculoFuncao = controller.obterVinculoFuncao(controller.getVinculoFuncaoId(), controller.getVinculoCargoId());
+                vinculosFuncoes.add(vinculoFuncao);
+
+            }
+        }
+        FeedbackExecutor.executar(feedback, () -> vinculoFuncaoService.salvarTodos(vinculosFuncoes));
     }
 
 }

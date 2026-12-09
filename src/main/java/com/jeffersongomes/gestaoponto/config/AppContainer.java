@@ -15,9 +15,11 @@ public class AppContainer {
     private final DatabaseConnection databaseConnection;
 
     // -------------------- DAOs --------------------
-    private final FuncionarioDAO funcionarioDAO;
     private final CargoDAO  cargoDAO;
     private final FuncaoDAO funcaoDAO;
+    private final FuncionarioDAO funcionarioDAO;
+    private final VinculoCargoDAO vinculoCargoDAO;
+    private final VinculoFuncaoDAO vinculoFuncaoDAO;
     private final HorarioTrabalhoDAO horarioTrabalhoDAO;
     private final PeriodoHorarioDAO periodoHorarioDAO;
     private final DataEspecialDAO dataEspecialDAO;
@@ -27,6 +29,8 @@ public class AppContainer {
 
     // -------------------- Validators --------------------
     private final Validator<Funcionario> funcionarioValidator;
+    private final Validator<VinculoCargo> vinculoCargoValidator;
+    private final Validator<VinculoFuncao> vinculoFuncaoValidator;
     private final Validator<Cargo> cargoValidator;
     private final Validator<Funcao> funcaoValidator;
     private final Validator<HorarioTrabalho> horarioTrabalhoValidator;
@@ -43,6 +47,8 @@ public class AppContainer {
     private final MarcacaoPontoService marcacaoPontoService;
     private final AjustePontoService ajustePontoService;
     private final AusenciaService ausenciaService;
+    private final VinculoCargoService vinculoCargoService;
+    private final VinculoFuncaoService vinculoFuncaoService;
 
     // -------------------- UI --------------------
     private final UIFeedback feedback;
@@ -53,9 +59,11 @@ public class AppContainer {
         this.databaseConnection = databaseConnection;
 
         // DAOs
-        this.funcionarioDAO = new FuncionarioDAO(databaseConnection);
         this.cargoDAO = new CargoDAO(databaseConnection);
         this.funcaoDAO = new FuncaoDAO(databaseConnection);
+        this.funcionarioDAO = new FuncionarioDAO(databaseConnection);
+        this.vinculoCargoDAO = new VinculoCargoDAO(databaseConnection);
+        this.vinculoFuncaoDAO = new VinculoFuncaoDAO(databaseConnection);
         this.periodoHorarioDAO = new PeriodoHorarioDAO(databaseConnection);
         this.horarioTrabalhoDAO = new HorarioTrabalhoDAO(databaseConnection, periodoHorarioDAO);
         this.dataEspecialDAO = new DataEspecialDAO(databaseConnection);
@@ -71,12 +79,16 @@ public class AppContainer {
         this.dataEspecialValidator = new DataEspecialValidator();
         this.ajustePontoValidator = new AjustePontoValidator();
         this.ausenciaValidator = new AusenciaValidator();
+        this.vinculoCargoValidator = new VinculoCargoValidator();
+        this.vinculoFuncaoValidator = new VinculoFuncaoValidator();
 
         // Services
         this.funcionarioService = new FuncionarioService(funcionarioDAO, funcionarioValidator);
+        this.vinculoCargoService = new VinculoCargoService(vinculoCargoDAO, vinculoCargoValidator);
+        this.vinculoFuncaoService = new VinculoFuncaoService(vinculoFuncaoDAO, vinculoFuncaoValidator);
         this.cargoService = new CargoService(cargoDAO, cargoValidator);
         this.funcaoService = new FuncaoService(funcaoDAO, funcaoValidator);
-        this.horarioTrabalhoService = new HorarioTrabalhoService(horarioTrabalhoDAO);
+        this.horarioTrabalhoService = new HorarioTrabalhoService(horarioTrabalhoDAO, horarioTrabalhoValidator);
         this.dataEspecialService = new DataEspecialService(dataEspecialDAO, dataEspecialValidator);
         this.marcacaoPontoService = new MarcacaoPontoService(marcacaoPontoDAO);
         this.ajustePontoService = new AjustePontoService(ajustePontoDAO, ajustePontoValidator);
@@ -92,7 +104,7 @@ public class AppContainer {
     }
 
     public FuncionarioController createFuncionarioController() {
-        return new FuncionarioController(feedback, funcionarioService, cargoService, funcaoService);
+        return new FuncionarioController(feedback, funcionarioService, cargoService, funcaoService, vinculoCargoService, vinculoFuncaoService);
     }
 
     public HorarioTrabalhoController createHorarioTrabalhoController() {

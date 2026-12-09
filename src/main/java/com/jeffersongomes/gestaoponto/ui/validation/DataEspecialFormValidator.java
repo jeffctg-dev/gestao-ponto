@@ -18,9 +18,9 @@ public class DataEspecialFormValidator extends FormValidator {
 
     public boolean isValid() {
         if (isNull(tipo)) { errorMessage = "Selecione o tipo de data especial."; return false; }
-        if (isEmpty(data)) { errorMessage = "Preencha a data."; return false; }
+        if (isNullOrEmpty(data)) { errorMessage = "Preencha a data."; return false; }
         if (isValidDate(data)) { errorMessage = "Preencha uma data válida."; return  false; }
-        if (isEmpty(descricao)) { errorMessage = "Informe uma descrição para a data especial."; return false; }
+        if (isNullOrEmpty(descricao)) { errorMessage = "Informe uma descrição para a data especial."; return false; }
         if (isNull(repetirAnualmente)) { errorMessage = "Informe se a data especial repete anualmente ou não."; return false; }
         return true;
     }

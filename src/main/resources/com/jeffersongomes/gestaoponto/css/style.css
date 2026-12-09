@@ -1,5 +1,5 @@
 .page-content {
-    -fx-max-width: 900px;
+    -fx-max-width: 1280px;
     -fx-alignment: top-center;
     -fx-background-color: white;
     -fx-border-color: #ccc;
@@ -82,4 +82,25 @@
 .btn-red:hover {
     -fx-background-color: #dc3545;
     -fx-text-fill: white;
+}
+
+/* Card de vínculo */
+.card-vinculo {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #d0d7de;
+    -fx-border-width: 1;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 2);
+}
+
+/* Card de função */
+.card-funcao {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #e9ecef;
+    -fx-border-width: 1;
+    -fx-padding: 12;
 }

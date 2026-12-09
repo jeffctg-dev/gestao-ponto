@@ -18,31 +18,40 @@ public class MarcacaoPontoDAO extends BaseDAO{
         super(databaseConnection);
     }
 
+
     public void saveAll(List<MarcacaoPonto> marcacoes) {
         Objects.requireNonNull(marcacoes);
 
-        String sql = "INSERT OR IGNORE INTO marcacao_ponto (id_ponto, data_hora) VALUES (?, ?)";
+        String sql = """
+            INSERT OR IGNORE INTO marcacao_ponto
+            (id_ponto, data_hora)
+            VALUES (?, ?)
+            """;
 
-        execute("inserir marcações de ponto", conn ->  {
-            try (conn; PreparedStatement stmt = conn.prepareStatement(sql)) {
-                conn.setAutoCommit(false);
+        execute("inserir marcações de ponto", conn -> {
+            conn.setAutoCommit(false);
 
+            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                 for (MarcacaoPonto marcacao : marcacoes) {
                     stmt.setString(1, marcacao.getIdPonto());
-                    stmt.setString(2, (DateTimeUtils.formatarDataHora(marcacao.getDataHora())));
+                    stmt.setString(2, marcacao.getDataHora().toString());
                     stmt.addBatch();
-
                 }
+
                 stmt.executeBatch();
                 conn.commit();
-                conn.setAutoCommit(false);
 
+            } catch (SQLException | RuntimeException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
             }
 
             return null;
         });
-
     }
+
 
     public List<MarcacaoPonto> findAllByFuncionarioAndDate(String idPonto, LocalDate data) {
 
@@ -84,7 +93,7 @@ public class MarcacaoPontoDAO extends BaseDAO{
     private MarcacaoPonto mapToEntity(ResultSet rs) throws SQLException {
         Long id = rs.getLong("id");
         String idPonto = rs.getString("id_ponto");
-        LocalDateTime dataHora = LocalDateTime.parse(rs.getString("data_hora"), DateTimeUtils.DATE_TIME_FORMATTER);
+        LocalDateTime dataHora = LocalDateTime.parse(rs.getString("data_hora"));
 
         return new MarcacaoPonto(
                 id,

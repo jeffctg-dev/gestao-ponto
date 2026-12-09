@@ -21,18 +21,13 @@ class FuncionarioDAOTest extends BaseDAOTest {
     protected void criarTabelas() throws SQLException {
         executarSQL("""
                 CREATE TABLE IF NOT EXISTS funcionario (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    cpf TEXT NOT NULL,
-                    nome TEXT NOT NULL,
-                    data_nascimento TEXT,
-                    matricula TEXT,
-                    data_admissao TEXT,
-                    regime_trabalho TEXT,
-                    cargo_id INTEGER,
-                    funcao_id INTEGER,
-                    id_ponto TEXT,
-                    ativo INTEGER
-                )
+                     id INTEGER PRIMARY KEY AUTOINCREMENT,
+                     cpf TEXT NOT NULL,
+                     nome TEXT NOT NULL,
+                     nome_social TEXT,
+                     data_nascimento TEXT NOT NULL,
+                     id_ponto TEXT NOT NULL UNIQUE
+                 );
                 """);
     }
 
@@ -66,23 +61,12 @@ class FuncionarioDAOTest extends BaseDAOTest {
         assertNotNull(encontrado);
         assertEquals(funcionario.getCpf(), encontrado.getCpf());
         assertEquals(funcionario.getNome(), encontrado.getNome());
+        assertEquals(funcionario.getNomeSocial(), encontrado.getNomeSocial());
         assertEquals(
                 funcionario.getDataNascimento(),
                 encontrado.getDataNascimento()
         );
-        assertEquals(funcionario.getMatricula(), encontrado.getMatricula());
-        assertEquals(
-                funcionario.getDataAdmissao(),
-                encontrado.getDataAdmissao()
-        );
-        assertEquals(
-                funcionario.getRegimeTrabalho(),
-                encontrado.getRegimeTrabalho()
-        );
-        assertEquals(funcionario.getCargoId(), encontrado.getCargoId());
-        assertEquals(funcionario.getFuncaoId(), encontrado.getFuncaoId());
         assertEquals(funcionario.getIdPonto(), encontrado.getIdPonto());
-        assertEquals(funcionario.isAtivo(), encontrado.isAtivo());
     }
 
     // FIND BY ID
@@ -115,8 +99,11 @@ class FuncionarioDAOTest extends BaseDAOTest {
         Funcionario primeiro = criarFuncionarioValido();
         Funcionario segundo = criarFuncionarioValido(
                 "98765432100",
-                "Maria Silva"
-        );
+                "Maria Silva",
+                "Silva Maria",
+                LocalDate.of(2010, 2, 15),
+                "987654321"
+                );
 
         dao.insert(primeiro);
         dao.insert(segundo);
@@ -145,16 +132,11 @@ class FuncionarioDAOTest extends BaseDAOTest {
 
         Funcionario atualizado = new Funcionario(
                 original.getId(),
-                original.getCpf(),
+                "01234567890",
                 "Nome Atualizado",
-                original.getDataNascimento(),
-                original.getMatricula(),
-                original.getDataAdmissao(),
-                original.getRegimeTrabalho(),
-                original.getCargoId(),
-                original.getFuncaoId(),
-                original.getIdPonto(),
-                original.isAtivo()
+                "Nome Social Atualizado",
+                LocalDate.of(2000, 1, 1),
+                "12345678"
         );
 
         dao.update(atualizado);
@@ -162,7 +144,12 @@ class FuncionarioDAOTest extends BaseDAOTest {
         Funcionario encontrado = dao.findById(original.getId());
 
         assertNotNull(encontrado);
+        assertEquals("01234567890", encontrado.getCpf());
         assertEquals("Nome Atualizado", encontrado.getNome());
+        assertEquals("Nome Social Atualizado", encontrado.getNomeSocial());
+        assertEquals(LocalDate.of(2000, 1, 1), encontrado.getDataNascimento());
+        assertEquals("12345678", encontrado.getIdPonto());
+
     }
 
     // INATIVAÇÃO
@@ -172,26 +159,27 @@ class FuncionarioDAOTest extends BaseDAOTest {
     private Funcionario criarFuncionarioValido() {
         return criarFuncionarioValido(
                 "12345678900",
-                "Jefferson Gomes"
+                "Jefferson Gomes",
+                null,
+                LocalDate.of(1993, 8, 13),
+                "98013174"
         );
     }
 
     private Funcionario criarFuncionarioValido(
             String cpf,
-            String nome
+            String nome,
+            String nomeSocial,
+            LocalDate dataNascimento,
+            String idPonto
     ) {
         return new Funcionario(
                 null,
                 cpf,
                 nome,
-                LocalDate.of(1990, 5, 1),
-                "M123",
-                LocalDate.of(2020, 1, 10),
-                RegimeTrabalho.CONCURSADO_EFETIVO,
-                1L,
-                1L,
-                "P001",
-                true
+                nomeSocial,
+                dataNascimento,
+                idPonto
         );
     }
 }

@@ -1,11 +1,100 @@
-CREATE TABLE IF NOT EXISTS ausencia (
+CREATE TABLE IF NOT EXISTS cargo (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    tipo TEXT NOT NULL,
-    data_inicio TEXT NOT NULL,
-    data_fim TEXT NOT NULL,
+    nome TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS funcao (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS funcionario (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cpf TEXT NOT NULL,
+    nome TEXT NOT NULL,
+    nome_social TEXT,
+    data_nascimento TEXT NOT NULL,
+    id_ponto TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS vinculo_cargo (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     funcionario_id INTEGER NOT NULL,
-    FOREIGN KEY (funcionario_id) REFERENCES funcionario(id),
-    UNIQUE (funcionario_id, data_inicio)
+    matricula TEXT NOT NULL,
+    regime_trabalho TEXT NOT NULL,
+    cargo_id INTEGER NOT NULL,
+    data_entrada TEXT NOT NULL,
+    data_saida TEXT,
+
+    FOREIGN KEY (funcionario_id)
+        REFERENCES funcionario(id),
+
+    FOREIGN KEY (cargo_id)
+        REFERENCES cargo(id),
+
+    CHECK (
+        data_saida IS NULL
+        OR data_saida >= data_entrada
+    )
+);
+
+CREATE TABLE IF NOT EXISTS vinculo_funcao (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    vinculo_cargo_id INTEGER NOT NULL,
+    funcao_id INTEGER NOT NULL,
+    data_inicio TEXT NOT NULL,
+    data_fim TEXT,
+
+    FOREIGN KEY (vinculo_cargo_id)
+        REFERENCES vinculo_cargo(id),
+
+    FOREIGN KEY (funcao_id)
+        REFERENCES funcao(id),
+
+    CHECK (
+        data_fim IS NULL
+        OR data_fim >= data_inicio
+    )
+);
+
+
+CREATE TABLE IF NOT EXISTS horario_trabalho (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    dia_semana TEXT NOT NULL,
+    funcionario_id INTEGER NOT NULL,
+
+    FOREIGN KEY (funcionario_id)
+        REFERENCES funcionario(id),
+
+    UNIQUE (funcionario_id, dia_semana)
+);
+
+CREATE TABLE IF NOT EXISTS periodo_horario (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    horario_trabalho_id INTEGER NOT NULL,
+    ordem INTEGER NOT NULL,
+    entrada TEXT NOT NULL,
+    saida TEXT NOT NULL,
+
+    FOREIGN KEY (horario_trabalho_id)
+        REFERENCES horario_trabalho(id) ON DELETE CASCADE,
+
+    UNIQUE (horario_trabalho_id, ordem)
+);
+
+CREATE TABLE IF NOT EXISTS data_especial (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    data TEXT NOT NULL UNIQUE,
+    descricao TEXT NOT NULL,
+    tipo TEXT NOT NULL,
+    repetir_anualmente BOOLEAN NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS marcacao_ponto (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_ponto TEXT NOT NULL,
+    data_hora TEXT NOT NULL,
+    UNIQUE (id_ponto, data_hora)
 );
 
 CREATE TABLE IF NOT EXISTS ajuste_ponto (
@@ -31,67 +120,44 @@ CREATE TABLE IF NOT EXISTS ajuste_ponto (
     )
 );
 
-CREATE TABLE IF NOT EXISTS cargo (
+CREATE TABLE IF NOT EXISTS ausencia (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nome TEXT NOT NULL UNIQUE
-);
-
-CREATE TABLE IF NOT EXISTS data_especial (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    data TEXT NOT NULL UNIQUE,
-    descricao TEXT NOT NULL,
     tipo TEXT NOT NULL,
-    repetir_anualmente BOOLEAN NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS funcao (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nome TEXT NOT NULL UNIQUE
-);
-
-CREATE TABLE IF NOT EXISTS funcionario (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    cpf TEXT NOT NULL UNIQUE,
-    nome TEXT NOT NULL,
-    data_nascimento TEXT NOT NULL,
-    matricula TEXT UNIQUE,
-    data_admissao TEXT NOT NULL,
-    regime_trabalho TEXT NOT NULL,
-    cargo_id INTEGER NOT NULL,
-    funcao_id INTEGER,
-    id_ponto TEXT NOT NULL UNIQUE,
-    ativo BOOLEAN NOT NULL,
-    FOREIGN KEY (cargo_id) REFERENCES cargo(id),
-    FOREIGN KEY (funcao_id) REFERENCES funcao(id)
-);
-
-CREATE TABLE IF NOT EXISTS horario_trabalho (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    dia_semana TEXT NOT NULL,
+    data_inicio TEXT NOT NULL,
+    data_fim TEXT NOT NULL,
     funcionario_id INTEGER NOT NULL,
+    FOREIGN KEY (funcionario_id) REFERENCES funcionario(id),
+    UNIQUE (funcionario_id, data_inicio)
+);
+
+CREATE TABLE IF NOT EXISTS folha_ponto (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    funcionario_id INTEGER NOT NULL,
+    nome_funcionario TEXT NOT NULL,
+    matricula TEXT,
+
+    mes INTEGER NOT NULL CHECK (mes BETWEEN 1 AND 12),
+    ano INTEGER NOT NULL CHECK (ano >= 1),
+
+    dados_diarios TEXT NOT NULL,
+
+    total_horas_previstas INTEGER NOT NULL DEFAULT 0
+        CHECK (total_horas_previstas >= 0),
+
+    total_horas_trabalhadas INTEGER NOT NULL DEFAULT 0
+        CHECK (total_horas_trabalhadas >= 0),
+
+    total_horas_excedentes INTEGER NOT NULL DEFAULT 0
+        CHECK (total_horas_excedentes >= 0),
+
+    total_horas_devidas INTEGER NOT NULL DEFAULT 0
+        CHECK (total_horas_devidas >= 0),
+
+    total_horas_abonadas INTEGER NOT NULL DEFAULT 0
+        CHECK (total_horas_abonadas >= 0),
 
     FOREIGN KEY (funcionario_id)
-        REFERENCES funcionario(id),
-
-    UNIQUE (funcionario_id, dia_semana)
-);
-
-CREATE TABLE IF NOT EXISTS marcacao_ponto (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    id_ponto TEXT NOT NULL,
-    data_hora TEXT NOT NULL,
-    UNIQUE (id_ponto, data_hora)
-);
-
-CREATE TABLE IF NOT EXISTS periodo_horario (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    horario_trabalho_id INTEGER NOT NULL,
-    ordem INTEGER NOT NULL,
-    entrada TEXT NOT NULL,
-    saida TEXT NOT NULL,
-
-    FOREIGN KEY (horario_trabalho_id)
-        REFERENCES horario_trabalho(id) ON DELETE CASCADE,
-
-    UNIQUE (horario_trabalho_id, ordem)
+        REFERENCES funcionario(id)
+        ON DELETE RESTRICT
 );

@@ -10,79 +10,45 @@ public class Funcionario {
     private Long id;
     private String cpf;
     private String nome;
+    private String nomeSocial;
     private LocalDate dataNascimento;
-    private String matricula;
-    private LocalDate dataAdmissao;
-    private RegimeTrabalho regimeTrabalho;
-    private Long cargoId;
-    private Long funcaoId;
     private String idPonto;
-    private boolean ativo;
 
-    public Funcionario(Long id, String cpf, String nome, LocalDate dataNascimento, String matricula, LocalDate dataAdmissao, RegimeTrabalho regimeTrabalho, Long cargoId, Long funcaoId, String idPonto, boolean ativo) {
+    public Funcionario(Long id, String cpf, String nome, String nomeSocial, LocalDate dataNascimento, String idPonto) {
         this.id = id;
         this.cpf = cpf;
         this.nome = nome;
+        this.nomeSocial = nomeSocial;
         this.dataNascimento = dataNascimento;
-        this.matricula = matricula;
-        this.dataAdmissao = dataAdmissao;
-        this.regimeTrabalho = regimeTrabalho;
-        this.cargoId = cargoId;
-        this.funcaoId = funcaoId;
         this.idPonto = idPonto;
-        this.ativo = ativo;
-    }
-
-    public Long getId() {
-        return id;
     }
 
     public void setId(Long id) {
         this.id = id;
     }
 
-    public String getCpf() {
-        return cpf;
+    public Long getId() {
+        return id;
     }
 
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
+    public String getCpf() {
+        return cpf;
     }
 
     public String getNome() {
         return nome;
     }
 
+    public String getNomeSocial() {
+        return nomeSocial;
+    }
+
     public LocalDate getDataNascimento() {
         return dataNascimento;
     }
 
-    public String getMatricula() {
-        return matricula;
-    }
-
-    public LocalDate getDataAdmissao() {
-        return dataAdmissao;
-    }
-
-    public RegimeTrabalho getRegimeTrabalho() {
-        return regimeTrabalho;
-    }
-
-    public Long getCargoId() {
-        return cargoId;
-    }
-
-    public Long getFuncaoId() {
-        return funcaoId;
-    }
-
     public String getIdPonto() {
         return idPonto;
-    }
-
-    public boolean isAtivo() {
-        return ativo;
     }
 
     @Override
@@ -103,14 +69,9 @@ public class Funcionario {
                 "id=" + id +
                 ", cpf='" + cpf + '\'' +
                 ", nome='" + nome + '\'' +
+                ", nomeSocial='" + nomeSocial + '\'' +
                 ", dataNascimento=" + dataNascimento +
-                ", matricula='" + matricula + '\'' +
-                ", dataAdmissao=" + dataAdmissao +
-                ", regimeTrabalho=" + regimeTrabalho +
-                ", cargoId=" + cargoId +
-                ", funcaoId=" + funcaoId +
                 ", idPonto='" + idPonto + '\'' +
-                ", ativo=" + ativo +
                 '}';
     }
 

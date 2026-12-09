@@ -15,7 +15,7 @@ public abstract class FormValidator {
         return errorMessage;
     }
 
-    protected boolean isEmpty(String value) {
+    protected boolean isNullOrEmpty(String value) {
         return value == null || value.trim().isEmpty();
     }
 
@@ -27,7 +27,7 @@ public abstract class FormValidator {
      * Verifica se uma String representa uma data válida e não anterior a 01/01/1900
      */
     protected boolean isValidDate(String dateStr) {
-        if (isEmpty(dateStr)) {
+        if (isNullOrEmpty(dateStr)) {
             return false;
         }
 
@@ -44,7 +44,7 @@ public abstract class FormValidator {
      * Verifica se a data não é futura
      */
     protected boolean isNotFutureDate(String dateStr) {
-        if (isEmpty(dateStr)) return false;
+        if (isNullOrEmpty(dateStr)) return false;
 
         try {
             LocalDate date = LocalDate.parse(dateStr, DateTimeUtils.DATE_FORMATTER);

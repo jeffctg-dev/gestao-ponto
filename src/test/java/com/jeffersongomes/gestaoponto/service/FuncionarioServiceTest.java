@@ -37,14 +37,9 @@ class FuncionarioServiceTest
                 1L,
                 "12345678900",
                 "João da Silva",
+                null,
                 LocalDate.of(1990, 5, 15),
-                "12345",
-                LocalDate.of(2020, 1, 10),
-                null,
-                1L,
-                null,
-                "PONTO001",
-                true
+                "PONTO001"
         );
     }
 
@@ -58,14 +53,9 @@ class FuncionarioServiceTest
                 2L,
                 "98765432100",
                 "Maria Souza",
+                null,
                 LocalDate.of(1985, 8, 20),
-                "67890",
-                LocalDate.of(2018, 3, 1),
-                null,
-                2L,
-                null,
-                "PONTO002",
-                true
+                "PONTO002"
         );
 
         when(dao.findAll()).thenReturn(
@@ -109,28 +99,19 @@ class FuncionarioServiceTest
                 2L,
                 "98765432100",
                 "Maria Souza",
+                null,
                 LocalDate.of(1985, 8, 20),
-                "67890",
-                LocalDate.of(2018, 3, 1),
-                null,
-                2L,
-                null,
-                "PONTO002",
-                true
+
+                "PONTO002"
         );
 
         Funcionario funcionario3 = new Funcionario(
                 3L,
                 "11122233344",
                 "Carlos Oliveira",
+                null,
                 LocalDate.of(1992, 2, 10),
-                "54321",
-                LocalDate.of(2022, 6, 15),
-                null,
-                1L,
-                null,
-                "PONTO003",
-                false
+                "PONTO003"
         );
 
         when(dao.findAll()).thenReturn(

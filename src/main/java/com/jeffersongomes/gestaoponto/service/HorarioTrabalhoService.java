@@ -4,6 +4,7 @@ import com.jeffersongomes.gestaoponto.dao.HorarioTrabalhoDAO;
 import com.jeffersongomes.gestaoponto.exception.ValidationException;
 import com.jeffersongomes.gestaoponto.model.HorarioTrabalho;
 import com.jeffersongomes.gestaoponto.model.PeriodoHorario;
+import com.jeffersongomes.gestaoponto.validator.Validator;
 
 import java.time.LocalTime;
 import java.util.List;
@@ -12,9 +13,11 @@ import java.util.Objects;
 public class HorarioTrabalhoService {
 
     private final HorarioTrabalhoDAO dao;
+    private final Validator<HorarioTrabalho> validator;
 
-    public HorarioTrabalhoService(HorarioTrabalhoDAO dao) {
+    public HorarioTrabalhoService(HorarioTrabalhoDAO dao, Validator<HorarioTrabalho> validator) {
         this.dao = Objects.requireNonNull(dao);
+        this.validator = validator;
     }
 
     public void salvarHorarios(

@@ -28,8 +28,8 @@ public class AjustePontoFormValidator extends FormValidator {
         if (isValidDate(data)) { errorMessage = "Data inválida."; return  false; }
         if (operacao.equals(AjustePonto.Operacao.INCLUSAO) && isNull(hora)) { errorMessage = "Preencha uma hora."; return false; }
         if (operacao.equals(AjustePonto.Operacao.DESCONSIDERACAO) && isNull(marcacao)) { errorMessage = "Selecione uma marcação de ponto."; return false; }
-        if (isEmpty(justificativa)) { errorMessage = "Selecione uma justificativa para o ajuste de ponto."; return false; }
-        if (justificativa.equals("Outras") && isEmpty(descricao)) { errorMessage = "Preencha uma descrição para a justificativa."; return false; }
+        if (isNullOrEmpty(justificativa)) { errorMessage = "Selecione uma justificativa para o ajuste de ponto."; return false; }
+        if (justificativa.equals("Outras") && isNullOrEmpty(descricao)) { errorMessage = "Preencha uma descrição para a justificativa."; return false; }
         return true;
     }
 

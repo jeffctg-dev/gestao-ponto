@@ -21,9 +21,8 @@ public class App extends Application {
             ScreenManager.initialize(container);
 
             stage.setTitle("Sistema de Gestão de Ponto");
-            stage.setWidth(1280);
-            stage.setHeight(720);
-            stage.setResizable(false);
+            stage.setWidth(1920);
+            stage.setHeight(1080);
 
             // TODO solicitar cadastro de dados da empresa antes de abrir demais opções do programa
             ScreenManager.trocarCena(stage, "/com/jeffersongomes/gestaoponto/view/main.fxml");
