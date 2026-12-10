@@ -18,10 +18,11 @@ public class AppContainer {
     private final CargoDAO  cargoDAO;
     private final FuncaoDAO funcaoDAO;
     private final FuncionarioDAO funcionarioDAO;
-    private final VinculoCargoDAO vinculoCargoDAO;
     private final VinculoFuncaoDAO vinculoFuncaoDAO;
-    private final HorarioTrabalhoDAO horarioTrabalhoDAO;
+    private final VinculoCargoDAO vinculoCargoDAO;
     private final PeriodoHorarioDAO periodoHorarioDAO;
+    private final HorarioTrabalhoDAO horarioTrabalhoDAO;
+    private final JornadaTrabalhoDAO jornadaTrabalhoDAO;
     private final DataEspecialDAO dataEspecialDAO;
     private final MarcacaoPontoDAO marcacaoPontoDAO;
     private final AjustePontoDAO ajustePontoDAO;
@@ -29,11 +30,12 @@ public class AppContainer {
 
     // -------------------- Validators --------------------
     private final Validator<Funcionario> funcionarioValidator;
-    private final Validator<VinculoCargo> vinculoCargoValidator;
     private final Validator<VinculoFuncao> vinculoFuncaoValidator;
+    private final Validator<VinculoCargo> vinculoCargoValidator;
     private final Validator<Cargo> cargoValidator;
     private final Validator<Funcao> funcaoValidator;
     private final Validator<HorarioTrabalho> horarioTrabalhoValidator;
+    private final Validator<JornadaTrabalho> jornadaTrabalhoValidator;
     private final Validator<DataEspecial> dataEspecialValidator;
     private final Validator<AjustePonto> ajustePontoValidator;
     private final Validator<Ausencia> ausenciaValidator;
@@ -43,12 +45,13 @@ public class AppContainer {
     private final CargoService cargoService;
     private final FuncaoService funcaoService;
     private final HorarioTrabalhoService horarioTrabalhoService;
+    private final JornadaTrabalhoService jornadaTrabalhoService;
     private final DataEspecialService dataEspecialService;
     private final MarcacaoPontoService marcacaoPontoService;
     private final AjustePontoService ajustePontoService;
     private final AusenciaService ausenciaService;
-    private final VinculoCargoService vinculoCargoService;
     private final VinculoFuncaoService vinculoFuncaoService;
+    private final VinculoCargoService vinculoCargoService;
 
     // -------------------- UI --------------------
     private final UIFeedback feedback;
@@ -62,10 +65,11 @@ public class AppContainer {
         this.cargoDAO = new CargoDAO(databaseConnection);
         this.funcaoDAO = new FuncaoDAO(databaseConnection);
         this.funcionarioDAO = new FuncionarioDAO(databaseConnection);
-        this.vinculoCargoDAO = new VinculoCargoDAO(databaseConnection);
         this.vinculoFuncaoDAO = new VinculoFuncaoDAO(databaseConnection);
+        this.vinculoCargoDAO = new VinculoCargoDAO(databaseConnection, vinculoFuncaoDAO);
         this.periodoHorarioDAO = new PeriodoHorarioDAO(databaseConnection);
         this.horarioTrabalhoDAO = new HorarioTrabalhoDAO(databaseConnection, periodoHorarioDAO);
+        this.jornadaTrabalhoDAO = new JornadaTrabalhoDAO(databaseConnection, horarioTrabalhoDAO);
         this.dataEspecialDAO = new DataEspecialDAO(databaseConnection);
         this.marcacaoPontoDAO = new MarcacaoPontoDAO(databaseConnection);
         this.ajustePontoDAO = new AjustePontoDAO(databaseConnection);
@@ -76,6 +80,7 @@ public class AppContainer {
         this.cargoValidator = new CargoValidator();
         this.funcaoValidator = new FuncaoValidator();
         this.horarioTrabalhoValidator = new HorarioTrabalhoValidator();
+        this.jornadaTrabalhoValidator = new JornadaTrabalhoValidator();
         this.dataEspecialValidator = new DataEspecialValidator();
         this.ajustePontoValidator = new AjustePontoValidator();
         this.ausenciaValidator = new AusenciaValidator();
@@ -89,6 +94,7 @@ public class AppContainer {
         this.cargoService = new CargoService(cargoDAO, cargoValidator);
         this.funcaoService = new FuncaoService(funcaoDAO, funcaoValidator);
         this.horarioTrabalhoService = new HorarioTrabalhoService(horarioTrabalhoDAO, horarioTrabalhoValidator);
+        this.jornadaTrabalhoService = new JornadaTrabalhoService(jornadaTrabalhoDAO, jornadaTrabalhoValidator);
         this.dataEspecialService = new DataEspecialService(dataEspecialDAO, dataEspecialValidator);
         this.marcacaoPontoService = new MarcacaoPontoService(marcacaoPontoDAO);
         this.ajustePontoService = new AjustePontoService(ajustePontoDAO, ajustePontoValidator);
@@ -107,8 +113,8 @@ public class AppContainer {
         return new FuncionarioController(feedback, funcionarioService, cargoService, funcaoService, vinculoCargoService, vinculoFuncaoService);
     }
 
-    public HorarioTrabalhoController createHorarioTrabalhoController() {
-        return new HorarioTrabalhoController(feedback, horarioTrabalhoService, funcionarioService);
+    public JornadaTrabalhoController createJornadaTrabalhoController() {
+        return new JornadaTrabalhoController(feedback, jornadaTrabalhoService, horarioTrabalhoService, funcionarioService);
     }
 
     public DataEspecialController createDataEspecialController() {
@@ -126,7 +132,7 @@ public class AppContainer {
     public Object createController(Class<?> controllerClass) {
         if (controllerClass == MainController.class) return createMainController();
         if (controllerClass == FuncionarioController.class) return createFuncionarioController();
-        if (controllerClass == HorarioTrabalhoController.class) return createHorarioTrabalhoController();
+        if (controllerClass == JornadaTrabalhoController.class) return createJornadaTrabalhoController();
         if (controllerClass == DataEspecialController.class) return createDataEspecialController();
         if (controllerClass == AjustePontoController.class) return createAjustePontpoController();
         if (controllerClass == AusenciaController.class) return createAusenciaController();

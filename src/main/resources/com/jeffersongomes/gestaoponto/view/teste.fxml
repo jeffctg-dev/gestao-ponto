@@ -59,8 +59,8 @@
                         <Label text="Matrícula" />
                         <TextField promptText="Digite a matrícula" GridPane.rowIndex="1" />
 
-                        <Label text="Regime" GridPane.columnIndex="1" />
-                        <ComboBox maxWidth="Infinity" promptText="Selecione um regime" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Regime de contratação" GridPane.columnIndex="1" />
+                        <ComboBox maxWidth="Infinity" promptText="Selecione um regime de contratação" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                         <Label text="Cargo" GridPane.columnSpan="2" GridPane.rowIndex="2" />
                         <HBox spacing="8.0" GridPane.columnSpan="2" GridPane.rowIndex="3">

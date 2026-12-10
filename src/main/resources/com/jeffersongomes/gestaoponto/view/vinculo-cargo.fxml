@@ -47,8 +47,8 @@
                 <Label text="Matrícula" />
                 <TextField fx:id="tfMatricula" GridPane.rowIndex="1" />
 
-                <Label text="Regime" GridPane.columnIndex="1" />
-                <ComboBox fx:id="cbRegimes" maxWidth="Infinity" promptText="Selecione um regime" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Regime de contratação" GridPane.columnIndex="1" />
+                <ComboBox fx:id="cbRegimes" maxWidth="Infinity" promptText="Selecione um regime de contratação" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                 <Label text="Cargo" GridPane.rowIndex="2" />
                 <HBox fx:id="hbCargos" spacing="10.0" GridPane.rowIndex="3">
@@ -89,7 +89,7 @@
             <Button fx:id="btnAdicionarFuncoes" mnemonicParsing="false" onAction="#onBtnAdicionarVinculoFuncao" text="Adicionar função" />
          </children>
       </HBox>
-      <VBox fx:id="vcVinculosFuncoes" spacing="10.0" />
+      <VBox fx:id="vcVinculosFuncao" spacing="10.0" />
     </children>
 
 </VBox>

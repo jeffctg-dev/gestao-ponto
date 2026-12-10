@@ -254,6 +254,8 @@ public class HorarioTrabalhoDAOTest extends BaseDAOTest {
                 null,
                 diaSemana,
                 funcionarioId,
+                null,
+                null,
                 new ArrayList<>()
         );
     }

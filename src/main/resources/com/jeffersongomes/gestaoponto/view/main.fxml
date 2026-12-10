@@ -19,7 +19,7 @@
                     <MenuItem mnemonicParsing="false" onAction="#abrirTelaFuncionario" text="Cadastro" />
                 </Menu>
                 <Menu mnemonicParsing="false" text="Jornada de trabalho">
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaHorarioTrabalho" text="Horários de trabalho" />
+                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaHorarioTrabalho" text="Cadastro" />
                     <MenuItem mnemonicParsing="false" text="Regras de horário" />
                     <MenuItem mnemonicParsing="false" onAction="#abrirTelaDataEspecial" text="Datas especiais" />
                 </Menu>

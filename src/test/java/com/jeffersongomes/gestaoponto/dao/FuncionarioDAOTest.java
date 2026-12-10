@@ -1,6 +1,5 @@
 package com.jeffersongomes.gestaoponto.dao;
 
-import com.jeffersongomes.gestaoponto.enums.RegimeTrabalho;
 import com.jeffersongomes.gestaoponto.model.Funcionario;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

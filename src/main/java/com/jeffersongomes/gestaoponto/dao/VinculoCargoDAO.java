@@ -2,13 +2,11 @@ package com.jeffersongomes.gestaoponto.dao;
 
 
 import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
-import com.jeffersongomes.gestaoponto.enums.RegimeTrabalho;
+import com.jeffersongomes.gestaoponto.enums.RegimeContratacao;
 import com.jeffersongomes.gestaoponto.model.VinculoCargo;
+import com.jeffersongomes.gestaoponto.model.VinculoFuncao;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,10 +15,76 @@ import java.util.Objects;
 
 public final class VinculoCargoDAO extends AbstractDAO<VinculoCargo> {
 
+    private final VinculoFuncaoDAO vinculoFuncaoDAO;
     private static final String TABLE = "vinculo_cargo";
 
-    public VinculoCargoDAO(DatabaseConnection databaseConnection) {
+    public VinculoCargoDAO(DatabaseConnection databaseConnection, VinculoFuncaoDAO vinculoFuncaoDAO) {
         super(databaseConnection, TABLE, "id");
+        this.vinculoFuncaoDAO = vinculoFuncaoDAO;
+    }
+
+    public void saveAll(List<VinculoCargo> vinculosCargo) {
+
+        Objects.requireNonNull(vinculosCargo);
+
+        executeTransaction("salvar vínculos de cargo", conn -> {
+
+            for (VinculoCargo vinculoCargo : vinculosCargo) {
+
+                Long vinculoCargoId = insert(vinculoCargo, conn);
+
+                List<VinculoFuncao> vinculosFuncao =
+                        vinculoCargo.getVinculosFuncao();
+
+                if (vinculosFuncao != null && !vinculosFuncao.isEmpty()) {
+                    vinculoFuncaoDAO.insertAll(
+                            vinculoCargoId,
+                            vinculosFuncao,
+                            conn
+                    );
+                }
+            }
+
+            return null;
+        });
+    }
+
+    private Long insert(
+            VinculoCargo entity,
+            Connection conn) throws SQLException {
+
+        String sql = """
+            INSERT INTO vinculo_cargo (
+                funcionario_id,
+                matricula,
+                regime_contratacao,
+                cargo_id,
+                data_entrada,
+                data_saida
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
+            """;
+
+        try (PreparedStatement stmt = conn.prepareStatement(
+                sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            stmt.setLong(1, entity.getFuncionarioId());
+
+            mapToStatement(stmt, entity);
+
+            stmt.executeUpdate();
+
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
+
+                if (rs.next()) {
+                    return rs.getLong(1);
+                }
+
+                throw new SQLException(
+                        "Não foi possível obter o ID do vínculo de cargo."
+                );
+            }
+        }
     }
 
     @Override
@@ -28,7 +92,7 @@ public final class VinculoCargoDAO extends AbstractDAO<VinculoCargo> {
 
         String sql = """
                 INSERT INTO vinculo_cargo
-                (funcionario_id, matricula, regime_trabalho, cargo_id, data_entrada, data_saida)
+                (funcionario_id, matricula, regime_contratacao, cargo_id, data_entrada, data_saida)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """;
 
@@ -63,7 +127,7 @@ public final class VinculoCargoDAO extends AbstractDAO<VinculoCargo> {
                 UPDATE vinculo_cargo SET
                     funcionario_id = ?,
                     matricula = ?,
-                    regime_trabalho = ?,
+                    regime_contratacao = ?,
                     cargo_id = ?,
                     data_entrada = ?,
                     data_saida = ?
@@ -95,7 +159,7 @@ public final class VinculoCargoDAO extends AbstractDAO<VinculoCargo> {
             PreparedStatement stmt, VinculoCargo entity) throws SQLException {
         stmt.setLong(1, entity.getFuncionarioId());
         stmt.setString(2, entity.getMatricula());
-        stmt.setString(3, entity.getRegime().toString());
+        stmt.setString(3, entity.getRegimeContratacao().toString());
         stmt.setLong(4, entity.getCargoId());
         stmt.setString(5, entity.getDataEntrada().toString());
 
@@ -112,7 +176,7 @@ public final class VinculoCargoDAO extends AbstractDAO<VinculoCargo> {
         Long id = rs.getLong("id");
         Long funcionarioId = rs.getLong("funcionario_id");
         String matricula = rs.getString("matricula");
-        RegimeTrabalho regime = RegimeTrabalho.valueOf(rs.getString("regime_trabalho"));
+        RegimeContratacao regimeContratacao = RegimeContratacao.valueOf(rs.getString("regime_contratacao"));
         Long cargoId = rs.getLong("cargo_id");
         LocalDate dataEntrada = LocalDate.parse(rs.getString("data_entrada"));
         String dataSaidaStr = rs.getString("data_saida");
@@ -121,10 +185,11 @@ public final class VinculoCargoDAO extends AbstractDAO<VinculoCargo> {
                 id,
                 funcionarioId,
                 matricula,
-                regime,
+                regimeContratacao,
                 cargoId,
                 dataEntrada,
-                dataSaida
+                dataSaida,
+                null
         );
     }
 

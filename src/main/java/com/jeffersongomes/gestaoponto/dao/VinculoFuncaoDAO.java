@@ -2,13 +2,9 @@ package com.jeffersongomes.gestaoponto.dao;
 
 
 import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
-import com.jeffersongomes.gestaoponto.model.VinculoCargo;
 import com.jeffersongomes.gestaoponto.model.VinculoFuncao;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +17,37 @@ public final class VinculoFuncaoDAO extends AbstractDAO<VinculoFuncao> {
 
     public VinculoFuncaoDAO(DatabaseConnection databaseConnection) {
         super(databaseConnection, TABLE, "id");
+    }
+
+    public void insertAll(
+            Long vinculoCargoId,
+            List<VinculoFuncao> vinculosFuncao,
+            Connection conn
+    ) throws SQLException {
+
+        String sql = """
+            INSERT INTO vinculo_funcao (
+                vinculo_cargo_id,
+                funcao_id,
+                data_inicio,
+                data_fim
+            ) VALUES (?, ?, ?, ?)
+            """;
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            for (VinculoFuncao vinculoFuncao : vinculosFuncao) {
+
+                vinculoFuncao.setVinculoCargoId(vinculoCargoId);
+
+                mapToStatement(stmt, vinculoFuncao);
+
+                stmt.addBatch();
+            }
+
+            stmt.executeBatch();
+
+            stmt.executeBatch();
+        }
     }
 
     @Override
@@ -127,7 +154,7 @@ public final class VinculoFuncaoDAO extends AbstractDAO<VinculoFuncao> {
 
             String sql = "SELECT * FROM vinculo_funcao WHERE vinculo_cargo_id = ?";
 
-            List<VinculoFuncao> vinculosFuncoes = new ArrayList<>();
+            List<VinculoFuncao> vinculosFuncao = new ArrayList<>();
 
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
@@ -139,12 +166,12 @@ public final class VinculoFuncaoDAO extends AbstractDAO<VinculoFuncao> {
 
                         VinculoFuncao vinculoFuncao = mapToEntity(rs);
 
-                        vinculosFuncoes.add(vinculoFuncao);
+                        vinculosFuncao.add(vinculoFuncao);
                     }
                 }
             }
 
-            return vinculosFuncoes;
+            return vinculosFuncao;
 
         });
 

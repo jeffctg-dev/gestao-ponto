@@ -1,6 +1,6 @@
 package com.jeffersongomes.gestaoponto.enums;
 
-public enum RegimeTrabalho {
+public enum     RegimeContratacao {
     CONCURSADO_EFETIVO("CONCURSADO EFETIVO"),
     CONTRATO_TEMPORARIO("CONTRATO TEMPORÁRIO"),
     CONTRATO_TERCEIRIZADO("CONTRATO TERCEIRIZADO"),
@@ -8,7 +8,7 @@ public enum RegimeTrabalho {
 
     private final String descricao;
 
-    RegimeTrabalho(String descricao) {
+    RegimeContratacao(String descricao) {
         this.descricao = descricao;
     }
 

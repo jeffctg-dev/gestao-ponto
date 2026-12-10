@@ -20,8 +20,8 @@ CREATE TABLE IF NOT EXISTS funcionario (
 CREATE TABLE IF NOT EXISTS vinculo_cargo (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     funcionario_id INTEGER NOT NULL,
-    matricula TEXT NOT NULL,
-    regime_trabalho TEXT NOT NULL,
+    matricula TEXT,
+    regime_contratacao TEXT NOT NULL,
     cargo_id INTEGER NOT NULL,
     data_entrada TEXT NOT NULL,
     data_saida TEXT,
@@ -58,15 +58,43 @@ CREATE TABLE IF NOT EXISTS vinculo_funcao (
 );
 
 
-CREATE TABLE IF NOT EXISTS horario_trabalho (
+CREATE TABLE IF NOT EXISTS jornada_trabalho (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    dia_semana TEXT NOT NULL,
     funcionario_id INTEGER NOT NULL,
+    data_inicio TEXT NOT NULL,
+    data_fim TEXT,
+    quantidade_dias_ciclo INTEGER,
+    data_inicio_ciclo TEXT,
 
     FOREIGN KEY (funcionario_id)
         REFERENCES funcionario(id),
 
-    UNIQUE (funcionario_id, dia_semana)
+    CHECK (
+        (quantidade_dias_ciclo IS NULL AND data_inicio_ciclo IS NULL)
+        OR
+        (quantidade_dias_ciclo > 0 AND data_inicio_ciclo IS NOT NULL)
+    ),
+
+    CHECK (data_fim IS NULL OR data_fim >= data_inicio)
+);
+
+CREATE TABLE IF NOT EXISTS horario_trabalho (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    jornada_trabalho_id INTEGER NOT NULL,
+    dia_semana INTEGER,
+    dia_ciclo INTEGER,
+
+    FOREIGN KEY (jornada_trabalho_id)
+        REFERENCES jornada_trabalho(id) ON DELETE CASCADE,
+
+    CHECK (
+        (dia_semana BETWEEN 1 AND 7 AND dia_ciclo IS NULL)
+        OR
+        (dia_semana IS NULL AND dia_ciclo > 0)
+    ),
+
+    UNIQUE (jornada_trabalho_id, dia_semana),
+    UNIQUE (jornada_trabalho_id, dia_ciclo)
 );
 
 CREATE TABLE IF NOT EXISTS periodo_horario (
@@ -79,8 +107,12 @@ CREATE TABLE IF NOT EXISTS periodo_horario (
     FOREIGN KEY (horario_trabalho_id)
         REFERENCES horario_trabalho(id) ON DELETE CASCADE,
 
+    CHECK (ordem > 0),
+    CHECK (entrada <> saida),
+
     UNIQUE (horario_trabalho_id, ordem)
 );
+
 
 CREATE TABLE IF NOT EXISTS data_especial (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -135,7 +167,7 @@ CREATE TABLE IF NOT EXISTS folha_ponto (
 
     funcionario_id INTEGER NOT NULL,
     nome_funcionario TEXT NOT NULL,
-    matricula TEXT,
+    nome_social TEXT,
 
     mes INTEGER NOT NULL CHECK (mes BETWEEN 1 AND 12),
     ano INTEGER NOT NULL CHECK (ano >= 1),

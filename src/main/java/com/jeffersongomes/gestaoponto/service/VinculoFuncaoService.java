@@ -1,7 +1,6 @@
 package com.jeffersongomes.gestaoponto.service;
 
 import com.jeffersongomes.gestaoponto.dao.VinculoFuncaoDAO;
-import com.jeffersongomes.gestaoponto.model.VinculoCargo;
 import com.jeffersongomes.gestaoponto.model.VinculoFuncao;
 import com.jeffersongomes.gestaoponto.validator.Validator;
 

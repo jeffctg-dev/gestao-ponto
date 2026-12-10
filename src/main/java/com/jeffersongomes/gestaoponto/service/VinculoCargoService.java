@@ -37,13 +37,7 @@ public class VinculoCargoService extends BaseService<VinculoCargo> {
 //    }
 
     public void salvarTodos(List<VinculoCargo> vinculos) {
-        vinculos.forEach(vinculo -> {
-            if (vinculo.getId() == null) {
-                vinculo.setId(vinculoCargoDAO.insert(vinculo).getId());
-            } else {
-                vinculoCargoDAO.update(vinculo);
-            }
-        });
+        vinculoCargoDAO.saveAll(vinculos);
     }
 
 //    public void salvarTodos(List<VinculoCargo> vinculos) {

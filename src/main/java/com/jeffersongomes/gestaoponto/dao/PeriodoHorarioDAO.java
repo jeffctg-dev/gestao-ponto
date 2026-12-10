@@ -21,71 +21,70 @@ public class PeriodoHorarioDAO extends BaseDAO {
 
     public void insertAll(
             List<PeriodoHorario> periodos,
-            Connection connection) {
+            Connection conn) throws SQLException {
 
         Objects.requireNonNull(periodos);
-        Objects.requireNonNull(connection);
+        Objects.requireNonNull(conn);
 
         if (periodos.isEmpty()) {
             return;
         }
 
-        execute(connection, "inserir períodos de horário em lote", conn -> {
+        String sql = """
+            INSERT INTO periodo_horario (
+                horario_trabalho_id,
+                ordem,
+                entrada,
+                saida
+            )
+            VALUES (?, ?, ?, ?)
+            """;
 
-            String sql = """
-                INSERT INTO periodo_horario
-                    (horario_trabalho_id, ordem, entrada, saida)
-                VALUES (?, ?, ?, ?)
-                """;
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            for (PeriodoHorario periodo : periodos) {
 
-                for (PeriodoHorario periodo : periodos) {
+                mapToStatement(stmt, periodo);
 
-                    mapToStatement(stmt, periodo);
-
-                    stmt.addBatch();
-                }
-
-                stmt.executeBatch();
+                stmt.addBatch();
             }
 
-            return null;
-        });
+            stmt.executeBatch();
+        }
     }
 
-    List<PeriodoHorario> findAllByHorarioTrabalho(
-            Long horarioTrabalhoId,
-            Connection connection) {
-
-        Objects.requireNonNull(horarioTrabalhoId);
-        Objects.requireNonNull(connection);
-
-        return execute(connection, "buscar períodos do horário de trabalho", conn -> {
-
-            String sql = """
-                SELECT *
-                FROM periodo_horario
-                WHERE horario_trabalho_id = ?
-                ORDER BY ordem
-                """;
-
-            List<PeriodoHorario> periodos = new ArrayList<>();
-
-            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-                stmt.setLong(1, horarioTrabalhoId);
-
-                try (ResultSet rs = stmt.executeQuery()) {
-                    while (rs.next()) {
-                        periodos.add(mapToEntity(rs));
-                    }
-                }
-            }
-
-            return periodos;
-        });
-    }
+//    List<PeriodoHorario> findAllByHorarioTrabalho(
+//            Long horarioTrabalhoId,
+//            Connection connection) {
+//
+//        Objects.requireNonNull(horarioTrabalhoId);
+//        Objects.requireNonNull(connection);
+//
+//        return execute(connection, "buscar períodos do horário de trabalho", conn -> {
+//
+//            String sql = """
+//                SELECT *
+//                FROM periodo_horario
+//                WHERE horario_trabalho_id = ?
+//                ORDER BY ordem
+//                """;
+//
+//            List<PeriodoHorario> periodos = new ArrayList<>();
+//
+//            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+//
+//                stmt.setLong(1, horarioTrabalhoId);
+//
+//                try (ResultSet rs = stmt.executeQuery()) {
+//                    while (rs.next()) {
+//                        periodos.add(mapToEntity(rs));
+//                    }
+//                }
+//            }
+//
+//            return periodos;
+//        });
+//    }
 
     private void mapToStatement(PreparedStatement stmt, PeriodoHorario entity) throws SQLException {
         stmt.setLong(1, entity.getHorarioTrabalhoId());
@@ -108,6 +107,32 @@ public class PeriodoHorarioDAO extends BaseDAO {
                 entrada,
                 saida
         );
+    }
+
+    public List<PeriodoHorario> findAllByHorarioTrabalho(
+            Long horarioTrabalhoId,
+            Connection conn) throws SQLException {
+
+        String sql = """
+            SELECT *
+            FROM periodo_horario
+            WHERE horario_trabalho_id = ?
+            ORDER BY ordem
+            """;
+
+        List<PeriodoHorario> periodos = new ArrayList<>();
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setLong(1, horarioTrabalhoId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    periodos.add(mapToEntity(rs));
+                }
+            }
+        }
+
+        return periodos;
     }
 
 }

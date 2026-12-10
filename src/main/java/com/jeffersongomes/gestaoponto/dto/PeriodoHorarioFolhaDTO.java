@@ -2,7 +2,8 @@ package com.jeffersongomes.gestaoponto.dto;
 
 import java.time.LocalTime;
 
-public record HorarioDiario(
+public record PeriodoHorarioFolhaDTO(
         LocalTime entrada,
         LocalTime saida
-) {}
+) {
+}

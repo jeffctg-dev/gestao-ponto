@@ -1,6 +1,6 @@
 package com.jeffersongomes.gestaoponto.controller;
 
-import com.jeffersongomes.gestaoponto.enums.RegimeTrabalho;
+import com.jeffersongomes.gestaoponto.enums.RegimeContratacao;
 import com.jeffersongomes.gestaoponto.model.Cargo;
 import com.jeffersongomes.gestaoponto.model.VinculoCargo;
 import com.jeffersongomes.gestaoponto.model.VinculoFuncao;
@@ -30,7 +30,7 @@ public class VinculoCargoController {
     @FXML
     private ComboBox<Cargo> cbCargos;
     @FXML
-    private ComboBox<RegimeTrabalho> cbRegimes;
+    private ComboBox<RegimeContratacao> cbRegimes;
     @FXML
     private DatePicker dpDataEntrada, dpDataSaida;
     @FXML
@@ -40,18 +40,19 @@ public class VinculoCargoController {
     @FXML
     private Parent view;
     @FXML
-    private VBox vcVinculosFuncoes;
+    private VBox vcVinculosFuncao;
 
     private final VinculoCargoService service;
     private final VinculoFuncaoService vinculoFuncaoService;
     private final List<VinculoFuncaoController> vinculoFuncaoControllers = new ArrayList<>();
+    private final List<VinculoCargo> vinculosCargo = new ArrayList<>();
     private final CargoService cargoService;
     private final FuncaoService funcaoService;
     private final UIFeedback feedback;
     private CargoController cargoController;
     private Runnable onRemover;
     private final Long funcionarioId;
-    private final Long vinculoCargoId;
+    private Long vinculoCargoId;
 
     @FXML
     private void initialize() {
@@ -76,8 +77,8 @@ public class VinculoCargoController {
     }
 
     private void configurarComboBoxes() {
-        cbRegimes.getItems().setAll(RegimeTrabalho.values());
-        FXUtils.configurarExibicaoNomeComboBox(cbRegimes, RegimeTrabalho::getDescricao);
+        cbRegimes.getItems().setAll(RegimeContratacao.values());
+        FXUtils.configurarExibicaoNomeComboBox(cbRegimes, RegimeContratacao::getDescricao);
 
         cargoController = new CargoController(cbCargos, cargoService, feedback);
         cargoController.setUp();
@@ -126,27 +127,31 @@ public class VinculoCargoController {
         return view;
     }
 
+    public List<VinculoCargo> getVinculosCargo() {
+        return vinculosCargo;
+    }
+
     public void preencher(VinculoCargo vinculoCargo) {
         tfMatricula.setText(vinculoCargo.getMatricula());
-        cbRegimes.setValue(vinculoCargo.getRegime());
+        cbRegimes.setValue(vinculoCargo.getRegimeContratacao());
         cbCargos.setValue(cargoService.buscarPorId(vinculoCargo.getCargoId()));
         dpDataEntrada.setValue(vinculoCargo.getDataEntrada());
         dpDataSaida.setValue(vinculoCargo.getDataSaida());
-        carregarVinculosFuncoes(vinculoCargo.getId());
+        carregarVinculosFuncao(vinculoCargo.getId());
     }
 
-    private void carregarVinculosFuncoes(Long vinculoCargoId) {
-        limparVinculosFuncoes();
-        List<VinculoFuncao> vinculosFuncoes = vinculoFuncaoService.buscarPorFuncionario(vinculoCargoId);
-        for (VinculoFuncao vinculoFuncao : vinculosFuncoes) {
+    private void carregarVinculosFuncao(Long vinculoCargoId) {
+        limparVinculosFuncao();
+        List<VinculoFuncao> vinculosFuncao = vinculoFuncaoService.buscarPorFuncionario(vinculoCargoId);
+        for (VinculoFuncao vinculoFuncao : vinculosFuncao) {
             VinculoFuncaoController controller = adicionarVinculoFuncaoController(vinculoFuncao.getId(), vinculoCargoId);
             controller.preencher(vinculoFuncao);
         }
     }
 
-    private void limparVinculosFuncoes() {
+    private void limparVinculosFuncao() {
         for (VinculoFuncaoController controller : vinculoFuncaoControllers) {
-            vcVinculosFuncoes.getChildren().remove(controller.getView());
+            vcVinculosFuncao.getChildren().remove(controller.getView());
         }
         vinculoFuncaoControllers.clear();
     }
@@ -159,7 +164,8 @@ public class VinculoCargoController {
                 cbRegimes.getValue(),
                 cbCargos.getValue().getId(),
                 dpDataEntrada.getValue(),
-                dpDataSaida.getValue()
+                dpDataSaida.getValue(),
+                null
         );
     }
 
@@ -197,7 +203,7 @@ public class VinculoCargoController {
             VinculoFuncaoController controller = loader.getController();
             controller.setOnRemover(() -> removerFuncao(controller));
             vinculoFuncaoControllers.add(controller);
-            vcVinculosFuncoes.getChildren().add(view);
+            vcVinculosFuncao.getChildren().add(view);
             atualizarNumeracao();
             return controller;
         } catch (IOException e) {
@@ -218,13 +224,17 @@ public class VinculoCargoController {
         int index = vinculoFuncaoControllers.indexOf(controller);
         if (index >= 0) {
             vinculoFuncaoControllers.remove(index);
-            vcVinculosFuncoes.getChildren().remove(index);
+            vcVinculosFuncao.getChildren().remove(index);
             atualizarNumeracao();
         }
     }
 
     public Long getVinculoCargoId() {
         return vinculoCargoId;
+    }
+
+    public void setVinculoCargoId(Long vinculoCargoId) {
+        this.vinculoCargoId = vinculoCargoId;
     }
 
     public List<VinculoFuncaoController> getVinculoFuncaoControllers() {

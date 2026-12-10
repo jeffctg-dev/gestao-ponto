@@ -32,7 +32,7 @@ public class MainController {
 
     @FXML
     private void abrirTelaHorarioTrabalho() {
-        carregarTela("/com/jeffersongomes/gestaoponto/view/horario-trabalho.fxml");
+        carregarTela("/com/jeffersongomes/gestaoponto/view/jornada-trabalho.fxml");
     }
 
     @FXML

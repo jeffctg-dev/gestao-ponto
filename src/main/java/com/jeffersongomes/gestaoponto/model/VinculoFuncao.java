@@ -18,16 +18,20 @@ public class VinculoFuncao {
         this.dataFim = dataFim;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public Long getId() {
         return id;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public Long getVinculoCargoId() {
         return vinculoCargoId;
+    }
+
+    public void setVinculoCargoId(Long vinculoCargoId) {
+        this.vinculoCargoId = vinculoCargoId;
     }
 
     public Long getFuncaoId() {

@@ -65,4 +65,44 @@ public abstract class BaseDAO {
         }
     }
 
+    protected final <T> T executeTransaction(
+            String operation,
+            SqlOperation<T> action) {
+
+        try (Connection conn = databaseConnection.getConnection()) {
+
+            conn.setAutoCommit(false);
+
+            try {
+                T result = action.execute(conn);
+                conn.commit();
+
+                return result;
+
+            } catch (Exception e) {
+
+                try {
+                    conn.rollback();
+                } catch (SQLException rollbackException) {
+                    e.addSuppressed(rollbackException);
+                }
+
+                throw e;
+            }
+
+        } catch (Exception e) {
+
+            logger.log(
+                    Level.SEVERE,
+                    "Erro ao executar transação DAO: " + operation,
+                    e
+            );
+
+            throw new RuntimeException(
+                    "Falha na transação: " + operation,
+                    e
+            );
+        }
+    }
+
 }

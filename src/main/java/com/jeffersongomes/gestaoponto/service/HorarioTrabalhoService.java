@@ -24,24 +24,24 @@ public class HorarioTrabalhoService {
             Long funcionarioId,
             List<HorarioTrabalho> horarios) {
 
-        Objects.requireNonNull(funcionarioId);
-
-        if (horarios == null || horarios.isEmpty()) {
-            throw new ValidationException(
-                    "Informe pelo menos um horário de trabalho."
-            );
-        }
-
-        for (HorarioTrabalho horario : horarios) {
-
-            if (horario == null) {
-                throw new ValidationException("Horário inválido.");
-            }
-
-            validarPeriodos(horario.getPeriodos());
-        }
-
-        dao.saveAll(funcionarioId, horarios);
+//        Objects.requireNonNull(funcionarioId);
+//
+//        if (horarios == null || horarios.isEmpty()) {
+//            throw new ValidationException(
+//                    "Informe pelo menos um horário de trabalho."
+//            );
+//        }
+//
+//        for (HorarioTrabalho horario : horarios) {
+//
+//            if (horario == null) {
+//                throw new ValidationException("Horário inválido.");
+//            }
+//
+//            validarPeriodos(horario.getPeriodos());
+//        }
+//
+//        dao.saveAll(funcionarioId, horarios);
     }
 
     public List<HorarioTrabalho> buscarPorFuncionario(Long funcionarioId) {

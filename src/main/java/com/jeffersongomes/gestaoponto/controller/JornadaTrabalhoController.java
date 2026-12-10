@@ -2,9 +2,11 @@ package com.jeffersongomes.gestaoponto.controller;
 
 import com.jeffersongomes.gestaoponto.model.Funcionario;
 import com.jeffersongomes.gestaoponto.model.HorarioTrabalho;
+import com.jeffersongomes.gestaoponto.model.JornadaTrabalho;
 import com.jeffersongomes.gestaoponto.model.PeriodoHorario;
 import com.jeffersongomes.gestaoponto.service.FuncionarioService;
 import com.jeffersongomes.gestaoponto.service.HorarioTrabalhoService;
+import com.jeffersongomes.gestaoponto.service.JornadaTrabalhoService;
 import com.jeffersongomes.gestaoponto.ui.Icons;
 import com.jeffersongomes.gestaoponto.ui.component.FuncionarioListView;
 import com.jeffersongomes.gestaoponto.ui.feedback.FeedbackExecutor;
@@ -23,10 +25,12 @@ import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.*;
 
-public class HorarioTrabalhoController {
+public class JornadaTrabalhoController {
 
     @FXML
     private Button btnAdicionar, btnCancelar, btnEditar, btnSalvar;
+    @FXML
+    private DatePicker dpDataInicio, dpDataFim;
     @FXML
     private HBox hbToolbar;
     @FXML
@@ -40,15 +44,17 @@ public class HorarioTrabalhoController {
 
     private final UIFeedback feedback;
     private final Map<DayOfWeek, List<TextField[]>> camposHorariosPorDia = new EnumMap<>(DayOfWeek.class);
-    private HorarioTrabalhoService service;
+    private final JornadaTrabalhoService service;
+    private HorarioTrabalhoService horarioTrabalhoService;
     private FuncionarioService funcionarioService;
     private FuncionarioListView funcionarioListView;
 
-    public HorarioTrabalhoController(UIFeedback feedback,
-                                     HorarioTrabalhoService service,
+    public JornadaTrabalhoController(UIFeedback feedback, JornadaTrabalhoService service,
+                                     HorarioTrabalhoService horarioTrabalhoService,
                                      FuncionarioService funcionarioService) {
         this.feedback = feedback;
         this.service = service;
+        this.horarioTrabalhoService = horarioTrabalhoService;
         this.funcionarioService = funcionarioService;
     }
 
@@ -88,9 +94,10 @@ public class HorarioTrabalhoController {
 
     private void carregarHorarios(Funcionario funcionario) {
         try {
-            List<HorarioTrabalho> horarios = service.buscarPorFuncionario(funcionario.getId());
-            Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia = mapearPeriodosPorDia(horarios);
-            preencherFormulario(periodosPorDia);
+            List<JornadaTrabalho> jornadas = service.buscarPorFuncionario(funcionario.getId());
+            // TODO só está usando o horário da primeira jornada da lista
+            Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia = mapearPeriodosPorDia(jornadas.getFirst().getHorarios());
+            preencherFormulario(jornadas,periodosPorDia);
         } catch (RuntimeException e) {
             feedback.showWarning(e.getMessage());
             limparFormulario();
@@ -105,7 +112,8 @@ public class HorarioTrabalhoController {
         return periodosPorDia;
     }
 
-    private void preencherFormulario(Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia) {
+    private void preencherFormulario(List<JornadaTrabalho> jornadas, Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia) {
+
         if (periodosPorDia == null) return;
 
         for (Map.Entry<DayOfWeek, List<PeriodoHorario>> entry : periodosPorDia.entrySet()) {
@@ -116,6 +124,11 @@ public class HorarioTrabalhoController {
                 adicionarCamposEntradaSaida(diaSemana.toString(), periodo.getEntrada().toString(), periodo.getSaida().toString());
             }
         }
+
+        // TODO só está usando a primeira jornada da lista
+        JornadaTrabalho jornada = jornadas.getFirst();
+        dpDataInicio.setValue(jornada.getDataInicio());
+        dpDataFim.setValue(jornada.getDataFim());
     }
 
     private void configurarCargaHorariaListener() {
@@ -270,19 +283,15 @@ public class HorarioTrabalhoController {
         lvFuncionarios.setDisable(true);
     }
 
+
     @FXML
     private void onBtnSalvar() {
         Funcionario funcionario = funcionarioListView.getSelecionado();
-        Map<DayOfWeek, HorarioTrabalho> horariosPorDia = extrairHorariosDaUI();
-        List<HorarioTrabalho> horarios = new ArrayList<>();
-
-        horarios.addAll(horariosPorDia.values());
-
-        if (funcionario == null || horariosPorDia == null || horariosPorDia.isEmpty()) return;
-
+        JornadaTrabalho jornada = obterJornadaTrabalho(funcionario.getId());
+        if (jornada.getHorarios() == null) return;
         FeedbackExecutor.executar(feedback, () -> {
-            service.salvarHorarios(funcionario.getId(), horarios);
-            feedback.showSuccess("Horários salvos com sucesso!");
+            service.salvarTodos(jornada);
+            feedback.showSuccess("Jornada de trabalho salva com sucesso!");
             limparFormulario();
             funcionarioListView.limparSelecao();
             desabilitarFormulario();
@@ -301,13 +310,25 @@ public class HorarioTrabalhoController {
         desabilitarFormulario();
     }
 
-    private Map<DayOfWeek, HorarioTrabalho> extrairHorariosDaUI() {
+    private JornadaTrabalho obterJornadaTrabalho(Long funcionarioId) {
         Map<DayOfWeek, HorarioTrabalho> horariosPorDia = new EnumMap<>(DayOfWeek.class);
         Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia = obterPeriodosPorDia();
-        for (DayOfWeek dia : periodosPorDia.keySet()) {
-            horariosPorDia.put(dia, new HorarioTrabalho(null, dia, funcionarioListView.getSelecionado().getId(), periodosPorDia.get(dia)));
+        List<HorarioTrabalho> horarios = new ArrayList<>();
+        for (Map.Entry<DayOfWeek, List<PeriodoHorario>> entry : periodosPorDia.entrySet()) {
+            for (DayOfWeek dia : periodosPorDia.keySet()) {
+                HorarioTrabalho horario = new HorarioTrabalho(null, null, dia, null, entry.getValue());
+                horarios.add(horario);
+            }
         }
-        return horariosPorDia;
+        return new JornadaTrabalho(
+                null,
+                funcionarioId,
+                dpDataInicio.getValue(),
+                dpDataFim.getValue(),
+                null,
+                null,
+                horarios
+                );
     }
 
     private Map<DayOfWeek, List<PeriodoHorario>> obterPeriodosPorDia() {

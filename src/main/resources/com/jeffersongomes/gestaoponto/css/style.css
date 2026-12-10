@@ -104,3 +104,9 @@
     -fx-border-width: 1;
     -fx-padding: 12;
 }
+
+/* ScrollPane de vínculos */
+.scroll-vinculos {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}

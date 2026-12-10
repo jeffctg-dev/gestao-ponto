@@ -39,7 +39,7 @@ public class FuncionarioController {
     @FXML
     private TitledPane tpDadosPessoais, tpVinculos;
     @FXML
-    private VBox vbVinculosCargos;
+    private VBox vbVinculosCargo;
 
     private final List<VinculoCargoController> vinculoCargoControllers = new ArrayList<>();
     private final CargoService cargoService;
@@ -115,10 +115,10 @@ public class FuncionarioController {
         funcionarioListView.setOnFuncionarioSelecionado(f -> {
             if (f != null) {
                 preencherFormulario(f);
-                carregarVinculosCargos(f);
+                carregarVinculosCargo(f);
             } else {
                 limparFormulario();
-                limparVinculosCargos();
+                limparVinculosCargo();
             }
         });
     }
@@ -131,9 +131,9 @@ public class FuncionarioController {
         dpDataNascimento.setValue(f.getDataNascimento());
     }
 
-    private void carregarVinculosCargos(Funcionario funcionario) {
+    private void carregarVinculosCargo(Funcionario funcionario) {
 
-        limparVinculosCargos();
+        limparVinculosCargo();
 
         List<VinculoCargo> vinculoCargos = vinculoCargoService.buscarPorFuncionario(funcionario.getId());
         for (VinculoCargo vinculoCargo : vinculoCargos) {
@@ -144,9 +144,9 @@ public class FuncionarioController {
         }
     }
 
-    private void limparVinculosCargos() {
+    private void limparVinculosCargo() {
         for (VinculoCargoController controller : vinculoCargoControllers) {
-            vbVinculosCargos.getChildren().remove(controller.getView());
+            vbVinculosCargo.getChildren().remove(controller.getView());
         }
 
         vinculoCargoControllers.clear();
@@ -213,12 +213,10 @@ public class FuncionarioController {
     }
 
     private VinculoCargoController adicionarVinculoCargoController(Long funcionarioId, Long vinculoCargoId) {
-
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/jeffersongomes/gestaoponto/view/vinculo-cargo.fxml")
             );
-
             loader.setControllerFactory(clazz -> {
                 if (clazz == VinculoCargoController.class) {
                     return new VinculoCargoController(
@@ -231,25 +229,17 @@ public class FuncionarioController {
                             vinculoCargoId
                     );
                 }
-
                 throw new IllegalArgumentException(
                         "Controller não suportado: " + clazz
                 );
             });
-
             Parent view = loader.load();
-
             VinculoCargoController controller = loader.getController();
-
             controller.setOnRemover(() -> removerCargo(controller));
-
             vinculoCargoControllers.add(controller);
-            vbVinculosCargos.getChildren().add(view);
-
+            vbVinculosCargo.getChildren().add(view);
             atualizarNumeracao();
-
             return controller;
-
         } catch (IOException e) {
             e.printStackTrace();
             feedback.showError("Não foi possível adicionar o vínculo de cargo.");
@@ -268,7 +258,7 @@ public class FuncionarioController {
 
         if (index >= 0) {
             vinculoCargoControllers.remove(index);
-            vbVinculosCargos.getChildren().remove(index);
+            vbVinculosCargo.getChildren().remove(index);
             atualizarNumeracao();
         }
     }
@@ -287,7 +277,7 @@ public class FuncionarioController {
             funcionarioListView.adicionarFuncionario(salvo);
         } else {
             funcionarioListView.atualizarFuncionario(selecionado, salvo);
-        };
+        }
         funcionarioListView.setSelecionado(salvo);
         feedback.showSuccess("Funcionário " + (id == null ? "cadastrado" : "atualizado") + " com sucesso!");
     }
@@ -346,33 +336,20 @@ public class FuncionarioController {
     private void onBtnSalvarVinculos() {
         Funcionario selecionado = funcionarioListView.getSelecionado();
         if (selecionado == null) return;
-        salvarVinculosCargos(selecionado.getId());
-    }
-
-    private void salvarVinculosCargos(Long funcionarioId) {
-        List<VinculoCargo> vinculosCargos = new ArrayList<>();
-        List<List<VinculoFuncaoController>> vinculoFuncaoControllers = new ArrayList<>();
+        List<VinculoCargo> vinculosCargo = new ArrayList<>();
         for (VinculoCargoController controller : vinculoCargoControllers) {
-            VinculoCargo vinculoCargo = controller.obterVinculoCargo(controller.getVinculoCargoId(), funcionarioId);
-            vinculosCargos.add(vinculoCargo);
-            vinculoFuncaoControllers.add(controller.getVinculoFuncaoControllers());
-        }
-        FeedbackExecutor.executar(feedback, () -> vinculoCargoService.salvarTodos(vinculosCargos));
-        System.out.println(vinculosCargos);
-        salvarVinculosFuncoes(vinculoFuncaoControllers);
-
-    }
-
-    private void salvarVinculosFuncoes(List<List<VinculoFuncaoController>> vinculoFuncaoControllers) {
-        List<VinculoFuncao> vinculosFuncoes = new ArrayList<>();
-        for (List<VinculoFuncaoController> controllers : vinculoFuncaoControllers) {
-            for (VinculoFuncaoController controller : controllers) {
-                VinculoFuncao vinculoFuncao = controller.obterVinculoFuncao(controller.getVinculoFuncaoId(), controller.getVinculoCargoId());
-                vinculosFuncoes.add(vinculoFuncao);
-
+            List<VinculoFuncao> vinculosFuncao = new ArrayList<>();
+            VinculoCargo vinculoCargo = controller.obterVinculoCargo(controller.getVinculoCargoId(), selecionado.getId());
+            for (VinculoFuncaoController funcaoController : controller.getVinculoFuncaoControllers()) {
+                VinculoFuncao vinculoFuncao = funcaoController.obterVinculoFuncao(null, vinculoCargo.getId());
+                vinculosFuncao.add(vinculoFuncao);
             }
+            vinculoCargo.setVinculosFuncao(vinculosFuncao);
+            vinculosCargo.add(vinculoCargo);
         }
-        FeedbackExecutor.executar(feedback, () -> vinculoFuncaoService.salvarTodos(vinculosFuncoes));
+        FeedbackExecutor.executar(feedback, () -> vinculoCargoService.salvarTodos(vinculosCargo));
+        feedback.showSuccess("Vínculos salvos com sucesso!");
     }
+
 
 }

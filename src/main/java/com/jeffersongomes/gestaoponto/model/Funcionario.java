@@ -1,7 +1,5 @@
 package com.jeffersongomes.gestaoponto.model;
 
-import com.jeffersongomes.gestaoponto.enums.RegimeTrabalho;
-
 import java.time.LocalDate;
 import java.util.Objects;
 

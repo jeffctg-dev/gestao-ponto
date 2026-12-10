@@ -1,31 +1,39 @@
 package com.jeffersongomes.gestaoponto.model;
 
-import com.jeffersongomes.gestaoponto.enums.RegimeTrabalho;
+import com.jeffersongomes.gestaoponto.enums.RegimeContratacao;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class VinculoCargo {
 
     private Long id;
     private Long funcionarioId;
     private String matricula;
-    RegimeTrabalho regime;
+    RegimeContratacao regimeContratacao;
     private Long cargoId;
     private LocalDate dataEntrada;
     private LocalDate dataSaida;
+    private List<VinculoFuncao> vinculosFuncao;
 
-    public VinculoCargo(Long id, Long funcionarioId, String matricula, RegimeTrabalho regime, Long cargoId, LocalDate dataEntrada, LocalDate dataSaida) {
+    public VinculoCargo(Long id, Long funcionarioId, String matricula, RegimeContratacao regimeContratacao, Long cargoId, LocalDate dataEntrada, LocalDate dataSaida, List<VinculoFuncao> vinculosFuncao) {
         this.id = id;
         this.funcionarioId = funcionarioId;
         this.matricula = matricula;
-        this.regime = regime;
+        this.regimeContratacao = regimeContratacao;
         this.cargoId = cargoId;
         this.dataEntrada = dataEntrada;
         this.dataSaida = dataSaida;
+        this.vinculosFuncao = vinculosFuncao;
     }
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public void setVinculosFuncao(List<VinculoFuncao> vinculosFuncao) {
+        this.vinculosFuncao = vinculosFuncao;
     }
 
     public Long getId() {
@@ -40,8 +48,8 @@ public class VinculoCargo {
         return matricula;
     }
 
-    public RegimeTrabalho getRegime() {
-        return regime;
+    public RegimeContratacao getRegimeContratacao() {
+        return regimeContratacao;
     }
 
     public Long getCargoId() {
@@ -56,16 +64,21 @@ public class VinculoCargo {
         return dataSaida;
     }
 
+    public List<VinculoFuncao> getVinculosFuncao() {
+        return vinculosFuncao;
+    }
+
     @Override
     public String toString() {
         return "VinculoCargo{" +
                 "id=" + id +
                 ", funcionarioId=" + funcionarioId +
                 ", matricula='" + matricula + '\'' +
-                ", regime=" + regime +
+                ", regimeContratacao=" + regimeContratacao +
                 ", cargoId=" + cargoId +
                 ", dataEntrada=" + dataEntrada +
                 ", dataSaida=" + dataSaida +
+                ", vinculosFuncao=" + vinculosFuncao +
                 '}';
     }
 
