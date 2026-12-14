@@ -164,32 +164,53 @@ CREATE TABLE IF NOT EXISTS ausencia (
 
 CREATE TABLE IF NOT EXISTS folha_ponto (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-
     funcionario_id INTEGER NOT NULL,
+
     nome_funcionario TEXT NOT NULL,
     nome_social TEXT,
+    cargo_atual TEXT NOT NULL,
+    data_entrada_cargo TEXT NOT NULL,
+    data_saida_cargo TEXT,
+    funcao_atual TEXT,
 
-    mes INTEGER NOT NULL CHECK (mes BETWEEN 1 AND 12),
-    ano INTEGER NOT NULL CHECK (ano >= 1),
+    competencia TEXT NOT NULL
+        CHECK (
+            competencia GLOB
+            '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+            AND substr(competencia, 6, 2) BETWEEN '01' AND '12'
+        ),
 
     dados_diarios TEXT NOT NULL,
 
-    total_horas_previstas INTEGER NOT NULL DEFAULT 0
+    total_horas_previstas INTEGER DEFAULT 0
         CHECK (total_horas_previstas >= 0),
 
-    total_horas_trabalhadas INTEGER NOT NULL DEFAULT 0
+    total_horas_trabalhadas INTEGER DEFAULT 0
         CHECK (total_horas_trabalhadas >= 0),
 
-    total_horas_excedentes INTEGER NOT NULL DEFAULT 0
+    total_horas_excedentes INTEGER DEFAULT 0
         CHECK (total_horas_excedentes >= 0),
 
-    total_horas_devidas INTEGER NOT NULL DEFAULT 0
+    total_horas_devidas INTEGER DEFAULT 0
         CHECK (total_horas_devidas >= 0),
 
-    total_horas_abonadas INTEGER NOT NULL DEFAULT 0
+    total_horas_abonadas INTEGER DEFAULT 0
         CHECK (total_horas_abonadas >= 0),
 
     FOREIGN KEY (funcionario_id)
         REFERENCES funcionario(id)
+        ON DELETE RESTRICT,
+
+    UNIQUE (funcionario_id, competencia)
+);
+
+CREATE TABLE IF NOT EXISTS fechamento_ponto (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    folha_ponto_id INTEGER NOT NULL UNIQUE,
+    data_fechamento TEXT NOT NULL,
+
+    FOREIGN KEY (folha_ponto_id)
+        REFERENCES folha_ponto(id)
         ON DELETE RESTRICT
 );

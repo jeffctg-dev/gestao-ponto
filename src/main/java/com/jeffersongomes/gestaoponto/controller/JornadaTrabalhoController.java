@@ -5,56 +5,55 @@ import com.jeffersongomes.gestaoponto.model.HorarioTrabalho;
 import com.jeffersongomes.gestaoponto.model.JornadaTrabalho;
 import com.jeffersongomes.gestaoponto.model.PeriodoHorario;
 import com.jeffersongomes.gestaoponto.service.FuncionarioService;
-import com.jeffersongomes.gestaoponto.service.HorarioTrabalhoService;
 import com.jeffersongomes.gestaoponto.service.JornadaTrabalhoService;
 import com.jeffersongomes.gestaoponto.ui.Icons;
 import com.jeffersongomes.gestaoponto.ui.component.FuncionarioListView;
 import com.jeffersongomes.gestaoponto.ui.feedback.FeedbackExecutor;
 import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
-import com.jeffersongomes.gestaoponto.ui.FXUtils;
-import javafx.event.ActionEvent;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+import java.io.IOException;
 import java.time.DayOfWeek;
-import java.time.Duration;
-import java.time.LocalTime;
-import java.time.format.DateTimeParseException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class JornadaTrabalhoController {
 
     @FXML
-    private Button btnAdicionar, btnCancelar, btnEditar, btnSalvar;
+    private Button btnAdicionar, btnEditar, btnAdicionarJornada, btnSalvarJornadas;
     @FXML
     private DatePicker dpDataInicio, dpDataFim;
     @FXML
     private HBox hbToolbar;
     @FXML
-    private Label lblCargaHoraria;
+    private Label lblNumero;
     @FXML
     private ListView<Funcionario> lvFuncionarios;
     @FXML
     private TitledPane tpFormulario;
     @FXML
-    private VBox vbSegundaHorarios, vbTercaHorarios, vbQuartaHorarios, vbQuintaHorarios, vbSextaHorarios, vbSabadoHorarios, vbDomingoHorarios;
+    private VBox vbJornadas, vbJornada;
 
     private final UIFeedback feedback;
-    private final Map<DayOfWeek, List<TextField[]>> camposHorariosPorDia = new EnumMap<>(DayOfWeek.class);
     private final JornadaTrabalhoService service;
-    private HorarioTrabalhoService horarioTrabalhoService;
     private FuncionarioService funcionarioService;
     private FuncionarioListView funcionarioListView;
+    private final List<HorarioTrabalhoController> horarioTrabalhoControllers = new ArrayList<>();
+    private final ObservableList<JornadaTrabalho> jornadasObservableList = FXCollections.observableArrayList();
 
-    public JornadaTrabalhoController(UIFeedback feedback, JornadaTrabalhoService service,
-                                     HorarioTrabalhoService horarioTrabalhoService,
-                                     FuncionarioService funcionarioService) {
+
+    public JornadaTrabalhoController(UIFeedback feedback, JornadaTrabalhoService service, FuncionarioService funcionarioService) {
         this.feedback = feedback;
         this.service = service;
-        this.horarioTrabalhoService = horarioTrabalhoService;
         this.funcionarioService = funcionarioService;
     }
 
@@ -68,9 +67,9 @@ public class JornadaTrabalhoController {
     private void adicionarIcones() {
         btnAdicionar.setGraphic(Icons.iconAdd());
         btnEditar.setGraphic(Icons.iconEdit());
-        btnSalvar.setGraphic(Icons.iconSave());
-        btnCancelar.setGraphic(Icons.iconCancel());
-    }
+        btnSalvarJornadas.setGraphic(Icons.iconSave());
+        btnAdicionarJornada.setGraphic(Icons.iconAdd());
+        btnSalvarJornadas.setGraphic(Icons.iconSave());    }
 
     private void configurarListView() {
         funcionarioListView = new FuncionarioListView(lvFuncionarios);
@@ -78,26 +77,39 @@ public class JornadaTrabalhoController {
         funcionarioListView.setOnFuncionarioSelecionado(f -> {
             limparFormulario();
             if (f != null) {
-                carregarHorarios(f);
-                configurarCargaHorariaListener();
-                atualizarCargaHoraria();
+                carregarJornadas(f.getId());
+//                configurarCargaHorariaListener();
+//                atualizarCargaHoraria();
             }
         });
     }
 
     private void limparFormulario() {
-        for (DayOfWeek diaSemana : camposHorariosPorDia.keySet()) {
-            obterContainerDia(diaSemana.toString()).getChildren().clear();
-        }
-        camposHorariosPorDia.clear();
+//        for (DayOfWeek diaSemana : camposHorariosPorDia.keySet()) {
+//            obterContainerDia(diaSemana.toString()).getChildren().clear();
+//        }
+//        camposHorariosPorDia.clear();
     }
 
-    private void carregarHorarios(Funcionario funcionario) {
+    private void carregarJornadas(Long funcionarioId) {
         try {
-            List<JornadaTrabalho> jornadas = service.buscarPorFuncionario(funcionario.getId());
-            // TODO só está usando o horário da primeira jornada da lista
-            Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia = mapearPeriodosPorDia(jornadas.getFirst().getHorarios());
-            preencherFormulario(jornadas,periodosPorDia);
+            List<JornadaTrabalho> jornadas = service.buscarPorFuncionario(funcionarioId);
+
+            for (JornadaTrabalho jornada : jornadas) {
+                vbJornada.setVisible(true);
+                vbJornada.setManaged(true);
+
+                dpDataInicio.setValue(jornada.getDataInicio());
+                dpDataFim.setValue(jornada.getDataFim());
+                for (HorarioTrabalho horario : jornada.getHorarios()) {
+                    HorarioTrabalhoController controller = adicionarHorarioTrabalhoController(horario.getId(), jornada);
+                    if (controller != null) {
+                        controller.preencherFormulario(horario);
+                    }
+                }
+                jornadasObservableList.add(jornada);
+                atualizarNumeracao();
+            }
         } catch (RuntimeException e) {
             feedback.showWarning(e.getMessage());
             limparFormulario();
@@ -112,68 +124,20 @@ public class JornadaTrabalhoController {
         return periodosPorDia;
     }
 
-    private void preencherFormulario(List<JornadaTrabalho> jornadas, Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia) {
-
-        if (periodosPorDia == null) return;
-
-        for (Map.Entry<DayOfWeek, List<PeriodoHorario>> entry : periodosPorDia.entrySet()) {
-            DayOfWeek diaSemana = entry.getKey();
-            List<PeriodoHorario> valor = entry.getValue();
-
-            for (PeriodoHorario periodo : valor) {
-                adicionarCamposEntradaSaida(diaSemana.toString(), periodo.getEntrada().toString(), periodo.getSaida().toString());
-            }
+    @FXML
+    private void onBtnAdicionarJornada() {
+        Funcionario selecionado = funcionarioListView.getSelecionado();
+        if (selecionado == null) {
+            feedback.showWarning("Selecione um funcionário!");
+            return;
         }
 
-        // TODO só está usando a primeira jornada da lista
-        JornadaTrabalho jornada = jornadas.getFirst();
-        dpDataInicio.setValue(jornada.getDataInicio());
-        dpDataFim.setValue(jornada.getDataFim());
+        vbJornada.setVisible(true);
+        vbJornada.setManaged(true);
+
+        adicionarHorarioTrabalhoController(selecionado.getId(), null);
     }
 
-    private void configurarCargaHorariaListener() {
-        for (List<TextField[]> list : camposHorariosPorDia.values()) {
-            for (TextField[] campo : list) {
-                adicionarListener(campo[0]);
-                adicionarListener(campo[1]);
-            }
-        }
-    }
-
-    private void adicionarListener(TextField textField) {
-        textField.textProperty().addListener((obs, oldVal, newVal) -> atualizarCargaHoraria());
-    }
-
-    private void atualizarCargaHoraria() {
-        Duration total = Duration.ZERO;
-
-        for (List<TextField[]> list : camposHorariosPorDia.values()) {
-            for (TextField[] campo : list) {
-                total = total.plus(calcularDia(campo[0], campo[1]));
-            }
-        }
-        long horas = total.toHours();
-        long minutos = total.toMinutesPart();
-
-        lblCargaHoraria.setText(String.format("%02d:%02d", horas, minutos));
-    }
-
-    private Duration calcularDia(TextField entrada, TextField saida) {
-        return calcularPeriodo(entrada.getText(), saida.getText());
-    }
-
-    private Duration calcularPeriodo(String entrada, String saida) {
-        try {
-            if (entrada.isEmpty() || saida.isEmpty()) return Duration.ZERO;
-
-            LocalTime e = LocalTime.parse(entrada);
-            LocalTime s = LocalTime.parse(saida);
-
-            return Duration.between(e, s);
-        } catch (Exception e) {
-            return Duration.ZERO;
-        }
-    }
 
     private void desabilitarFormulario() {
         tpFormulario.setDisable(true);
@@ -181,81 +145,6 @@ public class JornadaTrabalhoController {
         lvFuncionarios.setDisable(false);
     }
 
-    @FXML
-    private void onAdicionarHorario(ActionEvent event) {
-        Button button = (Button) event.getSource();
-        String userData = (String) button.getUserData();
-        adicionarCamposEntradaSaida(userData, null, null);
-    }
-
-    private void adicionarCamposEntradaSaida(String userData, String entrada, String saida) {
-        VBox container = obterContainerDia(userData);
-        HBox horario = new HBox(10);
-        horario.setAlignment(Pos.TOP_CENTER);
-        Label lbEntrada = new Label("Entrada");
-        TextField tfEntrada = adicionarTextField();
-        Label lbSaida = new Label("Saída");
-        TextField tfSaida = adicionarTextField();
-        TextField[] campos = new TextField[]{tfEntrada, tfSaida};
-        DayOfWeek diaSemana = DayOfWeek.valueOf(userData);
-        if (camposHorariosPorDia.containsKey(diaSemana)) {
-            camposHorariosPorDia.get(diaSemana).add(campos);
-        } else {
-            camposHorariosPorDia.put((diaSemana), new ArrayList<>(List.<TextField[]>of(campos)));
-        }
-        Button btnRemover = new Button();
-        Tooltip.install(btnRemover, new Tooltip("Remover horário"));
-        btnRemover.setOnAction(e -> {
-                    removerCampoHorariosPorDia(diaSemana, campos);
-                    container.getChildren().remove(horario);
-                }
-        );
-        btnRemover.setGraphic(Icons.iconDelete());
-        if (entrada != null && saida != null) {
-            campos[0].setText(entrada);
-            campos[1].setText(saida);
-        }
-        horario.getChildren().addAll(
-                lbEntrada,
-                campos[0],
-                lbSaida,
-                campos[1],
-                btnRemover
-        );
-        container.getChildren().add(horario);
-    }
-
-    private VBox obterContainerDia(String diaSemana) {
-        return switch (diaSemana) {
-            case "MONDAY" -> vbSegundaHorarios;
-            case "TUESDAY" -> vbTercaHorarios;
-            case "WEDNESDAY" -> vbQuartaHorarios;
-            case "THURSDAY" -> vbQuintaHorarios;
-            case "FRIDAY" -> vbSextaHorarios;
-            case "SATURDAY" -> vbSabadoHorarios;
-            case "SUNDAY" -> vbDomingoHorarios;
-            default -> throw new IllegalArgumentException(
-                    "Dia da semana inválido: " + diaSemana
-            );
-        };
-    }
-
-    private TextField adicionarTextField() {
-        TextField campo = new TextField();
-        campo.setPromptText("HH:mm");
-        campo.setPrefWidth(70);
-        adicionarListener(campo);
-        FXUtils.configurarCampoHora(campo);
-        return campo;
-    }
-
-    private void removerCampoHorariosPorDia(DayOfWeek diaSemana, TextField[] campos) {
-        List<TextField[]> lista = camposHorariosPorDia.get(diaSemana);
-        lista.remove(campos);
-        if (lista.isEmpty()) {
-            camposHorariosPorDia.remove(diaSemana);
-        }
-    }
 
     @FXML
     private void onBtnAdicionar() {
@@ -285,17 +174,27 @@ public class JornadaTrabalhoController {
 
 
     @FXML
-    private void onBtnSalvar() {
+    private void onBtnSalvarJornadas() {
         Funcionario funcionario = funcionarioListView.getSelecionado();
-        JornadaTrabalho jornada = obterJornadaTrabalho(funcionario.getId());
-        if (jornada.getHorarios() == null) return;
-        FeedbackExecutor.executar(feedback, () -> {
-            service.salvarTodos(jornada);
-            feedback.showSuccess("Jornada de trabalho salva com sucesso!");
-            limparFormulario();
-            funcionarioListView.limparSelecao();
-            desabilitarFormulario();
-        });
+        if (funcionario == null) {
+            feedback.showWarning("Selecione um funcionário!");
+            return;
+        }
+        if (jornadasObservableList.isEmpty()) {
+            feedback.showWarning("Não há jornadas para salvar!");
+            return;
+        }
+        for (JornadaTrabalho jornada : jornadasObservableList) {
+            if (jornada.getHorarios() == null) return;
+            System.out.println(jornada);
+            FeedbackExecutor.executar(feedback, () -> {
+                service.salvarTodos(jornada);
+                limparFormulario();
+                funcionarioListView.limparSelecao();
+                desabilitarFormulario();
+            });
+        }
+        feedback.showSuccess("Jornadas de trabalho salvas com sucesso!");
     }
 
     @FXML
@@ -310,63 +209,92 @@ public class JornadaTrabalhoController {
         desabilitarFormulario();
     }
 
-    private JornadaTrabalho obterJornadaTrabalho(Long funcionarioId) {
-        Map<DayOfWeek, HorarioTrabalho> horariosPorDia = new EnumMap<>(DayOfWeek.class);
-        Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia = obterPeriodosPorDia();
-        List<HorarioTrabalho> horarios = new ArrayList<>();
-        for (Map.Entry<DayOfWeek, List<PeriodoHorario>> entry : periodosPorDia.entrySet()) {
-            for (DayOfWeek dia : periodosPorDia.keySet()) {
-                HorarioTrabalho horario = new HorarioTrabalho(null, null, dia, null, entry.getValue());
-                horarios.add(horario);
-            }
-        }
-        return new JornadaTrabalho(
-                null,
-                funcionarioId,
-                dpDataInicio.getValue(),
-                dpDataFim.getValue(),
-                null,
-                null,
-                horarios
-                );
-    }
+//    private Funcionario montarFuncionario(Long id) {
+//        return new Funcionario(
+//                id,
+//                tfCpf.getText(),
+//                tfNome.getText(),
+//                tfNomeSocial.getText(),
+//                dpDataNascimento.getValue(),
+//                tfIdPonto.getText()
+//        );
+//    }
 
-    private Map<DayOfWeek, List<PeriodoHorario>> obterPeriodosPorDia() {
-        Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia = new EnumMap<>(DayOfWeek.class);
+//    private List<JornadaTrabalho> obterJornadasTrabalho(Long funcionarioId) {
+//
+//    }
 
-        for (Map.Entry<DayOfWeek, List<TextField[]>> entry : camposHorariosPorDia.entrySet()) {
-            DayOfWeek dia = entry.getKey();
-            List<PeriodoHorario> periodos = new ArrayList<>();
-            for (TextField[] campo : entry.getValue()) {
-                LocalTime entrada = toLocalTimeOrNull(campo[0]);
-                LocalTime saida = toLocalTimeOrNull(campo[1]);
 
-                if ((campo[0].getText() != null && !campo[0].getText().isBlank() && entrada == null) ||
-                        (campo[1].getText() != null && !campo[1].getText().isBlank() && saida == null)) {
-                    return null;
-                }
-                int ordem = periodos.size() + 1;
-                periodos.add(new PeriodoHorario(null, null, ordem, entrada, saida));
-            }
-            periodosPorDia.put(dia, periodos);
-        }
-        return periodosPorDia;
-    }
+//    private JornadaTrabalho obterJornadaTrabalho(Long funcionarioId) {
+//        Map<DayOfWeek, HorarioTrabalho> horariosPorDia = new EnumMap<>(DayOfWeek.class);
+//        Map<DayOfWeek, List<PeriodoHorario>> periodosPorDia = obterPeriodosPorDia();
+//        List<HorarioTrabalho> horarios = new ArrayList<>();
+//        for (Map.Entry<DayOfWeek, List<PeriodoHorario>> entry : periodosPorDia.entrySet()) {
+//            for (DayOfWeek dia : periodosPorDia.keySet()) {
+//                HorarioTrabalho horario = new HorarioTrabalho(null, null, dia, null, entry.getValue());
+//                horarios.add(horario);
+//            }
+//        }
+//        return new JornadaTrabalho(
+//                null,
+//                funcionarioId,
+//                dpDataInicio.getValue(),
+//                dpDataFim.getValue(),
+//                null,
+//                null,
+//                horarios
+//        );
+//    }
 
-    // TODO transformar em método utilitário
-    private LocalTime toLocalTimeOrNull(TextField campo) {
-        String texto = campo.getText();
-
-        if (texto == null || texto.isBlank()) {
-            return null;
-        }
-
+    private HorarioTrabalhoController adicionarHorarioTrabalhoController(Long horarioTrabalhoId, JornadaTrabalho jornada) {
         try {
-            return LocalTime.parse(texto);
-        } catch (DateTimeParseException e) {
-            feedback.showWarning("Formato de hora inválido: " + texto);
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/jeffersongomes/gestaoponto/view/horario-trabalho.fxml")
+            );
+            loader.setControllerFactory(clazz -> {
+                if (clazz == HorarioTrabalhoController.class) {
+                    return new HorarioTrabalhoController(feedback, horarioTrabalhoId, jornada);
+                }
+                throw new IllegalArgumentException(
+                        "Controller não suportado: " + clazz
+                );
+            });
+            Parent view = loader.load();
+            HorarioTrabalhoController controller = loader.getController();
+            controller.setOnRemover(() -> removerHorarioTrabalhoController(controller));
+            horarioTrabalhoControllers.add(controller);
+            vbJornadas.getChildren().add(view);
+            return controller;
+        } catch (IOException e) {
+            e.printStackTrace();
+            feedback.showError("Não foi possível adicionar o vínculo de cargo.");
             return null;
         }
+    }
+
+    private void atualizarNumeracao() {
+        for (int i = 0; i < jornadasObservableList.size(); i++) {
+            setNumero(i + 1);
+        }
+    }
+
+    public void setNumero(int numero) {
+        lblNumero.setText("Jornada #" + numero);
+    }
+
+    private void removerHorarioTrabalhoController(HorarioTrabalhoController controller) {
+        int index = horarioTrabalhoControllers.indexOf(controller);
+
+        if (index >= 0) {
+            horarioTrabalhoControllers.remove(index);
+            vbJornadas.getChildren().remove(index);
+            atualizarNumeracao();
+        }
+    }
+
+    @FXML
+    private void onBtnRemover() {
+
     }
 
 }

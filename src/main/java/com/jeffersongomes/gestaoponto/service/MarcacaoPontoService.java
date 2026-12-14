@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -69,5 +70,8 @@ public class MarcacaoPontoService  {
         return dao.findAllByFuncionarioAndDate(idPonto, data);
     }
 
+    public List<MarcacaoPonto> buscarPorIdPontoEPeriodo(String idPonto, YearMonth periodo) {
+        return dao.findAllByIdPontoAndPeriodo(idPonto, periodo);
+    }
 
 }

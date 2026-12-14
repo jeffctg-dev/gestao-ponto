@@ -2,17 +2,19 @@ package com.jeffersongomes.gestaoponto.dao;
 
 import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 import com.jeffersongomes.gestaoponto.model.MarcacaoPonto;
-import com.jeffersongomes.gestaoponto.util.DateTimeUtils;
 
-import java.sql.*;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class MarcacaoPontoDAO extends BaseDAO{
+public class MarcacaoPontoDAO extends BaseDAO {
 
     public MarcacaoPontoDAO(DatabaseConnection databaseConnection) {
         super(databaseConnection);
@@ -23,10 +25,10 @@ public class MarcacaoPontoDAO extends BaseDAO{
         Objects.requireNonNull(marcacoes);
 
         String sql = """
-            INSERT OR IGNORE INTO marcacao_ponto
-            (id_ponto, data_hora)
-            VALUES (?, ?)
-            """;
+                INSERT OR IGNORE INTO marcacao_ponto
+                (id_ponto, data_hora)
+                VALUES (?, ?)
+                """;
 
         execute("inserir marcações de ponto", conn -> {
             conn.setAutoCommit(false);
@@ -64,12 +66,12 @@ public class MarcacaoPontoDAO extends BaseDAO{
             String fim = data.plusDays(1).atStartOfDay().format(formatter);
 
             String sql = """
-                SELECT *
-                FROM marcacao_ponto
-                WHERE data_hora >= ?
-                  AND data_hora < ? AND id_ponto = ?
-                ORDER BY data_hora
-                """;
+                    SELECT *
+                    FROM marcacao_ponto
+                    WHERE data_hora >= ?
+                      AND data_hora < ? AND id_ponto = ?
+                    ORDER BY data_hora
+                    """;
 
             List<MarcacaoPonto> marcacoes = new ArrayList<>();
 
@@ -100,6 +102,41 @@ public class MarcacaoPontoDAO extends BaseDAO{
                 idPonto,
                 dataHora
         );
+    }
+
+    public List<MarcacaoPonto> findAllByIdPontoAndPeriodo(
+            String idPonto,
+            YearMonth periodo) {
+
+        String sql = """
+            SELECT *
+            FROM marcacao_ponto
+            WHERE id_ponto = ?
+              AND data_hora >= ?
+              AND data_hora < ?
+            ORDER BY data_hora
+            """;
+
+        String inicio = periodo.atDay(1).atStartOfDay().toString();
+        String fim = periodo.plusMonths(1).atDay(1).atStartOfDay().toString();
+
+        return execute("buscar marcações por id de ponto e período", conn -> {
+            List<MarcacaoPonto> marcacoes = new ArrayList<>();
+
+            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setString(1, idPonto);
+                stmt.setString(2, inicio);
+                stmt.setString(3, fim);
+
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        marcacoes.add(mapToEntity(rs));
+                    }
+                }
+            }
+
+            return marcacoes;
+        });
     }
 
 

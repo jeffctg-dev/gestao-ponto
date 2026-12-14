@@ -120,7 +120,7 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
     }
 
 
-    public List<FuncionarioFechamentoDTO> findParaFechamento(YearMonth periodo) {
+    public List<FuncionarioFechamentoDTO> findAllByPeriodo(YearMonth periodo) {
 
         LocalDate primeiroDia = periodo.atDay(1);
         LocalDate ultimoDia = periodo.atEndOfMonth();
@@ -146,7 +146,7 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
 
                 vc.id AS vinculo_cargo_id,
                 vc.matricula,
-                vc.regime_trabalho,
+                vc.regime_contratacao,
                 vc.cargo_id,
                 c.nome AS cargo,
 
@@ -210,6 +210,10 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
                                     funcionarioId,
                                     rs.getString("nome"),
                                     rs.getString("nome_social"),
+                                    rs.getString("cargo"),
+                                    LocalDate.of(2026,1,1),
+                                    LocalDate.of(2026,12,1),
+                                    rs.getString("funcao"),
                                     rs.getString("id_ponto")
                             );
 
@@ -226,7 +230,7 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
 
                         String matricula = rs.getString("matricula");
 
-                        String regimeTexto = rs.getString("regime_trabalho");
+                        String regimeTexto = rs.getString("regime_contratacao");
 
                         RegimeContratacao regimeContratacao =
                                 regimeTexto == null
@@ -275,6 +279,10 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
         private final Long funcionarioId;
         private final String nome;
         private final String nomeSocial;
+        private String cargoAtual;
+        private LocalDate dataEntradaCargo;
+        private LocalDate dataSaidaCargo;
+        private String funcaoAtual;
         private final String idPonto;
         private final List<VinculoDiaDTO> dias = new ArrayList<>();
 
@@ -282,11 +290,19 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
                 Long funcionarioId,
                 String nome,
                 String nomeSocial,
+                String cargoAtual,
+                LocalDate dataEntradaCargo,
+                LocalDate dataSaidaCargo,
+                String funcaoAtual,
                 String idPonto) {
 
             this.funcionarioId = funcionarioId;
             this.nome = nome;
             this.nomeSocial = nomeSocial;
+            this.cargoAtual = cargoAtual;
+            this.dataEntradaCargo = dataEntradaCargo;
+            this.dataSaidaCargo = dataSaidaCargo;
+            this.funcaoAtual = funcaoAtual;
             this.idPonto = idPonto;
         }
 
@@ -299,6 +315,10 @@ public final class FuncionarioDAO extends AbstractDAO<Funcionario> {
                     funcionarioId,
                     nome,
                     nomeSocial,
+                    cargoAtual,
+                    dataEntradaCargo,
+                    dataSaidaCargo,
+                    funcaoAtual,
                     idPonto,
                     dias
             );

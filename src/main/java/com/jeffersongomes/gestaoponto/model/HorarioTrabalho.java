@@ -1,7 +1,6 @@
 package com.jeffersongomes.gestaoponto.model;
 
 import java.time.DayOfWeek;
-import java.util.ArrayList;
 import java.util.List;
 
 public class HorarioTrabalho {
@@ -51,6 +50,7 @@ public class HorarioTrabalho {
     public void setPeriodos(List<PeriodoHorario> periodos) {
         this.periodos = periodos;
     }
+
 
     @Override
     public String toString() {

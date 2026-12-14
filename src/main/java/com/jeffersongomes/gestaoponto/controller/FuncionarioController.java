@@ -235,7 +235,7 @@ public class FuncionarioController {
             });
             Parent view = loader.load();
             VinculoCargoController controller = loader.getController();
-            controller.setOnRemover(() -> removerCargo(controller));
+            controller.setOnRemover(() -> removerVinculoCargoController(controller));
             vinculoCargoControllers.add(controller);
             vbVinculosCargo.getChildren().add(view);
             atualizarNumeracao();
@@ -253,7 +253,7 @@ public class FuncionarioController {
         }
     }
 
-    private void removerCargo(VinculoCargoController controller) {
+    private void removerVinculoCargoController(VinculoCargoController controller) {
         int index = vinculoCargoControllers.indexOf(controller);
 
         if (index >= 0) {

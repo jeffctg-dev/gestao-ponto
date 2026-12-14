@@ -8,6 +8,7 @@ import com.jeffersongomes.gestaoponto.util.DateTimeUtils;
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -157,6 +158,41 @@ public final class AjustePontoDAO extends AbstractDAO<AjustePonto> {
 
         });
 
+    }
+
+    public List<AjustePonto> findAllByFuncionarioAndCompetencia(
+            Long funcionarioId,
+            YearMonth periodo) {
+
+        String sql = """
+            SELECT *
+            FROM ajuste_ponto
+            WHERE funcionario_id = ?
+              AND data >= ?
+              AND data < ?
+            ORDER BY data, hora
+            """;
+
+        String inicio = periodo.atDay(1).toString();
+        String fim = periodo.plusMonths(1).atDay(1).toString();
+
+        return execute("buscar ajustes de ponto por funcionário e período", conn -> {
+            List<AjustePonto> ajustes = new ArrayList<>();
+
+            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setLong(1, funcionarioId);
+                stmt.setString(2, inicio);
+                stmt.setString(3, fim);
+
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        ajustes.add(mapToEntity(rs));
+                    }
+                }
+            }
+
+            return ajustes;
+        });
     }
 
 }

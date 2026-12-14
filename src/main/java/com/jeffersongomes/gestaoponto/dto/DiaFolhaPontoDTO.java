@@ -3,13 +3,14 @@ package com.jeffersongomes.gestaoponto.dto;
 import com.jeffersongomes.gestaoponto.enums.RegimeContratacao;
 import com.jeffersongomes.gestaoponto.enums.SituacaoDia;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
 public record DiaFolhaPontoDTO(
         LocalDate data,
-        String diaSemana,
+        DayOfWeek diaSemana,
 
         Long vinculoCargoId,
         Long vinculoFuncaoId,

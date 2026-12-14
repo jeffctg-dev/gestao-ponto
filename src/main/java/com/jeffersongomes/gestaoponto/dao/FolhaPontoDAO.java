@@ -6,21 +6,14 @@ import com.jeffersongomes.gestaoponto.model.FolhaPonto;
 import com.jeffersongomes.gestaoponto.util.JsonManager;
 import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
+import java.time.LocalDate;
 import java.time.YearMonth;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.NoSuchElementException;
+import java.util.*;
 
 public final class FolhaPontoDAO extends AbstractDAO<FolhaPonto> {
 
     private static final String TABLE = "folha_ponto";
-
-    private static final TypeReference<List<DiaFolhaPontoDTO>> TIPO_DADOS_DIARIOS =
-            new TypeReference<>() {};
 
     public FolhaPontoDAO(DatabaseConnection databaseConnection) {
         super(databaseConnection, TABLE, "id");
@@ -29,13 +22,18 @@ public final class FolhaPontoDAO extends AbstractDAO<FolhaPonto> {
     @Override
     public FolhaPonto insert(FolhaPonto entity) {
 
+        Objects.requireNonNull(entity);
+
         String sql = """
                 INSERT INTO folha_ponto (
                     funcionario_id,
                     nome_funcionario,
                     nome_social,
-                    mes,
-                    ano,
+                    cargo_atual,
+                    data_entrada_cargo,
+                    data_saida_cargo,
+                    funcao_atual,
+                    competencia,
                     dados_diarios,
                     total_horas_previstas,
                     total_horas_trabalhadas,
@@ -43,7 +41,7 @@ public final class FolhaPontoDAO extends AbstractDAO<FolhaPonto> {
                     total_horas_devidas,
                     total_horas_abonadas
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         return execute("inserir folha de ponto", conn -> {
@@ -73,13 +71,19 @@ public final class FolhaPontoDAO extends AbstractDAO<FolhaPonto> {
     @Override
     public void update(FolhaPonto entity) {
 
+        Objects.requireNonNull(entity);
+        Objects.requireNonNull(entity.getId());
+
         String sql = """
                 UPDATE folha_ponto SET
                     funcionario_id = ?,
                     nome_funcionario = ?,
                     nome_social = ?,
-                    mes = ?,
-                    ano = ?,
+                    cargo_atual = ?,
+                    data_entrada_cargo = ?,
+                    data_saida_cargo = ?,
+                    funcao_atual = ?,
+                    competencia = ?,
                     dados_diarios = ?,
                     total_horas_previstas = ?,
                     total_horas_trabalhadas = ?,
@@ -110,8 +114,12 @@ public final class FolhaPontoDAO extends AbstractDAO<FolhaPonto> {
         });
     }
 
-    public List<FolhaPonto> findByFuncionarioEPeriodo(
-            Long funcionarioId, YearMonth periodo) {
+    public Optional<FolhaPonto> findByFuncionarioEPeriodo(
+            Long funcionarioId,
+            YearMonth periodo) {
+
+        Objects.requireNonNull(funcionarioId);
+        Objects.requireNonNull(periodo);
 
         String sql = """
                 SELECT *
@@ -119,10 +127,9 @@ public final class FolhaPontoDAO extends AbstractDAO<FolhaPonto> {
                 WHERE funcionario_id = ?
                   AND mes = ?
                   AND ano = ?
-                ORDER BY id DESC
                 """;
 
-        return execute("consultar folhas de ponto por funcionário e período", conn -> {
+        return execute("buscar folha de ponto por funcionário e período", conn -> {
 
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
@@ -132,63 +139,51 @@ public final class FolhaPontoDAO extends AbstractDAO<FolhaPonto> {
 
                 try (ResultSet rs = stmt.executeQuery()) {
 
-                    List<FolhaPonto> folhas = new ArrayList<>();
-
-                    while (rs.next()) {
-                        folhas.add(mapToEntity(rs));
+                    if (rs.next()) {
+                        return Optional.of(mapToEntity(rs));
                     }
 
-                    return folhas;
-                }
-            }
-        });
-    }
-
-    public List<FolhaPonto> findByMesEAno(int mes, int ano) {
-
-        String sql = """
-                SELECT *
-                FROM folha_ponto
-                WHERE mes = ?
-                  AND ano = ?
-                ORDER BY funcionario_id, id DESC
-                """;
-
-        return execute("consultar folhas de ponto por mês e ano", conn -> {
-
-            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-                stmt.setInt(1, mes);
-                stmt.setInt(2, ano);
-
-                try (ResultSet rs = stmt.executeQuery()) {
-
-                    List<FolhaPonto> folhas = new ArrayList<>();
-
-                    while (rs.next()) {
-                        folhas.add(mapToEntity(rs));
-                    }
-
-                    return folhas;
+                    return Optional.empty();
                 }
             }
         });
     }
 
     private void mapToStatement(
-            PreparedStatement stmt, FolhaPonto entity) throws SQLException {
+            PreparedStatement stmt,
+            FolhaPonto entity) throws SQLException {
 
         stmt.setLong(1, entity.getFuncionarioId());
         stmt.setString(2, entity.getNomeFuncionario());
-        stmt.setString(3, entity.getNomeSocial());
-        stmt.setInt(4, entity.getMes());
-        stmt.setInt(5, entity.getAno());
-        stmt.setString(6, JsonManager.serializar(entity.getDadosDiarios()));
-        stmt.setInt(7, entity.getTotalHorasPrevistas());
-        stmt.setInt(8, entity.getTotalHorasTrabalhadas());
-        stmt.setInt(9, entity.getTotalHorasExcedentes());
-        stmt.setInt(10, entity.getTotalHorasDevidas());
-        stmt.setInt(11, entity.getTotalHorasAbonadas());
+
+        if (entity.getNomeSocial() != null) {
+            stmt.setString(3, entity.getNomeSocial());
+        } else {
+            stmt.setNull(3, Types.VARCHAR);
+        }
+
+        stmt.setString(4, entity.getCargoAtual());
+        stmt.setString(5, entity.getDataEntradaCargo().toString());
+        if (entity.getDataSaidaCargo() != null) {
+            stmt.setString(6, entity.getDataSaidaCargo().toString());
+        } else {
+            stmt.setNull(6, java.sql.Types.VARCHAR);
+        }
+
+        stmt.setString(7, entity.getFuncaoAtual());
+
+        stmt.setString(8, entity.getCompetencia().toString());
+
+        stmt.setString(
+                9,
+                JsonManager.serializar(entity.getDadosDiarios())
+        );
+
+        stmt.setInt(10, entity.getTotalHorasPrevistas());
+        stmt.setInt(11, entity.getTotalHorasTrabalhadas());
+        stmt.setInt(12, entity.getTotalHorasExcedentes());
+        stmt.setInt(13, entity.getTotalHorasDevidas());
+        stmt.setInt(14, entity.getTotalHorasAbonadas());
     }
 
     @Override
@@ -196,29 +191,49 @@ public final class FolhaPontoDAO extends AbstractDAO<FolhaPonto> {
 
         Long id = rs.getLong("id");
         Long funcionarioId = rs.getLong("funcionario_id");
+
         String nomeFuncionario = rs.getString("nome_funcionario");
         String nomeSocial = rs.getString("nome_social");
-        int mes = rs.getInt("mes");
-        int ano = rs.getInt("ano");
 
-        List<DiaFolhaPontoDTO> dadosDiarios = JsonManager.desserializar(
-                rs.getString("dados_diarios"),
-                TIPO_DADOS_DIARIOS
-        );
+        String cargoAtual = rs.getString("cargo_atual");
+        LocalDate dataEntradaCargo = LocalDate.parse(rs.getString("data_entrada_cargo"));
+        String dataSaidaCargoStr = rs.getString("data_saida_cargo");
+        LocalDate dataSaidaCargo = (dataSaidaCargoStr != null) ? LocalDate.parse(dataSaidaCargoStr) : null;
+        String funcaoAtual = rs.getString("funcao_atual");
 
-        int totalHorasPrevistas = rs.getInt("total_horas_previstas");
-        int totalHorasTrabalhadas = rs.getInt("total_horas_trabalhadas");
-        int totalHorasExcedentes = rs.getInt("total_horas_excedentes");
-        int totalHorasDevidas = rs.getInt("total_horas_devidas");
-        int totalHorasAbonadas = rs.getInt("total_horas_abonadas");
+        YearMonth competencia = YearMonth.parse(rs.getString("competencia"));
+
+        List<DiaFolhaPontoDTO> dadosDiarios =
+                JsonManager.desserializar(
+                        rs.getString("dados_diarios"),
+                        new TypeReference<List<DiaFolhaPontoDTO>>() {}
+                );
+
+        int totalHorasPrevistas =
+                rs.getInt("total_horas_previstas");
+
+        int totalHorasTrabalhadas =
+                rs.getInt("total_horas_trabalhadas");
+
+        int totalHorasExcedentes =
+                rs.getInt("total_horas_excedentes");
+
+        int totalHorasDevidas =
+                rs.getInt("total_horas_devidas");
+
+        int totalHorasAbonadas =
+                rs.getInt("total_horas_abonadas");
 
         return new FolhaPonto(
                 id,
                 funcionarioId,
                 nomeFuncionario,
                 nomeSocial,
-                mes,
-                ano,
+                cargoAtual,
+                dataEntradaCargo,
+                dataSaidaCargo,
+                funcaoAtual,
+                competencia,
                 dadosDiarios,
                 totalHorasPrevistas,
                 totalHorasTrabalhadas,
@@ -228,4 +243,3 @@ public final class FolhaPontoDAO extends AbstractDAO<FolhaPonto> {
         );
     }
 }
-

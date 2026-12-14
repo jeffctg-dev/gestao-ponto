@@ -4,6 +4,7 @@ import com.jeffersongomes.gestaoponto.controller.*;
 import com.jeffersongomes.gestaoponto.dao.*;
 import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 import com.jeffersongomes.gestaoponto.model.*;
+import com.jeffersongomes.gestaoponto.report.pdf.ExportadorEspelhoPonto;
 import com.jeffersongomes.gestaoponto.service.*;
 import com.jeffersongomes.gestaoponto.ui.feedback.JavaFXFeedback;
 import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
@@ -27,6 +28,8 @@ public class AppContainer {
     private final MarcacaoPontoDAO marcacaoPontoDAO;
     private final AjustePontoDAO ajustePontoDAO;
     private final AusenciaDAO ausenciaDAO;
+    private final FolhaPontoDAO folhaPontoDAO;
+    private final FechamentoPontoDAO fechamentoPontoDAO;
 
     // -------------------- Validators --------------------
     private final Validator<Funcionario> funcionarioValidator;
@@ -39,6 +42,8 @@ public class AppContainer {
     private final Validator<DataEspecial> dataEspecialValidator;
     private final Validator<AjustePonto> ajustePontoValidator;
     private final Validator<Ausencia> ausenciaValidator;
+    private final Validator<FolhaPonto> folhaPontoValidator;
+    private final Validator<FechamentoPonto> fechamentoPontoValidator;
 
     // -------------------- Services --------------------
     private final FuncionarioService funcionarioService;
@@ -52,6 +57,11 @@ public class AppContainer {
     private final AusenciaService ausenciaService;
     private final VinculoFuncaoService vinculoFuncaoService;
     private final VinculoCargoService vinculoCargoService;
+    private final FolhaPontoService folhaPontoService;
+    private final FechamentoPontoService fechamentoPontoService;
+
+    // -------------------- Exportador --------------------
+    private final ExportadorEspelhoPonto exportadorEspelhoPonto;
 
     // -------------------- UI --------------------
     private final UIFeedback feedback;
@@ -74,6 +84,8 @@ public class AppContainer {
         this.marcacaoPontoDAO = new MarcacaoPontoDAO(databaseConnection);
         this.ajustePontoDAO = new AjustePontoDAO(databaseConnection);
         this.ausenciaDAO = new AusenciaDAO(databaseConnection);
+        this.folhaPontoDAO = new FolhaPontoDAO(databaseConnection);
+        this.fechamentoPontoDAO = new FechamentoPontoDAO(databaseConnection);
 
         // Validators
         this.funcionarioValidator = new FuncionarioValidator();
@@ -86,6 +98,8 @@ public class AppContainer {
         this.ausenciaValidator = new AusenciaValidator();
         this.vinculoCargoValidator = new VinculoCargoValidator();
         this.vinculoFuncaoValidator = new VinculoFuncaoValidator();
+        this.folhaPontoValidator = new FolhaPontoValidator();
+        this.fechamentoPontoValidator = new FechamentoPontoValidator();
 
         // Services
         this.funcionarioService = new FuncionarioService(funcionarioDAO, funcionarioValidator);
@@ -99,6 +113,11 @@ public class AppContainer {
         this.marcacaoPontoService = new MarcacaoPontoService(marcacaoPontoDAO);
         this.ajustePontoService = new AjustePontoService(ajustePontoDAO, ajustePontoValidator);
         this.ausenciaService = new AusenciaService(ausenciaDAO, ausenciaValidator);
+        this.folhaPontoService = new FolhaPontoService(folhaPontoDAO, folhaPontoValidator, funcionarioService, jornadaTrabalhoService, ajustePontoService, marcacaoPontoService);
+        this.fechamentoPontoService = new FechamentoPontoService(fechamentoPontoDAO, fechamentoPontoValidator, folhaPontoService);
+
+        // Exportador
+        this.exportadorEspelhoPonto = new ExportadorEspelhoPonto();
 
         // UI
         this.feedback = new JavaFXFeedback();
@@ -114,7 +133,7 @@ public class AppContainer {
     }
 
     public JornadaTrabalhoController createJornadaTrabalhoController() {
-        return new JornadaTrabalhoController(feedback, jornadaTrabalhoService, horarioTrabalhoService, funcionarioService);
+        return new JornadaTrabalhoController(feedback, jornadaTrabalhoService, funcionarioService);
     }
 
     public DataEspecialController createDataEspecialController() {
@@ -129,6 +148,14 @@ public class AppContainer {
         return new AusenciaController(feedback, ausenciaService, funcionarioService);
     }
 
+    public FechamentoPontoController createFechamentoPontoController() {
+        return new FechamentoPontoController(folhaPontoService);
+    }
+
+    public FolhaPontoController createFolhaPontoController() {
+        return new FolhaPontoController(folhaPontoService, exportadorEspelhoPonto);
+    }
+
     public Object createController(Class<?> controllerClass) {
         if (controllerClass == MainController.class) return createMainController();
         if (controllerClass == FuncionarioController.class) return createFuncionarioController();
@@ -136,7 +163,8 @@ public class AppContainer {
         if (controllerClass == DataEspecialController.class) return createDataEspecialController();
         if (controllerClass == AjustePontoController.class) return createAjustePontpoController();
         if (controllerClass == AusenciaController.class) return createAusenciaController();
-
+        if (controllerClass == FechamentoPontoController.class) return createFechamentoPontoController();
+        if (controllerClass == FolhaPontoController.class) return createFolhaPontoController();
 
         try {
             return controllerClass.getDeclaredConstructor().newInstance();

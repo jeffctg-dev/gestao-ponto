@@ -6,6 +6,7 @@ import com.jeffersongomes.gestaoponto.model.JornadaTrabalho;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -27,10 +28,15 @@ public final class JornadaTrabalhoDAO extends AbstractDAO<JornadaTrabalho> {
 
         executeTransaction("salvar jornada de trabalho", conn -> {
 
-            Long id = insertAll(jornada, conn);
+            if (jornada.getId() == null) {
+                Long id = insertAll(jornada, conn);
+                jornada.setId(id);
+            } else {
+                update(jornada, conn);
+            }
 
-            horarioTrabalhoDAO.insertAll(
-                    id,
+            horarioTrabalhoDAO.saveAll(
+                    jornada.getId(),
                     jornada.getHorarios(),
                     conn
             );
@@ -69,6 +75,35 @@ public final class JornadaTrabalhoDAO extends AbstractDAO<JornadaTrabalho> {
 
                 throw new SQLException(
                         "Não foi possível obter o ID da jornada inserida."
+                );
+            }
+        }
+    }
+
+    private void update(
+            JornadaTrabalho entity,
+            Connection conn) throws SQLException {
+
+        String sql = """
+        UPDATE jornada_trabalho
+        SET
+            funcionario_id = ?,
+            data_inicio = ?,
+            data_fim = ?,
+            quantidade_dias_ciclo = ?,
+            data_inicio_ciclo = ?
+        WHERE id = ? AND funcionario_id = ?
+        """;
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            mapToStatement(stmt, entity);
+            stmt.setLong(6, entity.getId());
+            stmt.setLong(7, entity.getFuncionarioId());
+
+            if (stmt.executeUpdate() == 0) {
+                throw new SQLException(
+                        "Jornada de trabalho não encontrada: " + entity.getId()
                 );
             }
         }
@@ -203,6 +238,46 @@ public final class JornadaTrabalhoDAO extends AbstractDAO<JornadaTrabalho> {
 
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                 stmt.setLong(1, funcionarioId);
+
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        JornadaTrabalho jornada = mapToEntity(rs);
+
+                        jornada.setHorarios(
+                                horarioTrabalhoDAO.findAllByJornada(
+                                        jornada.getId(), conn
+                                )
+                        );
+
+                        jornadas.add(jornada);
+                    }
+                }
+            }
+
+            return jornadas;
+        });
+    }
+
+    public List<JornadaTrabalho> findAllByFuncionarioAndPeriodo(
+            Long funcionarioId,
+            YearMonth periodo) {
+
+        String sql = """
+        SELECT *
+        FROM jornada_trabalho
+        WHERE funcionario_id = ?
+          AND data_inicio <= ?
+          AND (data_fim IS NULL OR data_fim >= ?)
+        ORDER BY data_inicio
+        """;
+
+        return execute("buscar jornadas por funcionário e período", conn -> {
+            List<JornadaTrabalho> jornadas = new ArrayList<>();
+
+            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setLong(1, funcionarioId);
+                stmt.setString(2, periodo.atEndOfMonth().toString());
+                stmt.setString(3, periodo.atDay(1).toString());
 
                 try (ResultSet rs = stmt.executeQuery()) {
                     while (rs.next()) {

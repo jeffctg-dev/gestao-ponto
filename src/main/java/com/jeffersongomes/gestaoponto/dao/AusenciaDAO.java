@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -143,6 +144,41 @@ public final class AusenciaDAO extends AbstractDAO<Ausencia> {
 
         });
 
+    }
+
+    public List<Ausencia> findAllByFuncionarioAndPeriodo(
+            Long funcionarioId,
+            YearMonth periodo) {
+
+        String sql = """
+            SELECT *
+            FROM ausencia
+            WHERE funcionario_id = ?
+              AND data_inicio < ?
+              AND data_fim >= ?
+            ORDER BY data_inicio
+            """;
+
+        String inicio = periodo.atDay(1).toString();
+        String fim = periodo.plusMonths(1).atDay(1).toString();
+
+        return execute("buscar ausências por funcionário e período", conn -> {
+            List<Ausencia> ausencias = new ArrayList<>();
+
+            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setLong(1, funcionarioId);
+                stmt.setString(2, fim);
+                stmt.setString(3, inicio);
+
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        ausencias.add(mapToEntity(rs));
+                    }
+                }
+            }
+
+            return ausencias;
+        });
     }
 
 }

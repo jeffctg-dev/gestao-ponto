@@ -1,7 +1,6 @@
 package com.jeffersongomes.gestaoponto.service;
 
 import com.jeffersongomes.gestaoponto.dao.AbstractDAO;
-import com.jeffersongomes.gestaoponto.dao.HorarioTrabalhoDAO;
 import com.jeffersongomes.gestaoponto.validator.Validator;
 
 import java.util.List;
@@ -10,7 +9,7 @@ import java.util.Objects;
 public abstract class BaseService<T> {
 
     protected final AbstractDAO<T> dao;
-    protected final Validator<T> validator;
+    protected Validator<T> validator;
 
     protected BaseService(
             AbstractDAO<T> dao,
@@ -37,8 +36,7 @@ public abstract class BaseService<T> {
 
 
     public List<T> buscarTodos() {
-
-        return dao.findAll();
+       return dao.findAll();
     }
 
 

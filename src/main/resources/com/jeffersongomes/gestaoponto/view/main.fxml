@@ -19,7 +19,7 @@
                     <MenuItem mnemonicParsing="false" onAction="#abrirTelaFuncionario" text="Cadastro" />
                 </Menu>
                 <Menu mnemonicParsing="false" text="Jornada de trabalho">
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaHorarioTrabalho" text="Cadastro" />
+                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaJornadaTrabalho" text="Cadastro" />
                     <MenuItem mnemonicParsing="false" text="Regras de horário" />
                     <MenuItem mnemonicParsing="false" onAction="#abrirTelaDataEspecial" text="Datas especiais" />
                 </Menu>
@@ -28,8 +28,8 @@
                     <MenuItem mnemonicParsing="false" onAction="#abrirTelaAjustePonto" text="Ajustes" />
                     <MenuItem mnemonicParsing="false" onAction="#abrirTelaAusencia" text="Ausências" />
                     <MenuItem mnemonicParsing="false" text="Ocorrências" />
-                    <MenuItem mnemonicParsing="false" text="Fechamento de ponto" />
-                    <MenuItem mnemonicParsing="false" text="Espelho de ponto" />
+                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaFechamentoPonto" text="Fechamento de ponto" />
+                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaFolhaPonto" text="Folha de ponto" />
                 </Menu>
                 <Menu mnemonicParsing="false" text="Backup">
                     <MenuItem mnemonicParsing="false" text="Fazer backup" />

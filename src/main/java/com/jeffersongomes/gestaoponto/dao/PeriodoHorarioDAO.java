@@ -4,10 +4,7 @@ import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
 import com.jeffersongomes.gestaoponto.model.PeriodoHorario;
 import com.jeffersongomes.gestaoponto.util.DateTimeUtils;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,37 +16,85 @@ public class PeriodoHorarioDAO extends BaseDAO {
         super(databaseConnection);
     }
 
-    public void insertAll(
+    public void saveAll(
+            Long horarioTrabalhoId,
             List<PeriodoHorario> periodos,
             Connection conn) throws SQLException {
 
+        Objects.requireNonNull(horarioTrabalhoId);
         Objects.requireNonNull(periodos);
         Objects.requireNonNull(conn);
 
-        if (periodos.isEmpty()) {
-            return;
+        for (PeriodoHorario periodo : periodos) {
+
+            periodo.setHorarioTrabalhoId(horarioTrabalhoId);
+
+            if (periodo.getId() == null) {
+                insert(periodo, conn);
+            } else {
+                update(periodo, conn);
+            }
         }
+    }
+
+    private void insert(
+            PeriodoHorario entity,
+            Connection conn) throws SQLException {
 
         String sql = """
-            INSERT INTO periodo_horario (
-                horario_trabalho_id,
-                ordem,
-                entrada,
-                saida
-            )
-            VALUES (?, ?, ?, ?)
-            """;
+        INSERT INTO periodo_horario (
+            horario_trabalho_id,
+            ordem,
+            entrada,
+            saida
+        )
+        VALUES (?, ?, ?, ?)
+        """;
+
+        try (PreparedStatement stmt = conn.prepareStatement(
+                sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            mapToStatement(stmt, entity);
+
+            stmt.executeUpdate();
+
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
+
+                if (rs.next()) {
+                    entity.setId(rs.getLong(1));
+                } else {
+                    throw new SQLException(
+                            "Não foi possível obter o ID do período inserido."
+                    );
+                }
+            }
+        }
+    }
+
+    private void update(
+            PeriodoHorario entity,
+            Connection conn) throws SQLException {
+
+        String sql = """
+        UPDATE periodo_horario
+        SET
+            horario_trabalho_id = ?,
+            ordem = ?,
+            entrada = ?,
+            saida = ?
+        WHERE id = ?
+        """;
 
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            for (PeriodoHorario periodo : periodos) {
+            mapToStatement(stmt, entity);
+            stmt.setLong(5, entity.getId());
 
-                mapToStatement(stmt, periodo);
-
-                stmt.addBatch();
+            if (stmt.executeUpdate() == 0) {
+                throw new SQLException(
+                        "Período de horário não encontrado: " + entity.getId()
+                );
             }
-
-            stmt.executeBatch();
         }
     }
 

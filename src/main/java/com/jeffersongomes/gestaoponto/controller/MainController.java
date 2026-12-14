@@ -31,7 +31,7 @@ public class MainController {
     }
 
     @FXML
-    private void abrirTelaHorarioTrabalho() {
+    private void abrirTelaJornadaTrabalho() {
         carregarTela("/com/jeffersongomes/gestaoponto/view/jornada-trabalho.fxml");
     }
 
@@ -48,6 +48,16 @@ public class MainController {
     @FXML
     private void abrirTelaAusencia() {
         carregarTela("/com/jeffersongomes/gestaoponto/view/ausencia.fxml");
+    }
+
+    @FXML
+    private void abrirTelaFechamentoPonto() {
+        carregarTela("/com/jeffersongomes/gestaoponto/view/fechamento-ponto.fxml");
+    }
+
+    @FXML
+    private void abrirTelaFolhaPonto() {
+        carregarTela("/com/jeffersongomes/gestaoponto/view/folha-ponto.fxml");
     }
 
     private static final Logger logger = Logger.getLogger(MainController.class.getName());

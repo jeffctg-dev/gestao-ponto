@@ -7,6 +7,7 @@ import com.jeffersongomes.gestaoponto.enums.RegimeContratacao;
 import com.jeffersongomes.gestaoponto.enums.SituacaoDia;
 import org.junit.jupiter.api.Test;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -90,7 +91,7 @@ class JsonManagerTest {
 
         DiaFolhaPontoDTO original = new DiaFolhaPontoDTO(
                 LocalDate.of(2026, 12, 8),
-                "TERCA",
+                DayOfWeek.TUESDAY,
                 1L,
                 2L,
                 "12345",

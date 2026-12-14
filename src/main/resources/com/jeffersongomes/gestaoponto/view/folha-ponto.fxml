@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jeffersongomes.gestaoponto.controller.FolhaPontoController"
+>
+    <children>
+        <HBox alignment="CENTER">
+            <children>
+                <Label alignment="CENTER" styleClass="label-title" text="Folha de Ponto"/>
+            </children>
+        </HBox>
+        <HBox alignment="TOP_CENTER" fillHeight="false" spacing="10.0" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox HBox.hgrow="ALWAYS">
+                    <children>
+                        <TitledPane collapsible="false" text="Funcionários" VBox.vgrow="ALWAYS">
+                            <content>
+                                <ListView fx:id="lvFuncionarios" VBox.vgrow="ALWAYS"/>
+                            </content>
+                        </TitledPane>
+                    </children>
+                </VBox>
+                <VBox spacing="10.0">
+                    <children>
+                        <TitledPane animated="false" collapsible="false" text="Emissão de Folha de Ponto"
+                                    VBox.vgrow="ALWAYS">
+                            <content>
+                                <VBox>
+                                    <children>
+                                        <GridPane hgap="10.0" vgap="10.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints hgrow="ALWAYS"/>
+                                                <ColumnConstraints hgrow="ALWAYS"/>
+                                                <ColumnConstraints hgrow="ALWAYS"/>
+                                                <ColumnConstraints hgrow="ALWAYS"/>
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints vgrow="ALWAYS"/>
+                                                <RowConstraints vgrow="ALWAYS"/>
+                                                <RowConstraints vgrow="ALWAYS"/>
+                                            </rowConstraints>
+                                            <children>
+                                                <Label text="Ano:"/>
+                                                <ComboBox fx:id="cbAno" GridPane.columnIndex="1"/>
+                                                <ComboBox fx:id="cbMes" GridPane.columnIndex="3"/>
+                                                <Label text="Mês:" GridPane.columnIndex="2"/>
+                                            </children>
+                                        </GridPane>
+                                        <HBox alignment="TOP_CENTER" spacing="10.0">
+                                            <children>
+                                                <Button fx:id="btnBaixar" mnemonicParsing="false"
+                                                        onAction="#onBtnBaixar" text="Baixar"/>
+                                                <Button fx:id="btnBaixarTodas" mnemonicParsing="false"
+                                                        onAction="#onBtnBaixarTodas" text="Baixar Todas"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+
+</VBox>

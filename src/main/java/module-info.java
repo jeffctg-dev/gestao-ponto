@@ -9,6 +9,9 @@ module com.jeffersongomes.gestaoponto {
     requires com.fasterxml.jackson.core;
     requires com.fasterxml.jackson.datatype.jsr310;
     requires com.fasterxml.jackson.databind;
+    requires com.github.librepdf.openpdf;
+    requires jdk.unsupported.desktop;
+    requires org.slf4j;
 
     opens com.jeffersongomes.gestaoponto.controller to javafx.fxml;
     opens com.jeffersongomes.gestaoponto.model to javafx.fxml;
@@ -27,6 +30,4 @@ module com.jeffersongomes.gestaoponto {
     exports com.jeffersongomes.gestaoponto.dao to org.junit.platform.commons;
     exports com.jeffersongomes.gestaoponto.enums to com.fasterxml.jackson.databind;
     exports com.jeffersongomes.gestaoponto.dto to com.fasterxml.jackson.databind;
-
-
 }

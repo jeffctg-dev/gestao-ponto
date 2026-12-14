@@ -2,6 +2,8 @@ package com.jeffersongomes.gestaoponto.model;
 
 import com.jeffersongomes.gestaoponto.dto.DiaFolhaPontoDTO;
 
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Objects;
 
@@ -11,8 +13,11 @@ public class FolhaPonto {
     private Long funcionarioId;
     private String nomeFuncionario;
     private String nomeSocial;
-    private int mes;
-    private int ano;
+    private String cargoAtual;
+    private LocalDate dataEntradaCargo;
+    private LocalDate dataSaidaCargo;
+    private String funcaoAtual;
+    private YearMonth competencia;
     private List<DiaFolhaPontoDTO> dadosDiarios;
     private int totalHorasPrevistas;
     private int totalHorasTrabalhadas;
@@ -25,8 +30,11 @@ public class FolhaPonto {
             Long funcionarioId,
             String nomeFuncionario,
             String nomeSocial,
-            int mes,
-            int ano,
+            String cargoAtual,
+            LocalDate dataEntradaCargo,
+            LocalDate dataSaidaCargo,
+            String funcaoAtual,
+            YearMonth competencia,
             List<DiaFolhaPontoDTO> dadosDiarios,
             int totalHorasPrevistas,
             int totalHorasTrabalhadas,
@@ -38,8 +46,11 @@ public class FolhaPonto {
         this.funcionarioId = Objects.requireNonNull(funcionarioId);
         this.nomeFuncionario = Objects.requireNonNull(nomeFuncionario);
         this.nomeSocial = nomeSocial;
-        this.mes = mes;
-        this.ano = ano;
+        this.cargoAtual = cargoAtual;
+        this.dataEntradaCargo = dataEntradaCargo;
+        this.dataSaidaCargo = dataSaidaCargo;
+        this.funcaoAtual = funcaoAtual;
+        this.competencia = competencia;
         this.dadosDiarios = List.copyOf(dadosDiarios);
         this.totalHorasPrevistas = totalHorasPrevistas;
         this.totalHorasTrabalhadas = totalHorasTrabalhadas;
@@ -68,12 +79,24 @@ public class FolhaPonto {
         return nomeSocial;
     }
 
-    public int getMes() {
-        return mes;
+    public String getCargoAtual() {
+        return cargoAtual;
     }
 
-    public int getAno() {
-        return ano;
+    public LocalDate getDataEntradaCargo() {
+        return dataEntradaCargo;
+    }
+
+    public LocalDate getDataSaidaCargo() {
+        return dataSaidaCargo;
+    }
+
+    public String getFuncaoAtual() {
+        return funcaoAtual;
+    }
+
+    public YearMonth getCompetencia() {
+        return competencia;
     }
 
     public List<DiaFolhaPontoDTO> getDadosDiarios() {
@@ -99,4 +122,26 @@ public class FolhaPonto {
     public int getTotalHorasAbonadas() {
         return totalHorasAbonadas;
     }
+
+    @Override
+    public String toString() {
+        return "FolhaPonto{" +
+                "id=" + id +
+                ", funcionarioId=" + funcionarioId +
+                ", nomeFuncionario='" + nomeFuncionario + '\'' +
+                ", nomeSocial='" + nomeSocial + '\'' +
+                ", cargoAtual='" + cargoAtual + '\'' +
+                ", dataEntradaCargo=" + dataEntradaCargo +
+                ", dataSaidaCargo=" + dataSaidaCargo +
+                ", funcaoAtual='" + funcaoAtual + '\'' +
+                ", competencia=" + competencia +
+                ", dadosDiarios=" + dadosDiarios +
+                ", totalHorasPrevistas=" + totalHorasPrevistas +
+                ", totalHorasTrabalhadas=" + totalHorasTrabalhadas +
+                ", totalHorasExcedentes=" + totalHorasExcedentes +
+                ", totalHorasDevidas=" + totalHorasDevidas +
+                ", totalHorasAbonadas=" + totalHorasAbonadas +
+                '}';
+    }
+
 }

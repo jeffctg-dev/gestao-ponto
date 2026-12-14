@@ -4,6 +4,7 @@ import com.jeffersongomes.gestaoponto.dao.AusenciaDAO;
 import com.jeffersongomes.gestaoponto.model.Ausencia;
 import com.jeffersongomes.gestaoponto.validator.Validator;
 
+import java.time.YearMonth;
 import java.util.List;
 
 public class AusenciaService extends BaseService {
@@ -20,6 +21,10 @@ public class AusenciaService extends BaseService {
 
     public List<Ausencia> buscarPorFuncionario(Long funcionarioId) {
         return ausenciaDAO.findAllByFuncionario(funcionarioId);
+    }
+
+    public List<Ausencia> buscarPorFuncionarioEPeriodo(Long funcionarioId, YearMonth periodo) {
+        return ausenciaDAO.findAllByFuncionarioAndPeriodo(funcionarioId, periodo);
     }
 
 }

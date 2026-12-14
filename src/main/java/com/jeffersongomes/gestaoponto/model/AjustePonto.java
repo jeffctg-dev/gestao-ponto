@@ -55,10 +55,6 @@ public class AjustePonto {
         return marcacaoPontoId;
     }
 
-    public LocalDate getD() {
-        return null;
-    }
-
     public enum Operacao {
         INCLUSAO,
         DESCONSIDERACAO

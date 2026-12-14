@@ -48,7 +48,8 @@ public class HorarioTrabalhoService {
 
         Objects.requireNonNull(funcionarioId);
 
-        return dao.findAllByFuncionario(funcionarioId);
+//        return dao.findAllByJornada(funcionarioId);
+        return null;
     }
 
     private void validarPeriodos(List<PeriodoHorario> periodos) {

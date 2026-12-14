@@ -3,6 +3,10 @@ package com.jeffersongomes.gestaoponto.model;
 import java.time.LocalDate;
 import java.util.List;
 
+// TODO: Implementar suporte a escalas alternadas, utilizando
+// quantidadeDiasCiclo e dataInicioCiclo para determinar
+// a posição do ciclo em cada data. Atualmente, a jornada
+// considera exclusivamente dias fixos da semana (diaSemana).
 public class JornadaTrabalho {
 
     private Long id;
