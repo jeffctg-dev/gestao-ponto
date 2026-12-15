@@ -1,14 +1,14 @@
 package com.jeffersongomes.gestaoponto.report.pdf;
 
-import com.jeffersongomes.gestaoponto.dto.DiaFolhaPontoDTO;
-import com.jeffersongomes.gestaoponto.dto.PeriodoHorarioFolhaDTO;
-import com.jeffersongomes.gestaoponto.model.FolhaPonto;
+import com.jeffersongomes.gestaoponto.features.folha.DiaFolhaPontoDTO;
+import com.jeffersongomes.gestaoponto.features.folha.PeriodoHorarioFolhaDTO;
+import com.jeffersongomes.gestaoponto.features.folha.FolhaPonto;
 import com.jeffersongomes.gestaoponto.report.ExportadorRelatorio;
 import com.jeffersongomes.gestaoponto.report.pdf.component.CabecalhoRelatorioPdf;
 import com.jeffersongomes.gestaoponto.report.pdf.component.EspelhoPontoTabelaPdf;
 import com.jeffersongomes.gestaoponto.report.pdf.component.IdentificacaoFuncionarioPdf;
 import com.jeffersongomes.gestaoponto.report.pdf.component.TituloPdf;
-import com.jeffersongomes.gestaoponto.util.FormatadorJornada;
+import com.jeffersongomes.gestaoponto.shared.util.FormatadorJornada;
 import com.lowagie.text.Document;
 import com.lowagie.text.DocumentException;
 import com.lowagie.text.Element;
@@ -18,7 +18,6 @@ import com.lowagie.text.pdf.PdfWriter;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.time.DayOfWeek;
-import java.time.YearMonth;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;

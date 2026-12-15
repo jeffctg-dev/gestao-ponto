@@ -1,14 +1,17 @@
 package com.jeffersongomes.gestaoponto.config;
 
-import com.jeffersongomes.gestaoponto.controller.*;
-import com.jeffersongomes.gestaoponto.dao.*;
-import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
-import com.jeffersongomes.gestaoponto.model.*;
+import com.jeffersongomes.gestaoponto.PrincipalController;
+import com.jeffersongomes.gestaoponto.features.calendario.*;
+import com.jeffersongomes.gestaoponto.features.fechamento.*;
+import com.jeffersongomes.gestaoponto.features.folha.*;
+import com.jeffersongomes.gestaoponto.features.jornada.*;
+import com.jeffersongomes.gestaoponto.features.ponto.*;
+import com.jeffersongomes.gestaoponto.shared.database.DatabaseConnection;
+import com.jeffersongomes.gestaoponto.features.funcionario.*;
 import com.jeffersongomes.gestaoponto.report.pdf.ExportadorEspelhoPonto;
-import com.jeffersongomes.gestaoponto.service.*;
-import com.jeffersongomes.gestaoponto.ui.feedback.JavaFXFeedback;
-import com.jeffersongomes.gestaoponto.ui.feedback.UIFeedback;
-import com.jeffersongomes.gestaoponto.validator.*;
+import com.jeffersongomes.gestaoponto.shared.ui.feedback.JavaFXFeedback;
+import com.jeffersongomes.gestaoponto.shared.ui.feedback.UIFeedback;
+import com.jeffersongomes.gestaoponto.shared.validation.Validator;
 
 public class AppContainer {
 
@@ -124,8 +127,8 @@ public class AppContainer {
     }
 
     // -------------------- Factory de Controllers --------------------
-    public MainController createMainController() {
-        return new MainController(this, feedback, marcacaoPontoService);
+    public PrincipalController createMainController() {
+        return new PrincipalController(this, feedback, marcacaoPontoService);
     }
 
     public FuncionarioController createFuncionarioController() {
@@ -157,7 +160,7 @@ public class AppContainer {
     }
 
     public Object createController(Class<?> controllerClass) {
-        if (controllerClass == MainController.class) return createMainController();
+        if (controllerClass == PrincipalController.class) return createMainController();
         if (controllerClass == FuncionarioController.class) return createFuncionarioController();
         if (controllerClass == JornadaTrabalhoController.class) return createJornadaTrabalhoController();
         if (controllerClass == DataEspecialController.class) return createDataEspecialController();

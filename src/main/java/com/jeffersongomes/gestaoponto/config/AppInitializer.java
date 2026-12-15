@@ -1,8 +1,8 @@
 package com.jeffersongomes.gestaoponto.config;
 
-import com.jeffersongomes.gestaoponto.database.DatabaseConnection;
-import com.jeffersongomes.gestaoponto.database.DatabaseInitializer;
-import com.jeffersongomes.gestaoponto.logging.LoggerConfig;
+import com.jeffersongomes.gestaoponto.shared.database.DatabaseConnection;
+import com.jeffersongomes.gestaoponto.shared.database.DatabaseInitializer;
+import com.jeffersongomes.gestaoponto.shared.logging.LoggerConfig;
 
 import java.util.List;
 import java.util.logging.Logger;

@@ -1,6 +1,6 @@
 package com.jeffersongomes.gestaoponto.report.pdf.component;
 
-import com.jeffersongomes.gestaoponto.dto.DiaFolhaPontoDTO;
+import com.jeffersongomes.gestaoponto.features.folha.DiaFolhaPontoDTO;
 import com.jeffersongomes.gestaoponto.report.pdf.EstiloRelatorioPdf;
 import com.lowagie.text.Element;
 import com.lowagie.text.Phrase;

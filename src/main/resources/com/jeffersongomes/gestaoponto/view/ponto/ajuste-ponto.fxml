@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jeffersongomes.gestaoponto.features.ponto.AjustePontoController"
+            styleClass="page-content"
+            spacing="20.0">
+
+    <children>
+        <HBox alignment="CENTER">
+            <Label styleClass="label-title" text="Ajuste de Ponto" />
+        </HBox>
+        <HBox fx:id="hbToolbar" alignment="CENTER" spacing="10.0">
+            <children>
+                <Button fx:id="btnAdicionar" mnemonicParsing="false" onAction="#onBtnAdicionar" styleClass="btn-size" text="Adicionar" />
+                <Button fx:id="btnApagar" mnemonicParsing="false" onAction="#onBtnApagar" styleClass="btn-size" text="Apagar" />
+            </children>
+        </HBox>
+        <HBox alignment="TOP_CENTER" fillHeight="false" spacing="10.0" >
+            <TitledPane collapsible="false" text="Selecione o funcionário" HBox.hgrow="ALWAYS">
+                <content>
+                    <ListView fx:id="lvFuncionarios" />
+                </content>
+            </TitledPane>
+            <TableView fx:id="tvAjustePonto" styleClass="centralizar-colunas" HBox.hgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="tcData" style="-fx-alignment: CENTER" text="Data" />
+                    <TableColumn fx:id="tcHora" style="-fx-alignment: CENTER" text="Hora" />
+                    <TableColumn fx:id="tcOperacao" style="-fx-alignment: CENTER" text="Operação" />
+                    <TableColumn fx:id="tcJustificativa" style="-fx-alignment: CENTER" text="Justificativa" />
+                </columns>
+            </TableView>
+        </HBox>
+    </children>
+
+</VBox>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" styleClass="page-content" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jeffersongomes.gestaoponto.features.fechamento.FechamentoPontoController">
+
+    <HBox alignment="CENTER">
+        <Label styleClass="label-title" text="Fechamento de Folha de Ponto" />
+    </HBox>
+    <HBox alignment="CENTER" spacing="10.0">
+      <Label text="Mês:" />
+      <ComboBox fx:id="cbMes" prefWidth="150.0" />
+      <Label text="Ano:" />
+      <ComboBox fx:id="cbAno" prefWidth="150.0" />
+      <Button mnemonicParsing="false" onAction="#onBtnConsultar" text="Consultar" />
+
+    </HBox>
+   <VBox prefHeight="200.0" prefWidth="100.0">
+      <children>
+         <HBox prefHeight="100.0" prefWidth="200.0">
+            <children>
+               <Label text="Pendências" />
+            </children>
+         </HBox>
+      </children>
+   </VBox>
+   <HBox alignment="CENTER">
+      <children>
+         <Button mnemonicParsing="false" text="Fechar Mês" />
+      </children>
+   </HBox>
+    
+
+</VBox>

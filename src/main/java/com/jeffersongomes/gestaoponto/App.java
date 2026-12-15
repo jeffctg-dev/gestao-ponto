@@ -2,7 +2,7 @@ package com.jeffersongomes.gestaoponto;
 
 import com.jeffersongomes.gestaoponto.config.AppContainer;
 import com.jeffersongomes.gestaoponto.config.AppInitializer;
-import com.jeffersongomes.gestaoponto.ui.navigation.ScreenManager;
+import com.jeffersongomes.gestaoponto.shared.ui.navigation.ScreenManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -25,7 +25,7 @@ public class App extends Application {
             stage.setHeight(1080);
 
             // TODO solicitar cadastro de dados da empresa antes de abrir demais opções do programa
-            ScreenManager.trocarCena(stage, "/com/jeffersongomes/gestaoponto/view/main.fxml");
+            ScreenManager.trocarCena(stage, "/com/jeffersongomes/gestaoponto/view/principal.fxml");
         } catch (Exception e) {
             logger.log(Level.SEVERE, "Falha crítica ao iniciar a aplicação", e);
         }
