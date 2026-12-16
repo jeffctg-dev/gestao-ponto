@@ -32,6 +32,7 @@ public final class ScreenManager {
 
             stage.setScene(scene);
             stage.centerOnScreen();
+            stage.setMaximized(true);
             stage.show();
 
 

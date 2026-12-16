@@ -84,8 +84,8 @@
     -fx-text-fill: white;
 }
 
-/* Card de vínculo */
-.card-vinculo {
+/* Card principal */
+.card-principal {
     -fx-background-color: white;
     -fx-background-radius: 10;
     -fx-border-radius: 10;
@@ -95,8 +95,8 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 2);
 }
 
-/* Card de função */
-.card-funcao {
+/* Card secundário */
+.card-secundario {
     -fx-background-color: #f8f9fa;
     -fx-background-radius: 8;
     -fx-border-radius: 8;
@@ -105,8 +105,8 @@
     -fx-padding: 12;
 }
 
-/* ScrollPane de vínculos */
-.scroll-vinculos {
+/* ScrollPane */
+.scroll-pane {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
 }

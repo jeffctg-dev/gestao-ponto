@@ -25,6 +25,12 @@ public class PeriodoHorarioDAO extends BaseDAO {
         Objects.requireNonNull(periodos);
         Objects.requireNonNull(conn);
 
+        if (periodos.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "O horário de trabalho deve possuir pelo menos um período."
+            );
+        }
+
         for (PeriodoHorario periodo : periodos) {
 
             periodo.setHorarioTrabalhoId(horarioTrabalhoId);

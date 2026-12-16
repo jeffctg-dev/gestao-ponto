@@ -38,6 +38,10 @@ public class PeriodoHorario {
         return ordem;
     }
 
+    public void setOrdem(Integer ordem) {
+        this.ordem = ordem;
+    }
+
     public LocalTime getEntrada() {
         return entrada;
     }

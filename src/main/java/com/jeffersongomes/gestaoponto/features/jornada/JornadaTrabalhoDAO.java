@@ -22,24 +22,33 @@ public final class JornadaTrabalhoDAO extends AbstractDAO<JornadaTrabalho> {
         this.horarioTrabalhoDAO = horarioTrabalhoDAO;
     }
 
-    public void saveAll(JornadaTrabalho jornada) {
+    public void saveAll(List<JornadaTrabalho> jornadas) {
 
-        Objects.requireNonNull(jornada);
+        Objects.requireNonNull(jornadas);
 
-        executeTransaction("salvar jornada de trabalho", conn -> {
-
-            if (jornada.getId() == null) {
-                Long id = insertAll(jornada, conn);
-                jornada.setId(id);
-            } else {
-                update(jornada, conn);
-            }
-
-            horarioTrabalhoDAO.saveAll(
-                    jornada.getId(),
-                    jornada.getHorarios(),
-                    conn
+        if (jornadas.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "A lista de jornadas não pode estar vazia."
             );
+        }
+
+        executeTransaction("salvar jornadas de trabalho", conn -> {
+
+            for (JornadaTrabalho jornada : jornadas) {
+
+                if (jornada.getId() == null) {
+                    Long id = insertAll(jornada, conn);
+                    jornada.setId(id);
+                } else {
+                    update(jornada, conn);
+                }
+
+                horarioTrabalhoDAO.saveAll(
+                        jornada.getId(),
+                        jornada.getHorarios(),
+                        conn
+                );
+            }
 
             return null;
         });

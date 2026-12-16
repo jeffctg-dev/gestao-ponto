@@ -43,8 +43,16 @@ public class JornadaTrabalho {
         return dataInicio;
     }
 
+    public void setDataInicio(LocalDate dataInicio) {
+        this.dataInicio = dataInicio;
+    }
+
     public LocalDate getDataFim() {
         return dataFim;
+    }
+
+    public void setDataFim(LocalDate dataFim) {
+        this.dataFim = dataFim;
     }
 
     public Integer getQuantidadeDiasCiclo() {

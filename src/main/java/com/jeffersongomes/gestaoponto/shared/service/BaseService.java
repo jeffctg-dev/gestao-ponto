@@ -9,7 +9,7 @@ import java.util.Objects;
 public abstract class BaseService<T> {
 
     protected final AbstractDAO<T> dao;
-    protected Validator<T> validator;
+    protected final Validator<T> validator;
 
     protected BaseService(
             AbstractDAO<T> dao,

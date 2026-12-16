@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox fx:id="view" spacing="10.0" styleClass="card-vinculo" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jeffersongomes.gestaoponto.features.funcionario.VinculoCargoController">
+<VBox fx:id="view" spacing="10.0" styleClass="card-principal" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jeffersongomes.gestaoponto.features.funcionario.VinculoCargoController">
     <children>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <children>

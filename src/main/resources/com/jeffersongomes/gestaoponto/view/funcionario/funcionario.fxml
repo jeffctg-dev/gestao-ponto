@@ -93,7 +93,7 @@
                                     <Button fx:id="btnSalvarVinculos" mnemonicParsing="false" onAction="#onBtnSalvarVinculos" text="Salvar vínculos" />
                                  </children>
                               </HBox>
-                                     <ScrollPane fitToWidth="true" styleClass="scroll-vinculos">
+                                     <ScrollPane fitToWidth="true" styleClass="scroll-pane">
                                          <content>
                                     <VBox fx:id="vbVinculosCargo" spacing="10.0">
                                        <padding>

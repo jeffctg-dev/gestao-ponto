@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TitledPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox spacing="20.0" styleClass="page-content" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jeffersongomes.gestaoponto.features.jornada.JornadaTrabalhoController">
@@ -20,7 +17,6 @@
     </HBox>
     <HBox fx:id="hbToolbar" alignment="CENTER" spacing="10.0">
         <children>
-            <Button fx:id="btnAdicionar" mnemonicParsing="false" onAction="#onBtnAdicionar" styleClass="btn-size" text="Adicionar" />
             <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onBtnEditar" styleClass="btn-size" text="Editar" />
         </children>
     </HBox>
@@ -32,46 +28,30 @@
         </TitledPane>
 
         <TitledPane fx:id="tpFormulario" collapsible="false" text="Cadastro" HBox.hgrow="ALWAYS">
-            <VBox spacing="10.0">
-                <children>
-                    <HBox>
-                        <children>
-                            <Button fx:id="btnAdicionarJornada" mnemonicParsing="false" text="Adicionar jornada" />
-                            <Region HBox.hgrow="ALWAYS" />
-                            <Button fx:id="btnSalvarJornadas" mnemonicParsing="false" onAction="#onBtnSalvarJornadas" text="Salvar jornadas" />
-                        </children>
-                    </HBox>
-               <Separator prefWidth="200.0" />
-                    <VBox fx:id="vbJornadas" spacing="10.0">
-                        <VBox fx:id="vbJornada" visible="false">
-                            <HBox>
-                                <children>
-                                    <Label fx:id="lblNumero" />
-                                    <Region HBox.hgrow="ALWAYS" />
-                                    <Button mnemonicParsing="false" onAction="#onBtnRemover" text="Remover" />
-                                </children>
-                            </HBox>
-                            <GridPane hgap="10.0" minHeight="-Infinity">
-                                <columnConstraints>
-                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                </columnConstraints>
-                                <rowConstraints>
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                </rowConstraints>
-                                <children>
-                                    <Label text="Data de início" />
-                                    <Label text="Data do fim" GridPane.columnIndex="1" />
-                                    <DatePicker fx:id="dpDataInicio" GridPane.rowIndex="1" />
-                                    <DatePicker fx:id="dpDataFim" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                </children>
-                            </GridPane>
-                            <VBox fx:id="vbHorariosTrabalho" />
-                        </VBox>
+         <VBox spacing="10.0">
+            <children>
+                  <VBox spacing="10.0">
+                      <children>
+                          <HBox spacing="10.0">
+                              <children>
+                                  <Button fx:id="btnAdicionarJornada" mnemonicParsing="false" onAction="#onBtnAdicionarJornada" text="Adicionar jornada" />
+                                  <Region HBox.hgrow="ALWAYS" />
+                           <Button fx:id="btnCancelarEdicao" mnemonicParsing="false" onAction="#onBtnCancelarEdicao" text="Cancelar edição" />
+                                  <Button fx:id="btnSalvarJornadas" mnemonicParsing="false" onAction="#onBtnSalvarJornadas" text="Salvar jornadas" />
+                              </children>
+                          </HBox>
+                     <Separator prefWidth="200.0" />
+                      </children>
+                  </VBox>
+               <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+                  <content>
+                          <VBox fx:id="vbJornadas" spacing="10.0">
+
                     </VBox>
-                </children>
-            </VBox>
+                  </content>
+               </ScrollPane>
+            </children>
+         </VBox>
         </TitledPane>
     </HBox>
 

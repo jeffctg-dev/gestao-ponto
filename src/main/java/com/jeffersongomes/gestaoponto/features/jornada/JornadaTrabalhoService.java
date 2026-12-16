@@ -19,8 +19,8 @@ public class JornadaTrabalhoService extends BaseService<JornadaTrabalho> {
         this.jornadaTrabalhoDAO = dao;
     }
 
-    public void salvarTodos(JornadaTrabalho jornadaTrabalho) {
-        jornadaTrabalhoDAO.saveAll(jornadaTrabalho);
+    public void salvarTodos(List<JornadaTrabalho> jornadas) {
+        jornadaTrabalhoDAO.saveAll(jornadas);
     }
 
     public List<JornadaTrabalho> buscarPorFuncionario(Long funcionarioId) {

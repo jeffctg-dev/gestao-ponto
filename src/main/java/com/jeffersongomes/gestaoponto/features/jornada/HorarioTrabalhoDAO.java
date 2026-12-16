@@ -31,6 +31,12 @@ public class HorarioTrabalhoDAO extends BaseDAO {
         Objects.requireNonNull(horarios);
         Objects.requireNonNull(conn);
 
+        if (horarios.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "A jornada de trabalho deve possuir pelo menos um horário."
+            );
+        }
+
         for (HorarioTrabalho horario : horarios) {
 
             horario.setJornadaTrabalhoId(jornadaTrabalhoId);
