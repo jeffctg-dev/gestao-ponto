@@ -1,6 +1,7 @@
 package com.jeffersongomes.gestaoponto;
 
 import com.jeffersongomes.gestaoponto.config.AppContainer;
+import com.jeffersongomes.gestaoponto.config.AppInfo;
 import com.jeffersongomes.gestaoponto.config.AppInitializer;
 import com.jeffersongomes.gestaoponto.shared.ui.navigation.ScreenManager;
 import javafx.application.Application;
@@ -20,7 +21,7 @@ public class App extends Application {
             container = AppInitializer.initialize();
             ScreenManager.initialize(container);
 
-            stage.setTitle("Sistema de Gestão de Ponto");
+            stage.setTitle(AppInfo.NOME_SISTEMA);
             stage.setWidth(1920);
             stage.setHeight(1080);
 

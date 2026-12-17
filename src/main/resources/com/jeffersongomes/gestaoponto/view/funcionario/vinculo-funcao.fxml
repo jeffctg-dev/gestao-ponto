@@ -19,11 +19,7 @@
     <children>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
             <children>
-                <Label fx:id="lblNumero">
-                    <font>
-                        <Font name="System Bold" size="13.0" />
-                    </font>
-                </Label>
+                <Label fx:id="lblNumero"/>
                 <Region HBox.hgrow="ALWAYS" />
                 <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#onBtnRemover" text="Remover" />
             </children>

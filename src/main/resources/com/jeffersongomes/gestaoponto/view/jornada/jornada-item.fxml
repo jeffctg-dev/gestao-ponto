@@ -45,19 +45,15 @@
                         <VBox spacing="15.0">
                             <HBox>
                                 <children>
-                                    <Label text="Horários de trabalho">
-                                        <font>
-                                            <Font name="System Bold" size="13.0" />
-                                        </font>
-                                    </Label>
+                                    <Label text="Horários de trabalho"/>
                                 </children>
                             </HBox>
                             <HBox alignment="CENTER" spacing="10.0">
-                                <Label style="-fx-font-weight: bold;" text="Carga horária semanal:" />
+                                <Label text="Carga horária semanal:" />
                                 <Label fx:id="lblCargaHoraria" text="00:00" />
                             </HBox>
                             <VBox spacing="8.0">
-                                <Label style="-fx-font-weight: bold;" text="Segunda-feira" />
+                                <Label text="Segunda-feira" />
 
                                 <VBox fx:id="vbSegundaHorarios" spacing="5.0">
                                 </VBox>
@@ -69,7 +65,7 @@
 
                             </VBox>
                             <VBox spacing="8.0">
-                                <Label style="-fx-font-weight: bold;" text="Terça-feira" />
+                                <Label text="Terça-feira" />
 
                                 <VBox fx:id="vbTercaHorarios" spacing="5.0">
                                 </VBox>
@@ -81,7 +77,7 @@
 
                             </VBox>
                             <VBox spacing="8.0">
-                                <Label style="-fx-font-weight: bold;" text="Quarta-feira" />
+                                <Label text="Quarta-feira" />
 
                                 <VBox fx:id="vbQuartaHorarios" spacing="5.0">
                                 </VBox>
@@ -92,7 +88,7 @@
 
                             </VBox>
                             <VBox spacing="8.0">
-                                <Label style="-fx-font-weight: bold;" text="Quinta-feira" />
+                                <Label text="Quinta-feira" />
 
                                 <VBox fx:id="vbQuintaHorarios" spacing="5.0">
                                 </VBox>
@@ -103,7 +99,7 @@
 
                             </VBox>
                             <VBox spacing="8.0">
-                                <Label style="-fx-font-weight: bold;" text="Sexta-feira" />
+                                <Label text="Sexta-feira" />
 
                                 <VBox fx:id="vbSextaHorarios" spacing="5.0">
                                 </VBox>
@@ -114,7 +110,7 @@
 
                             </VBox>
                             <VBox spacing="8.0">
-                                <Label style="-fx-font-weight: bold;" text="Sábado" />
+                                <Label text="Sábado" />
 
                                 <VBox fx:id="vbSabadoHorarios" spacing="5.0">
                                 </VBox>
@@ -125,7 +121,7 @@
 
                             </VBox>
                             <VBox spacing="8.0">
-                                <Label style="-fx-font-weight: bold;" text="Domingo" />
+                                <Label text="Domingo" />
 
                                 <VBox fx:id="vbDomingoHorarios" spacing="5.0">
                                 </VBox>

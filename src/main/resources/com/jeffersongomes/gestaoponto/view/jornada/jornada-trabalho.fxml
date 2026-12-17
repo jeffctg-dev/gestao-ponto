@@ -27,7 +27,7 @@
             </content>
         </TitledPane>
 
-        <TitledPane fx:id="tpFormulario" collapsible="false" text="Cadastro" HBox.hgrow="ALWAYS">
+              <TitledPane fx:id="tpFormulario" collapsible="false" text="Cadastro" HBox.hgrow="ALWAYS">
          <VBox spacing="10.0">
             <children>
                   <VBox spacing="10.0">

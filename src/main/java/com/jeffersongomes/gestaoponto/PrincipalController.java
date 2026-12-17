@@ -9,6 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -24,6 +25,14 @@ public class PrincipalController {
 
     @FXML
     private StackPane contentPane;
+
+    @FXML
+    private VBox homeContent;
+
+    @FXML
+    private void abrirTelaPrincipal() {
+        contentPane.getChildren().setAll(homeContent);
+    }
 
     @FXML
     private void abrirTelaFuncionario() {

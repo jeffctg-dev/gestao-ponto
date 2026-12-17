@@ -1,44 +1,181 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
 
-<BorderPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jeffersongomes.gestaoponto.PrincipalController">
-    <center>
-        <StackPane fx:id="contentPane" BorderPane.alignment="CENTER">
-            <Label text="Bem-vindo ao Sistema de Gestao de Ponto" />
-        </StackPane>
-    </center>
+<BorderPane prefHeight="720.0"
+            prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.jeffersongomes.gestaoponto.PrincipalController">
+
+    <!-- CABEÇALHO E MENU -->
+
     <top>
-        <VBox BorderPane.alignment="CENTER">
+        <VBox>
+
+            <HBox styleClass="app-header" spacing="12">
+
+                <Label text="Sistema de Gestão de Ponto"
+                       styleClass="app-header-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Início"
+                        styleClass="btn-home"
+                        onAction="#abrirTelaPrincipal"/>
+
+            </HBox>
+
             <MenuBar>
+
                 <Menu mnemonicParsing="false" text="Empresa">
-                    <MenuItem mnemonicParsing="false" text="Dados" />
+                    <MenuItem mnemonicParsing="false"
+                              text="Dados"/>
                 </Menu>
+
                 <Menu mnemonicParsing="false" text="Funcionários">
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaFuncionario" text="Cadastro" />
+                    <MenuItem mnemonicParsing="false"
+                              text="Cadastro"
+                              onAction="#abrirTelaFuncionario"/>
                 </Menu>
+
                 <Menu mnemonicParsing="false" text="Jornada de trabalho">
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaJornadaTrabalho" text="Cadastro" />
-                    <MenuItem mnemonicParsing="false" text="Regras de horário" />
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaDataEspecial" text="Datas especiais" />
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Cadastro"
+                              onAction="#abrirTelaJornadaTrabalho"/>
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Regras de horário"/>
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Datas especiais"
+                              onAction="#abrirTelaDataEspecial"/>
+
                 </Menu>
+
                 <Menu mnemonicParsing="false" text="Ponto">
-                    <MenuItem mnemonicParsing="false" onAction="#importarMarcacoes" text="Importar marcações" />
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaAjustePonto" text="Ajustes" />
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaAusencia" text="Ausências" />
-                    <MenuItem mnemonicParsing="false" text="Ocorrências" />
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaFechamentoPonto" text="Fechamento de ponto" />
-                    <MenuItem mnemonicParsing="false" onAction="#abrirTelaFolhaPonto" text="Folha de ponto" />
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Importar marcações"
+                              onAction="#importarMarcacoes"/>
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Ajustes"
+                              onAction="#abrirTelaAjustePonto"/>
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Ausências"
+                              onAction="#abrirTelaAusencia"/>
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Ocorrências"/>
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Fechamento de ponto"
+                              onAction="#abrirTelaFechamentoPonto"/>
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Folha de ponto"
+                              onAction="#abrirTelaFolhaPonto"/>
+
                 </Menu>
+
                 <Menu mnemonicParsing="false" text="Backup">
-                    <MenuItem mnemonicParsing="false" text="Fazer backup" />
-                    <MenuItem mnemonicParsing="false" text="Restaurar backup" />
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Fazer backup"/>
+
+                    <MenuItem mnemonicParsing="false"
+                              text="Restaurar backup"/>
+
                 </Menu>
+
             </MenuBar>
+
         </VBox>
     </top>
-   <bottom>
-      <Label text="© Jefferson Gomes. Todos os direitos reservados." BorderPane.alignment="CENTER" />
-   </bottom>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <center>
+        <StackPane fx:id="contentPane"
+                   alignment="CENTER">
+
+            <padding>
+                <Insets top="10"
+                        right="10"
+                        bottom="10"
+                        left="10"/>
+            </padding>
+
+            <!-- TELA INICIAL -->
+
+            <VBox fx:id="homeContent"
+                  styleClass="home-card"
+                  maxWidth="580"
+                  maxHeight="-Infinity">
+
+                <!-- Apresentação -->
+
+                <VBox alignment="CENTER" spacing="12">
+
+                    <SVGPath styleClass="home-icon"
+                             content="M 24 2 A 22 22 0 1 0 24 46 A 22 22 0 1 0 24 2 M 24 11 L 24 24 L 33 29"/>
+
+                    <Label text="Bem-vindo!"
+                           styleClass="home-title"/>
+
+                    <Label
+                            text="Sistema de controle e gestão da frequência funcional"
+                            styleClass="home-description"
+                            alignment="CENTER"
+                            textAlignment="CENTER"
+                            wrapText="true"/>
+
+                </VBox>
+
+                <Separator/>
+
+                <!-- Identificação da empresa -->
+
+                <VBox alignment="CENTER" spacing="8">
+
+                    <Label text="Unidade de trabalho"
+                           styleClass="label-secondary"/>
+
+                    <Label
+                            text="Escola de Ensino Fundamental Ver. Pedro Arestides da Silva"
+                            styleClass="label-subtitle"
+                            alignment="CENTER"
+                            textAlignment="CENTER"
+                            wrapText="true"/>
+
+                    <Label text="Arapiraca — AL"
+                           styleClass="label-secondary"/>
+
+                </VBox>
+
+            </VBox>
+
+        </StackPane>
+    </center>
+
+
+    <!-- RODAPÉ -->
+
+    <bottom>
+        <HBox styleClass="app-footer">
+
+            <Label
+                    text="© Jefferson Gomes. Todos os direitos reservados."
+                    styleClass="label-secondary"/>
+
+        </HBox>
+    </bottom>
+
 </BorderPane>

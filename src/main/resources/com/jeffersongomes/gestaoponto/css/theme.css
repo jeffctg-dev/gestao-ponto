@@ -1,0 +1,123 @@
+
+/* ==================================================
+   QUARTZ TEAL — PASTEL INTENSO
+   ================================================== */
+
+.root {
+
+    /* Identidade visual */
+
+    -app-primary: #008080;
+    -app-primary-hover: #006969;
+    -app-primary-pressed: #005757;
+    -app-primary-soft: #E1EEEE;
+    -app-on-primary: #FFFFFF;
+
+
+    /* Superfícies */
+
+    -app-background: #E7EBEB;
+    -app-surface: #EEF1F1;
+    -app-surface-secondary: #E4E8E8;
+    -app-surface-section: #F3F5F5;
+    -app-input-background: #FFFFFF;
+
+
+    /* Bordas */
+
+    -app-border: #D8DEDE;
+
+
+    /* Textos */
+
+    -app-text: #303838;
+    -app-text-secondary: #697474;
+
+
+    /* Feedback — Sucesso */
+
+    -app-success: #347448;
+    -app-success-soft: #EAF3E8;
+
+
+    /* Feedback — Informação */
+
+    -app-info: #326498;
+    -app-info-soft: #E8EFF7;
+
+
+    /* Feedback — Atenção */
+
+    -app-warning: #946218;
+    -app-warning-soft: #FAF2E2;
+
+
+    /* Feedback — Erro */
+
+    -app-error: #B43B3B;
+    -app-error-soft: #F9E9E9;
+
+
+    /* Botão padrão — Cinza */
+
+    -app-btn-default-bg: #ECEFEF;
+    -app-btn-default-text: #303838;
+    -app-btn-default-border: #D8DEDE;
+    -app-btn-default-hover: #E0E4E4;
+    -app-btn-default-pressed: #D4DADA;
+
+
+    /* Botão primary — Azul */
+
+    -app-btn-primary-bg: #C8DDF2;
+    -app-btn-primary-text: #234F7C;
+    -app-btn-primary-border: #A9C5E1;
+    -app-btn-primary-hover: #B5D0EB;
+    -app-btn-primary-pressed: #A3C3E4;
+
+
+    /* Botão success — Verde */
+
+    -app-btn-success-bg: #CCE5D3;
+    -app-btn-success-text: #245B37;
+    -app-btn-success-border: #ACD0B7;
+    -app-btn-success-hover: #B9DCC3;
+    -app-btn-success-pressed: #A6D1B3;
+
+
+    /* Botão danger — Vermelho */
+
+    -app-btn-danger-bg: #F2CDCD;
+    -app-btn-danger-text: #952F2F;
+    -app-btn-danger-border: #E3ADAD;
+    -app-btn-danger-hover: #EDBABA;
+    -app-btn-danger-pressed: #E7A6A6;
+
+
+    /* Botão warning — Âmbar */
+
+    -app-btn-warning-bg: #F5E3B7;
+    -app-btn-warning-text: #795313;
+    -app-btn-warning-border: #E5CE94;
+    -app-btn-warning-hover: #F0D99E;
+    -app-btn-warning-pressed: #EACD85;
+
+
+    /* Tipografia */
+
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+
+
+    /* Integração com o Modena */
+
+    -fx-base: -app-surface;
+    -fx-background: -app-background;
+    -fx-control-inner-background: -app-input-background;
+
+    -fx-accent: -app-primary;
+    -fx-focus-color: -app-primary;
+    -fx-faint-focus-color: -app-primary-soft;
+
+    -fx-background-color: -app-background;
+}

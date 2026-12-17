@@ -22,18 +22,14 @@ import java.util.List;
 public class FuncionarioController {
 
     @FXML
-    private Button btnAdicionar, btnApagar, btnCancelar, btnEditar, btnSalvar,
+    private Button btnNovo, btnExcluir, btnCancelar, btnEditar, btnSalvar,
             btnAdicionarVinculo, btnSalvarVinculos;
     @FXML
     private DatePicker dpDataNascimento;
     @FXML
-    private HBox hbToolbar;
-    @FXML
     private ListView<Funcionario> lvFuncionarios;
     @FXML
     private TextField tfCpf, tfIdPonto, tfNome, tfNomeSocial;
-    @FXML
-    private TitledPane tpDadosPessoais, tpVinculos;
     @FXML
     private VBox vbVinculosCargo;
 
@@ -67,35 +63,18 @@ public class FuncionarioController {
     }
 
     private void habilitarFormulario() {
-        tpDadosPessoais.setDisable(false);
-        tpVinculos.setDisable(false);
-        hbToolbar.setDisable(true);
         funcionarioListView.desabilitar();
     }
 
     private void desabilitarFormulario() {
-        tpDadosPessoais.setDisable(true);
-        tpVinculos.setDisable(true);
-        hbToolbar.setDisable(false);
         funcionarioListView.habilitar();
     }
 
 
     private void configurarComponentes() {
-        configurarIcones();
         configurarCampos();
         configurarListView();
         configurarCpfListener();
-    }
-
-    private void configurarIcones() {
-        btnAdicionar.setGraphic(Icons.iconAdd());
-        btnEditar.setGraphic(Icons.iconEdit());
-        btnApagar.setGraphic(Icons.iconDelete());
-        btnSalvar.setGraphic(Icons.iconSave());
-        btnCancelar.setGraphic(Icons.iconCancel());
-        btnAdicionarVinculo.setGraphic(Icons.iconAdd());
-        btnSalvarVinculos.setGraphic(Icons.iconSave());
     }
 
     private void configurarCampos() {
@@ -158,7 +137,7 @@ public class FuncionarioController {
     }
 
     @FXML
-    private void onBtnAdicionar() {
+    private void onBtnNovo() {
         habilitarFormulario();
         funcionarioListView.limparSelecao();
         limparFormulario();
@@ -176,7 +155,7 @@ public class FuncionarioController {
     }
 
     @FXML
-    private void onBtnApagar() {
+    private void onBtnExcluir() {
         Funcionario selecionado = funcionarioListView.getSelecionado();
         if (selecionado == null) {
             feedback.showWarning("Selecione um funcionário!");

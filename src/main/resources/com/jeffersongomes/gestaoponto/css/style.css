@@ -1,112 +1,557 @@
+
+/* ==================================================
+   CABEÇALHO DO SISTEMA
+   ================================================== */
+
+.app-header {
+    -fx-background-color: -app-primary;
+    -fx-padding: 16 24;
+    -fx-alignment: center-left;
+}
+
+.label.app-header-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -app-on-primary;
+}
+
+
+/* ==================================================
+   ESTRUTURA DAS PÁGINAS
+   ================================================== */
+
 .page-content {
     -fx-max-width: 1280px;
     -fx-alignment: top-center;
-    -fx-background-color: white;
-    -fx-border-color: #ccc;
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
     -fx-border-radius: 8;
     -fx-background-radius: 8;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 6,0,0,2);
     -fx-padding: 20;
+    -fx-spacing: 20;
 }
 
-.label-title {
-    -fx-font-family: 'System';
-    -fx-font-weight: bold;
-    -fx-font-size: 18px;
-    -fx-text-fill:#6c757d;
+.page-header {
+    -fx-alignment: center-left;
+    -fx-spacing: 10;
 }
+
+.page-body {
+    -fx-spacing: 20;
+}
+
+
+/* ==================================================
+   LISTA DE FUNCIONÁRIOS
+   ================================================== */
+
+.employee-list {
+    -fx-min-width: 500px;
+    -fx-pref-width: 500px;
+    -fx-max-width: 500px;
+}
+
+
+/* ==================================================
+   SEÇÕES
+   ================================================== */
+
+.section {
+    -fx-background-color: -app-surface-section;
+    -fx-background-radius: 6;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-padding: 15;
+    -fx-spacing: 12;
+}
+
+.section-header {
+    -fx-alignment: center-left;
+    -fx-spacing: 10;
+}
+
+.label.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -app-text;
+}
+
+.section-actions {
+    -fx-alignment: center-right;
+    -fx-spacing: 10;
+}
+
+
+/* ==================================================
+   TIPOGRAFIA
+   ================================================== */
+
+.label {
+    -fx-text-fill: -app-text;
+}
+
+.label.label-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 22px;
+    -fx-text-fill: -app-text;
+}
+
+.label.label-subtitle {
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: -app-text;
+}
+
+.label.label-secondary {
+    -fx-font-size: 12px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+
+/* ==================================================
+   CARDS
+   ================================================== */
+
+.card-principal {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-padding: 16;
+}
+
+.card-secundario {
+    -fx-background-color: -app-surface-secondary;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+}
+
+.card-destaque {
+    -fx-background-color: -app-primary-soft;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+}
+
+
+/* ==================================================
+   BOTÕES
+   ================================================== */
+
+/* Botão do cabeçalho */
+
+.button.btn-home {
+    -fx-background-color: -app-primary-hover;
+    -fx-border-color: -app-on-primary;
+    -fx-text-fill: -app-on-primary;
+    -fx-padding: 6 18;
+}
+
+.button.btn-home:hover {
+    -fx-background-color: -app-primary-pressed;
+}
+
+.button.btn-home:pressed {
+    -fx-background-color: -app-primary-pressed;
+}
+
+.button.btn-home:focused {
+    -fx-border-color: -app-on-primary;
+}
+
+/* Botão padrão */
+
+.button {
+    -fx-background-color: -app-btn-default-bg;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: -app-btn-default-border;
+    -fx-border-width: 1;
+    -fx-text-fill: -app-btn-default-text;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -app-btn-default-hover;
+}
+
+.button:pressed {
+    -fx-background-color: -app-btn-default-pressed;
+}
+
+
+/* Botão primary — Azul */
+
+.button.btn-primary {
+    -fx-background-color: -app-btn-primary-bg;
+    -fx-border-color: -app-btn-primary-border;
+    -fx-text-fill: -app-btn-primary-text;
+}
+
+.button.btn-primary:hover {
+    -fx-background-color: -app-btn-primary-hover;
+}
+
+.button.btn-primary:pressed {
+    -fx-background-color: -app-btn-primary-pressed;
+}
+
+
+/* Botão success — Verde */
+
+.button.btn-success {
+    -fx-background-color: -app-btn-success-bg;
+    -fx-border-color: -app-btn-success-border;
+    -fx-text-fill: -app-btn-success-text;
+}
+
+.button.btn-success:hover {
+    -fx-background-color: -app-btn-success-hover;
+}
+
+.button.btn-success:pressed {
+    -fx-background-color: -app-btn-success-pressed;
+}
+
+
+/* Botão danger — Vermelho */
+
+.button.btn-danger {
+    -fx-background-color: -app-btn-danger-bg;
+    -fx-border-color: -app-btn-danger-border;
+    -fx-text-fill: -app-btn-danger-text;
+}
+
+.button.btn-danger:hover {
+    -fx-background-color: -app-btn-danger-hover;
+}
+
+.button.btn-danger:pressed {
+    -fx-background-color: -app-btn-danger-pressed;
+}
+
+
+/* Botão warning — Âmbar */
+
+.button.btn-warning {
+    -fx-background-color: -app-btn-warning-bg;
+    -fx-border-color: -app-btn-warning-border;
+    -fx-text-fill: -app-btn-warning-text;
+}
+
+.button.btn-warning:hover {
+    -fx-background-color: -app-btn-warning-hover;
+}
+
+.button.btn-warning:pressed {
+    -fx-background-color: -app-btn-warning-pressed;
+}
+
+
+/* Estado de foco */
+
+.button:focused,
+.button.btn-primary:focused,
+.button.btn-success:focused,
+.button.btn-danger:focused,
+.button.btn-warning:focused {
+    -fx-border-color: -app-primary;
+}
+
+
+/* Estado desabilitado */
+
+.button:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
+
+
+/* Largura padronizada */
 
 .btn-size {
     -fx-pref-width: 100px;
 }
 
+
+/* ==================================================
+   FORMULÁRIOS
+   ================================================== */
+
+.text-field,
+.text-area,
+.combo-box-base,
+.date-picker {
+    -fx-background-color: -app-input-background;
+    -fx-background-radius: 4;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+}
+
+.text-field,
+.text-area {
+    -fx-text-fill: -app-text;
+    -fx-prompt-text-fill: -app-text-secondary;
+    -fx-highlight-fill: -app-primary;
+    -fx-highlight-text-fill: -app-on-primary;
+}
+
+.text-field {
+    -fx-padding: 8 10;
+}
+
+.text-area .content {
+    -fx-background-color: -app-input-background;
+    -fx-background-radius: 4;
+}
+
+.text-field:focused,
+.text-area:focused,
+.combo-box-base:focused,
+.date-picker:focused {
+    -fx-border-color: -app-primary;
+}
+
+.date-picker > .text-field {
+    -fx-border-color: transparent;
+}
+
+.combo-box-base > .arrow-button,
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: -app-text-secondary;
+}
+
+
+/* ==================================================
+   TABLEVIEW E LISTVIEW
+   ================================================== */
+
+.table-view,
+.list-view {
+    -fx-background-color: -app-surface-section;
+    -fx-background-radius: 6;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 6;
+    -fx-padding: 0;
+}
+
+.table-view {
+    -fx-table-cell-border-color: transparent;
+}
+
+
+/* Cabeçalho da tabela */
+
+.table-view .column-header-background {
+    -fx-background-color: -app-surface-secondary;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 36;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -app-text;
+    -fx-font-weight: bold;
+}
+
+
+/* Linhas e células */
+
+.table-row-cell,
+.list-cell {
+    -fx-background-color: -app-surface-section;
+    -fx-text-fill: -app-text;
+    -fx-border-color: transparent transparent
+    -app-border transparent;
+}
+
+.table-cell {
+    -fx-text-fill: -app-text;
+    -fx-padding: 8;
+}
+
+.list-cell {
+    -fx-padding: 10;
+}
+
+
+/* Estado hover */
+
+.table-row-cell:filled:hover,
+.list-cell:filled:hover {
+    -fx-background-color: -app-surface-secondary;
+}
+
+
+/* Estado selecionado */
+
+.table-row-cell:filled:selected,
+.list-cell:filled:selected {
+    -fx-background-color: -app-primary-soft;
+}
+
+.table-row-cell:filled:selected .table-cell,
+.list-cell:filled:selected {
+    -fx-text-fill: -app-primary-hover;
+}
+
+
+/* Células vazias */
+
+.table-row-cell:empty,
+.list-cell:empty {
+    -fx-border-color: transparent;
+}
+
+
+/* Alinhamento das colunas */
+
 .centralizar-colunas .table-cell {
-    -fx-alignment: CENTER;
+    -fx-alignment: center;
 }
 
-/* Botão azul */
-.btn-blue {
-    -fx-background-color: white;
-    -fx-text-fill: black;
-    -fx-border-color: #007ad9;
-    -fx-border-radius: 5px;
-    -fx-border-width: 1px;
+
+/* ==================================================
+   MENU
+   ================================================== */
+
+.menu-bar {
+    -fx-background-color: -app-surface;
+    -fx-border-color: transparent transparent
+    -app-border transparent;
+    -fx-padding: 4 8;
 }
 
-/* Hover azul */
-.btn-blue:hover {
-    -fx-background-color: #007ad9;
-    -fx-text-fill: white;
+.menu-bar > .container > .menu-button {
+    -fx-background-radius: 4;
+    -fx-padding: 6 10;
 }
 
-/* Botão verde */
-.btn-green {
-    -fx-background-color: white;
-    -fx-text-fill: black;
-    -fx-border-color: #28a745;
-    -fx-border-radius: 5px;
-    -fx-border-width: 1px;
+.menu-bar > .container > .menu-button:hover,
+.menu-bar > .container > .menu-button:showing {
+    -fx-background-color: -app-primary;
 }
 
-/* Hover verde */
-.btn-green:hover {
-    -fx-background-color: #28a745;
-    -fx-text-fill: white;
+.menu-bar > .container > .menu-button:hover > .label,
+.menu-bar > .container > .menu-button:showing > .label {
+    -fx-text-fill: -app-on-primary;
 }
 
-/* Botão amarelo (amarelo mais escuro) */
-.btn-yellow {
-    -fx-background-color: white;
-    -fx-text-fill: black;
-    -fx-border-color: #e6b800;
-    -fx-border-radius: 5px;
-    -fx-border-width: 1px;
+
+/* Menu suspenso */
+
+.context-menu {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 6;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 6;
+    -fx-padding: 4;
 }
 
-/* Hover amarelo */
-.btn-yellow:hover {
-    -fx-background-color: #e6b800;
-    -fx-text-fill: white;
+.menu-item {
+    -fx-background-radius: 4;
+    -fx-padding: 8 12;
 }
 
-/* Botão vermelho */
-.btn-red {
-    -fx-background-color: white;
-    -fx-text-fill: black;
-    -fx-border-color: #dc3545;
-    -fx-border-radius: 5px;
-    -fx-border-width: 1px;
+.menu-item:focused {
+    -fx-background-color: -app-primary-soft;
 }
 
-/* Hover vermelho */
-.btn-red:hover {
-    -fx-background-color: #dc3545;
-    -fx-text-fill: white;
+.menu-item:focused > .label {
+    -fx-text-fill: -app-primary-hover;
 }
 
-/* Card principal */
-.card-principal {
-    -fx-background-color: white;
-    -fx-background-radius: 10;
-    -fx-border-radius: 10;
-    -fx-border-color: #d0d7de;
-    -fx-border-width: 1;
-    -fx-padding: 16;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 2);
-}
 
-/* Card secundário */
-.card-secundario {
-    -fx-background-color: #f8f9fa;
-    -fx-background-radius: 8;
-    -fx-border-radius: 8;
-    -fx-border-color: #e9ecef;
-    -fx-border-width: 1;
-    -fx-padding: 12;
-}
+/* ==================================================
+   SCROLLPANE
+   ================================================== */
 
-/* ScrollPane */
 .scroll-pane {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+
+/* ==================================================
+   SEPARADORES
+   ================================================== */
+
+.separator .line {
+    -fx-border-color: -app-border;
+    -fx-border-width: 1 0 0 0;
+}
+
+.separator:vertical .line {
+    -fx-border-width: 0 0 0 1;
+}
+
+/* ==================================================
+   TELA INICIAL
+   ================================================== */
+
+.home-card {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 40 32;
+    -fx-spacing: 24;
+    -fx-alignment: center;
+}
+
+.home-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -app-primary;
+    -fx-stroke-width: 2.5;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.label.home-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -app-text;
+}
+
+.label.home-description {
+    -fx-font-size: 14px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+
+/* ==================================================
+   RODAPÉ DO SISTEMA
+   ================================================== */
+
+.app-footer {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border transparent
+    transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-alignment: center;
+    -fx-padding: 10 20;
 }
