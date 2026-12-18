@@ -2,7 +2,6 @@
 package com.jeffersongomes.gestaoponto.report.pdf.component;
 
 import com.jeffersongomes.gestaoponto.report.pdf.EstiloRelatorioPdf;
-import com.lowagie.text.DocumentException;
 import com.lowagie.text.Element;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.pdf.PdfPCell;
@@ -30,85 +29,128 @@ public final class CabecalhoRelatorioPdf {
             String estado,
             YearMonth competencia
     ) {
-        PdfPTable tabela = new PdfPTable(2);
 
-        try {
-            tabela.setWidths(new float[]{4f, 1f});
-        } catch (DocumentException e) {
-            throw new IllegalArgumentException(
-                    "Não foi possível configurar o cabeçalho.", e);
-        }
+        PdfPTable tabela = TabelaPdf.criar(
+                LayoutEspelhoPontoPdf.largurasCabecalho()
+        );
 
-        tabela.setWidthPercentage(100);
+        adicionarEmpresa(
+                tabela,
+                nomeEmpresa,
+                cnpj,
+                logradouro,
+                numero,
+                bairro,
+                municipio,
+                estado
+        );
+
+        PdfPCell divisoria = TabelaPdf.criarDivisoria();
+        divisoria.setColspan(2);
+
+        tabela.addCell(divisoria);
+
+        adicionarTitulo(tabela);
+        adicionarCompetencia(tabela, competencia);
+
+        tabela.setSpacingAfter(
+                EstiloRelatorioPdf.ESPACAMENTO_SECAO
+        );
+
+        return tabela;
+    }
+
+    private static void adicionarEmpresa(
+            PdfPTable tabela,
+            String nomeEmpresa,
+            String cnpj,
+            String logradouro,
+            String numero,
+            String bairro,
+            String municipio,
+            String estado
+    ) {
+
+        PdfPCell celula = TabelaPdf.criarBlocoSemBorda();
+
+        celula.setColspan(2);
+
+        Paragraph nome = TextoPdf.criar(
+                nomeEmpresa,
+                EstiloRelatorioPdf.fonteSubtitulo()
+        );
+
+        nome.setLeading(
+                EstiloRelatorioPdf.ENTRELINHA_SUBTITULO
+        );
 
         String endereco = logradouro + ", " + numero
                 + " – " + bairro
                 + " – " + municipio + "/" + estado;
 
-        PdfPCell celulaEmpresa = criarCelula();
+        celula.addElement(nome);
 
-        adicionarParagrafo(celulaEmpresa, nomeEmpresa,
-                EstiloRelatorioPdf.fonteSubtitulo());
+        celula.addElement(
+                TextoPdf.criar("CNPJ: " + cnpj)
+        );
 
-        adicionarParagrafo(celulaEmpresa, "CNPJ: " + cnpj,
-                EstiloRelatorioPdf.fonteConteudo());
+        celula.addElement(
+                TextoPdf.criar(endereco)
+        );
 
-        adicionarParagrafo(celulaEmpresa, endereco,
-                EstiloRelatorioPdf.fonteConteudo());
+        tabela.addCell(celula);
+    }
 
-        tabela.addCell(celulaEmpresa);
+    private static void adicionarTitulo(PdfPTable tabela) {
+
+        PdfPCell celula = TabelaPdf.criarBlocoSemBorda();
+
+        celula.setVerticalAlignment(Element.ALIGN_MIDDLE);
+
+        Paragraph titulo =
+                TituloPdf.criarPrincipal("ESPELHO DE PONTO");
+
+        celula.addElement(titulo);
+
+        tabela.addCell(celula);
+    }
+
+    private static void adicionarCompetencia(
+            PdfPTable tabela,
+            YearMonth competencia
+    ) {
+
+        PdfPCell celula = TabelaPdf.criarBlocoSemBorda();
+
+        celula.setVerticalAlignment(Element.ALIGN_MIDDLE);
 
         String mes = competencia.getMonth()
-                .getDisplayName(TextStyle.FULL, LOCALE)
-                .toUpperCase(LOCALE);
+                .getDisplayName(TextStyle.FULL, LOCALE);
 
-        PdfPCell celulaCompetencia = criarCelula();
-        celulaCompetencia.setHorizontalAlignment(Element.ALIGN_CENTER);
-        celulaCompetencia.setVerticalAlignment(Element.ALIGN_MIDDLE);
+        mes = mes.substring(0, 1).toUpperCase(LOCALE)
+                + mes.substring(1);
 
-        Paragraph rotulo = new Paragraph(
+        Paragraph rotulo = TextoPdf.criar(
                 "COMPETÊNCIA",
                 EstiloRelatorioPdf.fonteCabecalho()
         );
-        rotulo.setAlignment(Element.ALIGN_CENTER);
 
-        Paragraph mesParagrafo = new Paragraph(
-                mes,
-                EstiloRelatorioPdf.fonteConteudo()
+        rotulo.setAlignment(Element.ALIGN_RIGHT);
+
+        Paragraph valor = TextoPdf.criar(
+                mes + " / " + competencia.getYear(),
+                EstiloRelatorioPdf.fonteSubtitulo()
         );
-        mesParagrafo.setAlignment(Element.ALIGN_CENTER);
 
-        Paragraph anoParagrafo = new Paragraph(
-                String.valueOf(competencia.getYear()),
-                EstiloRelatorioPdf.fonteConteudo()
+        valor.setAlignment(Element.ALIGN_RIGHT);
+
+        valor.setLeading(
+                EstiloRelatorioPdf.ENTRELINHA_SUBTITULO
         );
-        anoParagrafo.setAlignment(Element.ALIGN_CENTER);
 
-        celulaCompetencia.addElement(rotulo);
-        celulaCompetencia.addElement(mesParagrafo);
-        celulaCompetencia.addElement(anoParagrafo);
+        celula.addElement(rotulo);
+        celula.addElement(valor);
 
-        tabela.addCell(celulaCompetencia);
-
-        return tabela;
-    }
-
-    private static PdfPCell criarCelula() {
-        PdfPCell celula = new PdfPCell();
-        celula.setBorder(PdfPCell.NO_BORDER);
-        celula.setPadding(2f);
-        celula.setVerticalAlignment(Element.ALIGN_MIDDLE);
-        return celula;
-    }
-
-    private static void adicionarParagrafo(
-            PdfPCell celula,
-            String texto,
-            com.lowagie.text.Font fonte
-    ) {
-        Paragraph paragrafo = new Paragraph(texto, fonte);
-        paragrafo.setAlignment(Element.ALIGN_LEFT);
-        paragrafo.setSpacingAfter(1f);
-        celula.addElement(paragrafo);
+        tabela.addCell(celula);
     }
 }

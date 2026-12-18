@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS funcao (
 
 CREATE TABLE IF NOT EXISTS funcionario (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    cpf TEXT NOT NULL,
+    cpf TEXT NOT NULL UNIQUE,
     nome TEXT NOT NULL,
     nome_social TEXT,
     data_nascimento TEXT NOT NULL,
@@ -159,7 +159,9 @@ CREATE TABLE IF NOT EXISTS ausencia (
     data_fim TEXT NOT NULL,
     funcionario_id INTEGER NOT NULL,
     FOREIGN KEY (funcionario_id) REFERENCES funcionario(id),
-    UNIQUE (funcionario_id, data_inicio)
+    UNIQUE (funcionario_id, data_inicio),
+
+    CHECK (data_fim >= data_inicio)
 );
 
 CREATE TABLE IF NOT EXISTS folha_ponto (

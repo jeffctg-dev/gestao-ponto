@@ -10,6 +10,7 @@ module com.jeffersongomes.gestaoponto {
     requires com.fasterxml.jackson.databind;
     requires com.github.librepdf.openpdf;
     requires org.slf4j;
+    requires java.desktop;
 
     exports com.jeffersongomes.gestaoponto;
     exports com.jeffersongomes.gestaoponto.features.ponto to com.fasterxml.jackson.databind;

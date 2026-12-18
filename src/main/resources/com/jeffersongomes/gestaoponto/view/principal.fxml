@@ -50,6 +50,10 @@
 
                     <MenuItem mnemonicParsing="false"
                               text="Regras de horário"/>
+                    
+                </Menu>
+
+                <Menu mnemonicParsing="false" text="Calendário">
 
                     <MenuItem mnemonicParsing="false"
                               text="Datas especiais"
@@ -57,10 +61,10 @@
 
                 </Menu>
 
-                <Menu mnemonicParsing="false" text="Ponto">
+                <Menu mnemonicParsing="false" text="Frequência">
 
                     <MenuItem mnemonicParsing="false"
-                              text="Importar marcações"
+                              text="Importar registros"
                               onAction="#importarMarcacoes"/>
 
                     <MenuItem mnemonicParsing="false"
